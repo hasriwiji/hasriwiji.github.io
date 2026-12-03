@@ -39,11 +39,12 @@
 
 <div class="space-y-5 leading-relaxed text-neutral-800 dark:text-neutral-200">
   {#if folder.kind === 'about'}
-    <div class="flex flex-wrap items-center gap-4 {card} py-4">
+    <!-- HP: foto + nama sebaris, tombol CV melebar di bawah. Tablet/desktop: tombol di kanan -->
+    <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3.5 md:grid-cols-[auto_1fr_auto] {card} py-4">
       {#if profile.photo}
         <img src={profile.photo} alt="" width="300" height="300" class="size-16 shrink-0 rounded-full object-cover md:size-[72px]" />
       {/if}
-      <div class="min-w-0 flex-1">
+      <div class="min-w-0">
         <p class="text-xl leading-tight font-bold tracking-tight md:text-2xl">{profile.name}</p>
         <p class="text-sm text-neutral-500 dark:text-neutral-400">{profile.degrees}</p>
         <p class="mt-0.5 text-sm text-neutral-700 dark:text-neutral-300">{tr(profile.role)}, {profile.affiliation}</p>
@@ -52,7 +53,7 @@
         href={cvHref}
         target="_blank"
         rel="noopener"
-        class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#007aff] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0068d9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+        class="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007aff] px-4 py-2.5 md:col-span-1 md:py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0068d9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
       >
         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
         {t('downloadCv')}

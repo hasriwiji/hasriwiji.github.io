@@ -3,6 +3,7 @@
   import { fade, fly, scale, slide } from 'svelte/transition';
   import { folders } from '../data/profile';
   import { t, tr } from '../lib/settings.svelte';
+  import { lockScroll } from '../lib/scrollLock';
   import FolderIcon from './FolderIcon.svelte';
 
   // Pencarian ala Spotlight macOS: folder, publikasi, mata kuliah, dan riset.
@@ -65,10 +66,7 @@
 
   // HP: halaman di belakang layar pencarian tidak ikut tergulir
   $effect(() => {
-    if (!(open && phone)) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => (document.body.style.overflow = prev);
+    if (open && phone) return lockScroll();
   });
 
   // Saran saat kolom masih kosong (HP): daftar folder; panah membuka daftar judul di dalamnya
@@ -192,7 +190,7 @@
       <button onclick={() => (open = false)} class="shrink-0 text-[17px] text-[#007aff] dark:text-[#0a84ff]">{t('cancel')}</button>
     </div>
 
-    <div class="flex-1 overflow-y-auto px-4 pt-2 pb-10">
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-10">
       {#if !q.trim()}
         <p class="px-4 pb-1.5 text-[13px] text-black/45 uppercase dark:text-white/45">{t('folders')}</p>
         <div class="overflow-hidden rounded-xl bg-white dark:bg-[#1c1c1e]">
@@ -280,7 +278,7 @@
     </div>
 
     {#if q.trim()}
-      <div id="spotlight-list" role="listbox" class="max-h-[min(420px,calc(70dvh-80px))] overflow-y-auto border-t border-black/[0.07] p-2 dark:border-white/10">
+      <div id="spotlight-list" role="listbox" class="max-h-[min(420px,calc(70dvh-80px))] overflow-y-auto overscroll-contain border-t border-black/[0.07] p-2 dark:border-white/10">
         {#if !results.length}
           <p class="px-3 py-6 text-center text-sm opacity-50">{t('noResults')}</p>
         {/if}

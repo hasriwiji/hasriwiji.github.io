@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { folders, profile } from '../data/profile';
   import { initSettings, t, tr } from '../lib/settings.svelte';
+  import { lockScroll } from '../lib/scrollLock';
   import Spotlight from './Spotlight.svelte';
   import Dock from './Dock.svelte';
   import FolderIcon from './FolderIcon.svelte';
@@ -53,10 +54,18 @@
     if (w) w.fid = fid;
   }
 
-  // HP dan tablet: halaman di belakang jendela tidak ikut tergulir
+  // HP dan tablet: halaman di belakang jendela tidak ikut tergulir. Ukuran layar
+  // dipantau supaya kunci ikut lepas saat tablet diputar atau jendela browser dilebarkan.
+  let narrow = $state(false);
+  onMount(() => {
+    const mq = window.matchMedia('(max-width: 1279.98px)');
+    narrow = mq.matches;
+    const onchange = () => (narrow = mq.matches);
+    mq.addEventListener('change', onchange);
+    return () => mq.removeEventListener('change', onchange);
+  });
   $effect(() => {
-    const lock = wins.length > 0 && window.innerWidth < 1280;
-    document.body.style.overflow = lock ? 'hidden' : '';
+    if (wins.length > 0 && narrow) return lockScroll();
   });
 
   function onkeydown(e: KeyboardEvent) {
