@@ -2,10 +2,9 @@
   import { fade, scale } from 'svelte/transition';
   import { setDark, setLang, settings, t } from '../lib/settings.svelte';
 
-  // Panel Pusat Kontrol ala macOS: tema, bahasa, pencarian, dan unduh CV.
-  let { open = $bindable(false), onsearch }: { open?: boolean; onsearch: () => void } = $props();
-
-  const cvHref = $derived(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cv/?lang=${settings.lang}&print=1`);
+  // Panel Pusat Kontrol ala macOS: tema dan bahasa.
+  // Pencarian ada di menu bar (⌘K); unduh CV ada di jendela Profil.
+  let { open = $bindable(false) }: { open?: boolean } = $props();
 
   const tile = 'rounded-[16px] bg-white/80 shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.06)] dark:bg-white/[0.09] dark:shadow-[inset_0_0_0_0.5px_rgb(255_255_255/0.06)]';
   const circle = 'grid size-8 shrink-0 place-items-center rounded-full transition';
@@ -64,26 +63,5 @@
       </div>
     </div>
 
-    <!-- Cari -->
-    <button
-      onclick={() => {
-        open = false;
-        onsearch();
-      }}
-      class="{tile} flex flex-col items-start gap-2 p-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#007aff]"
-    >
-      <span class="{circle} {circleOff}">
-        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
-      </span>
-      <span class="font-semibold">{t('search')} <span class="font-normal opacity-50">⌘K</span></span>
-    </button>
-
-    <!-- Unduh CV -->
-    <a href={cvHref} target="_blank" rel="noopener" onclick={() => (open = false)} class="{tile} flex flex-col items-start gap-2 p-2.5 focus-visible:outline-2 focus-visible:outline-[#007aff]">
-      <span class="{circle} {circleOff}">
-        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
-      </span>
-      <span class="font-semibold">{t('cvShort')} <span class="font-normal opacity-50">PDF</span></span>
-    </a>
   </div>
 {/if}

@@ -11,9 +11,9 @@ const heads = {
   profile: { id: 'Profil', en: 'Profile' },
   interests: { id: 'Minat riset', en: 'Research interests' },
   education: { id: 'Pendidikan', en: 'Education' },
-  research: { id: 'Riset', en: 'Research' },
+  research: { id: 'Penelitian', en: 'Research' },
   publications: { id: 'Publikasi', en: 'Publications' },
-  teaching: { id: 'Pengajaran', en: 'Teaching' },
+  teaching: { id: 'Mengajar', en: 'Teaching' },
   metrics: { id: 'Sitasi', en: 'Citations' },
   print: { id: 'Unduh / cetak PDF', en: 'Download / print PDF' },
   back: { id: '← Kembali', en: '← Back' },
@@ -34,6 +34,8 @@ const p = (v: L, l: Lang) => pick(v, l);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>CV · {profile.name}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <script is:inline>
       // Pilih bahasa dari ?lang=, lalu dari pilihan terakhir di situs
       (function () {

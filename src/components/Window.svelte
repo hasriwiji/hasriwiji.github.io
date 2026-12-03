@@ -3,7 +3,7 @@
   import { scale } from 'svelte/transition';
   import { folders } from '../data/profile';
   import { t, tr } from '../lib/settings.svelte';
-  import MacIcon from './MacIcon.svelte';
+  import FolderIcon from './FolderIcon.svelte';
   import WindowContent from './WindowContent.svelte';
 
   let {
@@ -42,10 +42,29 @@
     y = Math.max(48, window.innerHeight * 0.1 + step);
   });
 
-  // Kembali ke atas saat pindah folder lewat sidebar
+  let chips: HTMLElement;
+
+  // Riwayat folder untuk tombol ‹ › seperti Finder
+  let hist = $state<string[]>([]);
+  let pos = $state(0);
+  $effect(() => {
+    if (hist[pos] === fid) return;
+    hist = [...hist.slice(0, pos + 1), fid];
+    pos = hist.length - 1;
+  });
+  function go(d: number) {
+    const p = pos + d;
+    if (p < 0 || p >= hist.length) return;
+    pos = p;
+    onnavigate(hist[p]);
+  }
+
+  // Kembali ke atas saat pindah folder; di HP chip aktif digeser ke tengah
   $effect(() => {
     fid;
     body?.scrollTo({ top: 0 });
+    const c = chips?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (c && chips) chips.scrollTo({ left: c.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
   });
 
   function down(e: PointerEvent) {
@@ -90,7 +109,7 @@
   style="--x:{x}px;--y:{y}px;z-index:{z}"
   class="fixed flex overflow-hidden bg-[#f7f7f9]/90 text-[#1d1d1f] ring-1 ring-black/10 dark:bg-[#26262a]/90 dark:text-[#f5f5f7] dark:ring-white/10 backdrop-blur-3xl backdrop-saturate-150 transition-shadow
     {active ? 'shadow-[0_30px_80px_-10px_rgb(0_0_0/0.5),0_0_0_0.5px_rgb(0_0_0/0.2)]' : 'shadow-[0_12px_40px_-8px_rgb(0_0_0/0.35)]'}
-    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px]
+    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px] max-md:bg-[#f2f2f7] max-md:backdrop-blur-none max-md:dark:bg-black
     md:rounded-[26px] md:max-xl:top-[calc(50%+22px)] md:max-xl:left-1/2 md:max-xl:h-[min(640px,calc(100dvh-76px))] md:max-xl:w-[min(820px,92vw)] md:max-xl:-translate-x-1/2 md:max-xl:-translate-y-1/2
     xl:top-(--y) xl:left-(--x) xl:h-[min(560px,calc(100dvh-140px))] xl:w-[min(820px,94vw)]"
 >
@@ -112,7 +131,7 @@
             aria-current={f.id === fid ? 'page' : undefined}
             class="flex w-full items-center gap-2 rounded-lg px-2 py-[5px] text-left text-[13px] transition {f.id === fid ? 'bg-black/[0.08] font-semibold dark:bg-white/[0.12]' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'} focus-visible:outline-2 focus-visible:outline-sky-600"
           >
-            <MacIcon name={f.id} class="w-[18px] shrink-0" />
+            <FolderIcon class="h-[15px] w-[18px] shrink-0" />
             {tr(f.title)}
           </button>
         </li>
@@ -123,17 +142,18 @@
   <!-- HP: sheet ala iOS dengan tombol Tutup dan pindah folder lewat chip -->
   <div class="shrink-0 md:hidden">
     <div class="mx-auto mt-2 h-1.5 w-10 rounded-full bg-black/15 dark:bg-white/25" aria-hidden="true"></div>
-    <div class="flex items-center justify-between px-5 pt-3 pb-2">
-      <h2 class="text-[22px] font-bold">{tr(folder.title)}</h2>
-      <button onclick={onclose} class="rounded-full bg-black/[0.06] px-3.5 py-1.5 text-[15px] font-semibold text-[#007aff] focus-visible:outline-2 focus-visible:outline-[#007aff] dark:bg-white/10 dark:text-[#0a84ff]">{t('close')}</button>
+    <div class="flex justify-end px-4 pt-1">
+      <button onclick={onclose} class="py-1 text-[17px] font-semibold text-[#007aff] focus-visible:outline-2 focus-visible:outline-[#007aff] dark:text-[#0a84ff]">{t('close')}</button>
     </div>
-    <ul class="flex gap-2 overflow-x-auto px-5 pb-3 [scrollbar-width:none]">
+    <h2 class="px-4 pb-3 text-[30px] leading-tight font-bold tracking-tight">{tr(folder.title)}</h2>
+    <!-- Chip folder bisa digeser; ujung kanan memudar sebagai petunjuk -->
+    <ul bind:this={chips} class="flex gap-2 overflow-x-auto px-4 pb-3 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none]">
       {#each folders as f}
         <li class="shrink-0">
           <button
             onclick={() => onnavigate(f.id)}
             aria-current={f.id === fid ? 'page' : undefined}
-            class="rounded-full px-3.5 py-1.5 text-[13px] font-medium {f.id === fid ? 'bg-[#1c1c1e] text-white dark:bg-white dark:text-black' : 'bg-black/[0.06] text-black/70 dark:bg-white/10 dark:text-white/75'}"
+            class="rounded-full px-3.5 py-1.5 text-[14px] font-medium {f.id === fid ? 'bg-[#007aff] text-white dark:bg-[#0a84ff]' : 'bg-white text-black/75 shadow-[0_0_0_0.5px_rgb(0_0_0/0.08)] dark:bg-[#1c1c1e] dark:text-white/80'}"
           >{tr(f.title)}</button>
         </li>
       {/each}
@@ -149,13 +169,18 @@
       onpointercancel={up}
       class="hidden h-14 shrink-0 items-center gap-3 pr-5 pl-3 select-none md:flex"
     >
-      <div class="hidden items-center gap-1 text-black/35 md:flex dark:text-white/35" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7" /></svg>
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7" /></svg>
+      <div class="flex items-center">
+        {#each [{ d: -1, path: 'M15 5l-7 7 7 7', label: t('back') }, { d: 1, path: 'M9 5l7 7-7 7', label: t('forward') }] as b}
+          {@const ok = b.d < 0 ? pos > 0 : pos < hist.length - 1}
+          <button onclick={() => go(b.d)} disabled={!ok} aria-label={b.label} title={b.label}
+            class="grid size-7 place-items-center rounded-md transition {ok ? 'text-black/60 hover:bg-black/[0.06] dark:text-white/65 dark:hover:bg-white/10' : 'text-black/20 dark:text-white/20'} focus-visible:outline-2 focus-visible:outline-sky-600">
+            <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={b.path} /></svg>
+          </button>
+        {/each}
       </div>
       <h2 class="truncate text-[15px] font-bold">{tr(folder.title)}</h2>
     </header>
-    <div bind:this={body} class="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 md:px-8 md:pb-8">
+    <div bind:this={body} class="flex-1 overflow-y-auto overscroll-contain px-4 pt-1 pb-10 md:px-8 md:pt-0 md:pb-8">
       <WindowContent {folder} />
     </div>
   </div>

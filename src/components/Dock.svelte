@@ -1,12 +1,10 @@
 <script lang="ts">
-  import { folders } from '../data/profile';
-  import MacIcon from './MacIcon.svelte';
-  import { t, tr } from '../lib/settings.svelte';
+  import { links } from '../data/profile';
+  import SocialTile from './SocialTile.svelte';
+  import { t } from '../lib/settings.svelte';
 
-  let { running, onopen, onsearch }: { running: Set<string>; onopen: (id: string) => void; onsearch: () => void } = $props();
-
-  // Item pertama dock: Spotlight (⌘K), lalu folder-folder
-  const apps = $derived([{ id: 'spotlight', label: `${t('search')} (⌘K)` }, ...folders.map((f) => ({ id: f.id, label: tr(f.title) }))]);
+  // Dock desktop berisi tautan sosial media; isi portofolio dibuka lewat folder di desktop
+  const apps = links;
 
   const BASE = 40;
   const MAX = 1.4;
@@ -42,13 +40,22 @@
     onmouseleave={() => (mouseX = null)}
     class="glass pointer-events-auto flex max-w-full items-end gap-2.5 overflow-x-auto rounded-2xl px-3 py-2 max-md:[&_li]:!w-11 md:overflow-visible"
   >
-    {#each apps as f, i}
+    {#each apps as l, i}
       <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
-        <button onclick={() => (f.id === 'spotlight' ? onsearch() : onopen(f.id))} aria-label={f.id === 'spotlight' ? f.label : `${t('openApp')} ${f.label}`} class="block w-full rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]">
-          <MacIcon name={f.id} class="w-full drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)]" />
-        </button>
-        <span class="tip">{f.label}</span>
-        <span class="absolute -bottom-[5px] left-1/2 size-[3px] -translate-x-1/2 rounded-full bg-black/70 transition-opacity dark:bg-white/80 {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
+        {#if l.href}
+          <a
+            href={l.href}
+            target={l.href.startsWith('mailto:') ? undefined : '_blank'}
+            rel="noopener"
+            aria-label={l.label}
+            class="block rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+          >
+            <SocialTile icon={l.icon} class="w-full rounded-[23%]" />
+          </a>
+        {:else}
+          <span class="block cursor-default" aria-label="{l.label} ({t('noLink')})"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></span>
+        {/if}
+        <span class="tip">{l.label}</span>
       </li>
     {/each}
 

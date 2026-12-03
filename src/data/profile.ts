@@ -99,10 +99,10 @@ export const about = {
 };
 
 export const folders: Folder[] = [
-  { id: 'tentang', title: { id: 'Tentang', en: 'About' }, kind: 'about' },
+  { id: 'tentang', title: { id: 'Profil', en: 'About' }, kind: 'about' },
   {
     id: 'riset',
-    title: { id: 'Riset', en: 'Research' },
+    title: { id: 'Penelitian', en: 'Research' },
     kind: 'research',
     items: [
       {
@@ -141,7 +141,7 @@ export const folders: Folder[] = [
   },
   {
     id: 'pengajaran',
-    title: { id: 'Pengajaran', en: 'Teaching' },
+    title: { id: 'Mengajar', en: 'Teaching' },
     kind: 'teaching',
     items: [
       { name: { id: 'Analisis Deret Waktu', en: 'Time Series Analysis' }, note: 'S1' },
@@ -152,7 +152,7 @@ export const folders: Folder[] = [
   },
   {
     id: 'software',
-    title: 'Software',
+    title: { id: 'Perangkat Lunak', en: 'Software' },
     kind: 'software',
     items: [
       {
@@ -179,7 +179,7 @@ export const folders: Folder[] = [
   },
   {
     id: 'pengalaman',
-    title: { id: 'Pengalaman', en: 'Experience' },
+    title: { id: 'Karier', en: 'Career' },
     kind: 'timeline',
     groups: [
       {
@@ -200,7 +200,7 @@ export const folders: Folder[] = [
   },
   {
     id: 'kegiatan',
-    title: { id: 'Kegiatan', en: 'Activities' },
+    title: { id: 'Pengabdian', en: 'Outreach' },
     kind: 'timeline',
     groups: [
       {

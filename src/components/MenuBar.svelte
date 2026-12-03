@@ -147,4 +147,4 @@
   </div>
 </div>
 
-<ControlCentre bind:open={cc} {onsearch} />
+<ControlCentre bind:open={cc} />

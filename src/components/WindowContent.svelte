@@ -16,13 +16,15 @@
     return [...groups];
   }
 
-  const label = 'text-sm font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400';
+  const label = 'mb-2 px-1 text-[12px] font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400';
   const muted = 'text-neutral-600 dark:text-neutral-400';
   const link = 'text-sky-800 underline-offset-4 hover:underline dark:text-sky-400';
+  // Isi ditaruh di kartu putih ala daftar berkelompok iOS / System Settings macOS
+  const card = 'rounded-xl bg-white px-4 shadow-[0_0_0_0.5px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.04)] dark:bg-white/[0.06] max-md:dark:bg-[#1c1c1e] md:px-5';
 </script>
 
 {#snippet timeline(items: TimelineItem[])}
-  <ol class="divide-y divide-black/5 dark:divide-white/10">
+  <ol class="divide-y divide-black/5 dark:divide-white/10 {card}">
     {#each items as item}
       <li class="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-4">
         <span class="text-sm text-neutral-500 tabular-nums dark:text-neutral-400">{tr(item.period)}</span>
@@ -35,13 +37,16 @@
   </ol>
 {/snippet}
 
-<div class="space-y-6 leading-relaxed text-neutral-800 dark:text-neutral-200">
+<div class="space-y-5 leading-relaxed text-neutral-800 dark:text-neutral-200">
   {#if folder.kind === 'about'}
-    <div class="flex flex-wrap items-start justify-between gap-4">
-      <div>
-        <p class="text-2xl font-bold tracking-tight">{profile.name}</p>
-        <p class="text-neutral-500 dark:text-neutral-400">{profile.degrees}</p>
-        <p class="mt-1 text-neutral-700 dark:text-neutral-300">{tr(profile.role)}, {profile.affiliation}</p>
+    <div class="flex flex-wrap items-center gap-4 {card} py-4">
+      {#if profile.photo}
+        <img src={profile.photo} alt="" width="300" height="300" class="size-16 shrink-0 rounded-full object-cover md:size-[72px]" />
+      {/if}
+      <div class="min-w-0 flex-1">
+        <p class="text-xl leading-tight font-bold tracking-tight md:text-2xl">{profile.name}</p>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400">{profile.degrees}</p>
+        <p class="mt-0.5 text-sm text-neutral-700 dark:text-neutral-300">{tr(profile.role)}, {profile.affiliation}</p>
       </div>
       <a
         href={cvHref}
@@ -53,12 +58,14 @@
         {t('downloadCv')}
       </a>
     </div>
-    {#each about.bio as p}
-      <p>{tr(p)}</p>
-    {/each}
+    <div class="space-y-3 {card} py-3.5">
+      {#each about.bio as p}
+        <p>{tr(p)}</p>
+      {/each}
+    </div>
     <div>
-      <h3 class="mb-2 {label}">{t('interests')}</h3>
-      <ul class="flex flex-wrap gap-2">
+      <h3 class={label}>{t('interests')}</h3>
+      <ul class="flex flex-wrap gap-2 {card} py-3.5">
         {#each about.interests as tag}
           <li class="rounded-full bg-neutral-100 px-3 py-1 text-sm dark:bg-white/10">{tr(tag)}</li>
         {/each}
@@ -69,13 +76,13 @@
       {@render timeline(about.education)}
     </div>
     <div>
-      <h3 class="mb-1 {label}">{t('contact')}</h3>
-      <p><a class="font-medium {link}" href="mailto:{profile.email}">{profile.email}</a></p>
-      <p class="text-sm {muted}">{tr(profile.office)}</p>
+      <h3 class={label}>{t('contact')}</h3>
+      <div class="{card} py-3"><p><a class="font-medium {link}" href="mailto:{profile.email}">{profile.email}</a></p>
+      <p class="text-sm {muted}">{tr(profile.office)}</p></div>
     </div>
   {:else if folder.kind === 'research'}
     {#each folder.items as item}
-      <article>
+      <article class="{card} py-3.5">
         <h3 class="text-lg font-semibold">{tr(item.title)}</h3>
         <p class={muted}>{tr(item.text)}</p>
       </article>
@@ -83,10 +90,10 @@
   {:else if folder.kind === 'publications'}
     {#each byYear(folder.items) as [year, pubs]}
       <section>
-        <h3 class="mb-2 text-sm font-semibold text-neutral-500 tabular-nums dark:text-neutral-400">{year}</h3>
-        <ul class="space-y-4">
+        <h3 class="{label} tabular-nums">{year}</h3>
+        <ul class="divide-y divide-black/[0.08] dark:divide-white/10 {card}">
           {#each pubs as p}
-            <li>
+            <li class="py-3">
               {#if p.href}
                 <a href={p.href} target="_blank" rel="noopener" class="font-semibold {link}">{p.title}</a>
               {:else}
@@ -100,8 +107,8 @@
       </section>
     {/each}
   {:else if folder.kind === 'teaching'}
-    <p class={muted}>{t('teachingIntro')}</p>
-    <ul class="divide-y divide-black/5 dark:divide-white/10">
+    <p class="px-1 {muted}">{t('teachingIntro')}</p>
+    <ul class="divide-y divide-black/5 dark:divide-white/10 {card}">
       {#each folder.items as c}
         <li class="flex items-baseline justify-between gap-4 py-3">
           {#if c.href}
@@ -114,8 +121,8 @@
       {/each}
     </ul>
   {:else if folder.kind === 'software'}
-    <p class={muted}>{t('softwareIntro')}</p>
-    <ul class="divide-y divide-black/5 dark:divide-white/10">
+    <p class="px-1 {muted}">{t('softwareIntro')}</p>
+    <ul class="divide-y divide-black/5 dark:divide-white/10 {card}">
       {#each folder.items as s}
         <li class="flex items-center gap-4 py-4">
           <SoftwareIcon kind={s.icon} class="size-16 shrink-0" />
@@ -124,11 +131,6 @@
             <p class="text-[13px] text-neutral-500 dark:text-neutral-400">{tr(s.type)}</p>
             <p class="mt-1 text-sm leading-snug {muted}">{tr(s.text)}</p>
           </div>
-          {#if s.href}
-            <a href={s.href} target="_blank" rel="noopener" class="shrink-0 rounded-full bg-black/[0.06] px-4 py-1.5 text-[13px] font-bold text-[#007aff] transition hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-[#007aff] dark:bg-white/10 dark:text-[#0a84ff] dark:hover:bg-white/15">{t('open')}</a>
-          {:else}
-            <span class="shrink-0 rounded-full bg-black/[0.04] px-4 py-1.5 text-[13px] font-bold text-black/30 dark:bg-white/5 dark:text-white/30" title={t('noLink')}>{t('soon')}</span>
-          {/if}
         </li>
       {/each}
     </ul>

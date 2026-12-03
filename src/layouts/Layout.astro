@@ -11,6 +11,10 @@ const {
   title = 'Portofolio',
   description = 'Statistics Lecturer, Institut Teknologi Sepuluh Nopember',
 } = Astro.props;
+
+// Pratinjau tautan (WhatsApp, Telegram, LinkedIn, X): butuh URL absolut
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
 ---
 
 <!doctype html>
@@ -19,8 +23,29 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Favicon: logo Departemen Statistika ITS (transparan); ikon iPhone berlatar putih karena iOS tidak mendukung transparansi -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
+    <link rel="canonical" href={pageUrl} />
+    <!-- Open Graph: kartu pratinjau saat tautan dibagikan -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hasri Wiji Aqsari" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hasri Wiji Aqsari, Statistics Lecturer at ITS" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <!-- Terapkan tema dan bahasa tersimpan sebelum halaman digambar, supaya tidak berkedip -->
     <script is:inline>
       try {
