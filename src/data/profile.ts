@@ -36,7 +36,7 @@ export const schedule: { title: string; time: string; place: string; color: stri
 // Panel ikon di pojok kanan bawah (2 baris x 5).
 // Kosongkan href ('') bila belum ada: ikon tetap tampil tapi tidak bisa diklik.
 export const links: Link[] = [
-  { label: 'Outlook', href: `mailto:${profile.email}`, icon: 'outlook' },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: 'email' },
   { label: 'Google Scholar', href: '', icon: 'scholar' },
   { label: 'Scopus', href: '', icon: 'scopus' },
   { label: 'SINTA', href: '', icon: 'sinta' },

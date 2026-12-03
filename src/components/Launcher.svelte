@@ -11,12 +11,12 @@
   import { links } from '../data/profile';
   
   // Semua ubin seragam: warna merek penuh + logo resmi monokrom putih.
-  // Logo dari Simple Icons (CC0). Di public/icons: LinkedIn (resmi), Outlook (versi putih dari ikon resmi 2025)
-  // dan SINTA (wayang dari brand_sinta.png situs resmi, dijadikan putih).
+  // Logo dari Simple Icons (CC0); amplop email dari Material Design Icons (Apache 2.0).
+  // Di public/icons: LinkedIn (resmi) dan SINTA (wayang dari brand_sinta.png situs resmi, dijadikan putih).
   type Look = { bg: string; path?: string; src?: string; text?: string; scale?: number; imgScale?: number };
 
   const looks: Record<string, Look> = {
-    outlook: { bg: 'linear-gradient(160deg,#1490df,#0a5bc4)', src: '/icons/outlook-mono.svg', imgScale: 0.62 },
+    email: { bg: 'linear-gradient(160deg,#4cb8ff,#0a6fe6)', path: 'm20 8l-8 5l-8-5V6l8 5l8-5m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2', scale: 0.58 },
     scholar: { bg: '#4285f4', path: siGooglescholar.path },
     scopus: { bg: '#e9711c', path: siScopus.path, scale: 0.62 },
     sinta: { bg: 'rgb(17 89 110)', src: '/icons/sinta.png' },
