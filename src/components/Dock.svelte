@@ -4,9 +4,9 @@
 
   let { running, onopen }: { running: Set<string>; onopen: (id: string) => void } = $props();
 
-  const BASE = 52;
-  const MAX = 1.55;
-  const RANGE = 140;
+  const BASE = 40;
+  const MAX = 1.4;
+  const RANGE = 110;
 
   let mouseX = $state<number | null>(null);
   let items: HTMLElement[] = $state([]);
@@ -31,12 +31,12 @@
 
 </script>
 
-<nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-2 z-[900] flex justify-center px-2">
+<nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-6 z-[900] xl:bottom-[70px] flex justify-center px-2">
   <ul
     onmouseenter={enter}
     onmousemove={(e) => (mouseX = e.clientX)}
     onmouseleave={() => (mouseX = null)}
-    class="glass pointer-events-auto flex max-w-full items-end gap-1.5 overflow-x-auto rounded-[28px] px-2 pt-2 pb-2 max-md:[&_li]:!w-11 md:overflow-visible"
+    class="glass pointer-events-auto flex max-w-full items-end gap-2.5 overflow-x-auto rounded-2xl px-3 py-2 max-md:[&_li]:!w-11 md:overflow-visible"
   >
     {#each folders as f, i}
       <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
@@ -44,7 +44,7 @@
           <MacIcon name={f.id} class="w-full drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)]" />
         </button>
         <span class="tip">{f.title}</span>
-        <span class="absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-black/70 transition-opacity {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
+        <span class="absolute -bottom-[5px] left-1/2 size-[3px] -translate-x-1/2 rounded-full bg-black/70 transition-opacity {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
       </li>
     {/each}
 
