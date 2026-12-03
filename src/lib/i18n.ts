@@ -36,6 +36,11 @@ export const ui = {
   darkOn: { id: 'Mode gelap', en: 'Dark mode' },
   darkOff: { id: 'Mode terang', en: 'Light mode' },
   language: { id: 'Ganti bahasa ke English', en: 'Switch language to Indonesian' },
+  controlCentre: { id: 'Pusat Kontrol', en: 'Control Centre' },
+  on: { id: 'Nyala', en: 'On' },
+  off: { id: 'Mati', en: 'Off' },
+  langLabel: { id: 'Bahasa', en: 'Language' },
+  cvShort: { id: 'Unduh CV', en: 'Download CV' },
   days: { id: 'MSSRKJS', en: 'SMTWTFS' },
 } as const;
 

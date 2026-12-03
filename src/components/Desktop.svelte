@@ -156,7 +156,7 @@
   </div>
 </main>
 
-<div class="hidden md:block {wins.length ? 'max-xl:!hidden' : ''}"><Dock {running} onopen={open} /></div>
+<div class="hidden md:block {wins.length ? 'max-xl:!hidden' : ''}"><Dock {running} onopen={open} onsearch={() => (searching = true)} /></div>
 
 <!-- HP dan tablet: latar redup di belakang jendela, ketuk untuk menutup -->
 {#if wins.length}

@@ -20,6 +20,7 @@
     software: ['#4b4b52', '#161618'],
     pengalaman: ['#fdf0d5', '#ecc98a'],
     kegiatan: ['#ffffff', '#e9e9ee'],
+    spotlight: ['#8e9bff', '#4a3fd9'],
   };
   const bg = $derived(bgs[name] ?? ['#ddd', '#999']);
 
@@ -151,6 +152,15 @@
         <rect x="44" y="46.5" width="12" height="10" rx="2.4" fill={url('gold')} />
         <rect x="48" y="50.2" width="4" height="2.6" rx="1" fill="#9a6a12" />
       </g>
+    {:else if name === 'spotlight'}
+      <!-- kaca pembesar (Spotlight) -->
+      <g filter={url('drop')}>
+        <path d="M58.5 58.5 74 74" stroke="#2a2470" stroke-width="11" stroke-linecap="round" />
+        <path d="M58.5 58.5 74 74" stroke={url('paper')} stroke-width="7.5" stroke-linecap="round" />
+        <circle cx="44" cy="44" r="20" fill={url('glass')} stroke={url('paper')} stroke-width="7" />
+        <path d="M33 38a13 13 0 0 1 8-8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".9" />
+      </g
+    >
     {:else if name === 'kegiatan'}
       <!-- kalender dengan tanggal hari ini -->
       <text x="50" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#ff3b30" font-family="inherit" letter-spacing=".5">{weekday}</text>

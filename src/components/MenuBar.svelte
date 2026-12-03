@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { folders, profile } from '../data/profile';
-  import { loc, setDark, setLang, settings, t, tr } from '../lib/settings.svelte';
+  import { loc, t, tr } from '../lib/settings.svelte';
+  import ControlCentre from './ControlCentre.svelte';
 
   let { onopen, onsearch }: { onopen: (id: string) => void; onsearch: () => void } = $props();
 
@@ -17,35 +18,9 @@
   const clock = $derived(now ? `${now.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' })}  ${short}` : '');
 
   const menu = folders.filter((f) => ['tentang', 'riset', 'publikasi', 'pengajaran'].includes(f.id));
+  let cc = $state(false);
   const btn = 'grid place-items-center rounded-md transition hover:bg-black/[0.07] dark:hover:bg-white/10 focus-visible:bg-black/10 focus-visible:outline-none';
 </script>
-
-{#snippet sun(cls: string)}
-  <svg viewBox="0 0 24 24" class={cls} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
-  </svg>
-{/snippet}
-
-{#snippet moon(cls: string)}
-  <svg viewBox="0 0 24 24" class={cls} fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg>
-{/snippet}
-
-<!-- Tombol segmen: pilihan aktif disorot, seperti kontrol segmen macOS/iOS -->
-{#snippet toggles(big: boolean)}
-  {@const h = big ? 'h-7' : 'h-[22px]'}
-  {@const seg = `${big ? 'h-6 min-w-8 px-2 text-[12px]' : 'h-[18px] min-w-7 px-1.5 text-[11px]'} grid place-items-center rounded-full font-bold transition focus-visible:outline-2 focus-visible:outline-[#007aff]`}
-  {@const on = 'bg-white text-[#1c1c1e] shadow-[0_1px_3px_rgb(0_0_0/0.18)] dark:bg-white/90'}
-  {@const off = 'opacity-60 hover:opacity-100'}
-  {@const icon = big ? 'size-3.5' : 'size-3'}
-  <div role="group" aria-label="Bahasa / Language" class="flex {h} items-center gap-0.5 rounded-full bg-black/[0.08] p-0.5 dark:bg-white/[0.14]">
-    <button onclick={() => setLang('id')} aria-pressed={settings.lang === 'id'} class="{seg} {settings.lang === 'id' ? on : off}">ID</button>
-    <button onclick={() => setLang('en')} aria-pressed={settings.lang === 'en'} class="{seg} {settings.lang === 'en' ? on : off}">EN</button>
-  </div>
-  <div role="group" aria-label={t('darkOn')} class="flex {h} items-center gap-0.5 rounded-full bg-black/[0.08] p-0.5 dark:bg-white/[0.14]">
-    <button onclick={() => setDark(false)} aria-pressed={!settings.dark} aria-label={t('darkOff')} title={t('darkOff')} class="{seg} {!settings.dark ? on : off}">{@render sun(icon)}</button>
-    <button onclick={() => setDark(true)} aria-pressed={settings.dark} aria-label={t('darkOn')} title={t('darkOn')} class="{seg} {settings.dark ? on : off}">{@render moon(icon)}</button>
-  </div>
-{/snippet}
 
 {#snippet searchIcon()}
   <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -79,9 +54,21 @@
       <rect x="2.5" y="2.5" width="16" height="9" rx="2" fill="currentColor" stroke="none" />
       <path d="M26 5v4" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.6" />
     </svg>
-    {@render toggles(false)}
     <button onclick={onsearch} class="{btn} size-6" aria-label="{t('search')} (⌘K)" title="{t('search')} (⌘K)">
       {@render searchIcon()}
+    </button>
+    <!-- Pusat Kontrol: tema, bahasa, unduh CV -->
+    <button
+      onclick={() => (cc = !cc)}
+      aria-expanded={cc}
+      aria-label={t('controlCentre')}
+      title={t('controlCentre')}
+      class="{btn} h-6 w-7 {cc ? 'bg-black/[0.1] dark:bg-white/15' : ''}"
+    >
+      <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="5.5" rx="2.75" /><rect x="3" y="13.5" width="18" height="5.5" rx="2.75" />
+        <circle cx="15.5" cy="7.75" r="1.6" fill="currentColor" /><circle cx="8.5" cy="16.25" r="1.6" fill="currentColor" />
+      </svg>
     </button>
   </div>
   <span class="min-w-[9.5rem] pl-2 text-right font-medium whitespace-pre tabular-nums">{clock}</span>
@@ -92,11 +79,17 @@
   class="fixed inset-x-0 top-0 z-[1000] flex h-11 items-center justify-between bg-[#fbfbfa]/80 px-6 text-[15px] font-semibold text-[#1c1c1e] backdrop-blur-xl xl:hidden dark:bg-[#16161a]/80 dark:text-[#f5f5f7]"
 >
   <span class="tabular-nums" aria-hidden="true">{short}</span>
-  <div class="flex items-center gap-1.5">
-    {@render toggles(true)}
-    <span class="mr-1 ml-1 h-4 w-px bg-current opacity-20" aria-hidden="true"></span>
+  <button
+    onclick={() => (cc = !cc)}
+    aria-expanded={cc}
+    aria-label={t('controlCentre')}
+    class="-mr-2 flex items-center gap-1.5 rounded-full px-2 py-1 transition {cc ? 'bg-black/[0.08] dark:bg-white/15' : ''} focus-visible:outline-2 focus-visible:outline-[#007aff]"
+  >
+    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="5.5" rx="2.75" /><rect x="3" y="13.5" width="18" height="5.5" rx="2.75" /><circle cx="15.5" cy="7.75" r="1.6" fill="currentColor" /><circle cx="8.5" cy="16.25" r="1.6" fill="currentColor" /></svg>
     <svg viewBox="0 0 18 12" class="h-3" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
     <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0 M5.5 12.5a10 10 0 0 1 13 0 M9 16a5 5 0 0 1 6 0" /><circle cx="12" cy="19.5" r="1" fill="currentColor" /></svg>
     <svg viewBox="0 0 28 14" class="h-3.5" fill="none" stroke="currentColor" aria-hidden="true"><rect x="0.75" y="0.75" width="23" height="12.5" rx="3.5" stroke-opacity="0.5" /><rect x="2.5" y="2.5" width="16" height="9" rx="2" fill="currentColor" stroke="none" /><path d="M26 5v4" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.5" /></svg>
-  </div>
+  </button>
 </div>
+
+<ControlCentre bind:open={cc} {onsearch} />
