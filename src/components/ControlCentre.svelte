@@ -7,7 +7,7 @@
 
   const cvHref = $derived(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cv/?lang=${settings.lang}&print=1`);
 
-  const tile = 'rounded-[16px] bg-white/55 shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.06)] dark:bg-white/[0.09] dark:shadow-[inset_0_0_0_0.5px_rgb(255_255_255/0.06)]';
+  const tile = 'rounded-[16px] bg-white/80 shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.06)] dark:bg-white/[0.09] dark:shadow-[inset_0_0_0_0.5px_rgb(255_255_255/0.06)]';
   const circle = 'grid size-8 shrink-0 place-items-center rounded-full transition';
   const circleOff = 'bg-black/[0.08] text-[#1c1c1e] dark:bg-white/15 dark:text-white';
   const circleOn = 'bg-[#007aff] text-white';
@@ -28,7 +28,7 @@
     role="dialog"
     aria-label={t('controlCentre')}
     transition:scale={{ start: 0.96, duration: 140 }}
-    class="glass fixed top-12 right-2 z-[1101] grid w-[min(320px,calc(100vw-16px))] origin-top-right grid-cols-2 gap-2.5 rounded-[22px] p-2.5 text-[13px] xl:top-9"
+    class="glass-menu fixed top-12 right-2 z-[1101] grid w-[min(320px,calc(100vw-16px))] origin-top-right grid-cols-2 gap-2.5 rounded-[22px] p-2.5 text-[13px] xl:top-9"
   >
     <!-- Mode gelap -->
     <button onclick={() => setDark(!settings.dark)} aria-pressed={settings.dark} class="{tile} col-span-2 flex items-center gap-3 p-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#007aff]">
