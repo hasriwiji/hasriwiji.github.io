@@ -91,7 +91,7 @@
   class="fixed flex overflow-hidden bg-[#f7f7f9]/90 text-[#1d1d1f] ring-1 ring-black/10 dark:bg-[#26262a]/90 dark:text-[#f5f5f7] dark:ring-white/10 backdrop-blur-3xl backdrop-saturate-150 transition-shadow
     {active ? 'shadow-[0_30px_80px_-10px_rgb(0_0_0/0.5),0_0_0_0.5px_rgb(0_0_0/0.2)]' : 'shadow-[0_12px_40px_-8px_rgb(0_0_0/0.35)]'}
     max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px]
-    md:rounded-[26px] md:max-xl:top-1/2 md:max-xl:left-1/2 md:max-xl:h-[min(640px,82dvh)] md:max-xl:w-[min(820px,92vw)] md:max-xl:-translate-x-1/2 md:max-xl:-translate-y-1/2
+    md:rounded-[26px] md:max-xl:top-[calc(50%+22px)] md:max-xl:left-1/2 md:max-xl:h-[min(640px,calc(100dvh-76px))] md:max-xl:w-[min(820px,92vw)] md:max-xl:-translate-x-1/2 md:max-xl:-translate-y-1/2
     xl:top-(--y) xl:left-(--x) xl:h-[min(560px,calc(100dvh-140px))] xl:w-[min(820px,94vw)]"
 >
   <!-- Sidebar mengambang -->

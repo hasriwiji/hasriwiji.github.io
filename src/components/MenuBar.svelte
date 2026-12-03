@@ -126,7 +126,7 @@
 
 <!-- HP dan tablet: status bar ala iOS/iPadOS -->
 <div
-  class="fixed inset-x-0 top-0 z-[1000] flex h-11 items-center justify-between bg-[#fbfbfa]/80 px-6 text-[15px] font-semibold text-[#1c1c1e] backdrop-blur-xl xl:hidden dark:bg-[#16161a]/80 dark:text-[#f5f5f7]"
+  class="fixed inset-x-0 top-0 z-[1000] flex h-11 items-center justify-between bg-[#fbfbfa]/95 px-6 text-[15px] font-semibold text-[#1c1c1e] backdrop-blur-xl xl:hidden dark:bg-[#16161a]/95 dark:text-[#f5f5f7]"
 >
   <span class="tabular-nums" aria-hidden="true">{short}</span>
   <div class="relative -mr-2">

@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { folders, profile, type Publication } from '../data/profile';
   import { loc, t, tr } from '../lib/settings.svelte';
+  import { draggable } from '../lib/drag';
 
   // Ukuran mengikuti widget macOS: kecil = persegi, sedang = lebar dua kali kecil
   let now = $state<Date | null>(null);
@@ -58,7 +59,7 @@
 
 <div class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(4,150px)]">
   <!-- Jam (kecil) -->
-  <div class="glass grid aspect-square place-items-center rounded-[22px] p-2.5 max-sm:aspect-auto" aria-hidden="true">
+<div use:draggable class="relative xl:cursor-grab xl:touch-none xl:select-none glass grid aspect-square place-items-center rounded-[22px] p-2.5 max-sm:aspect-auto" aria-hidden="true">
     <svg viewBox="0 0 100 100" class="size-full max-sm:max-w-[150px]">
       {#each Array(60) as _, i}
         {#if i % 5 === 0}
@@ -76,7 +77,7 @@
   </div>
 
   <!-- Kalender (kecil) -->
-  <div class="glass rounded-[22px] px-3.5 py-3 sm:aspect-square">
+<div use:draggable class="relative xl:cursor-grab xl:touch-none xl:select-none glass rounded-[22px] px-3.5 py-3 sm:aspect-square">
     <p class="text-[10px] leading-none font-bold tracking-wide text-[#ff3b30] uppercase">{now ? cal.weekday : ' '}</p>
     <p class="mt-0.5 font-display text-[26px] leading-none font-semibold tabular-nums">{now ? cal.today : ' '}</p>
     <div class="mt-2 grid grid-cols-7 text-center text-[7.5px] leading-[13px] font-semibold text-black/60 tabular-nums dark:text-white/70">
@@ -90,7 +91,7 @@
   </div>
 
   <!-- Publikasi terbaru (sedang), gaya widget Now Playing -->
-  <div class="glass col-span-2 flex flex-col justify-between rounded-[22px] p-4 sm:h-[150px]">
+<div use:draggable class="relative xl:cursor-grab xl:touch-none xl:select-none glass col-span-2 flex flex-col justify-between rounded-[22px] p-4 sm:h-[150px]">
     {#if pub}
       <div class="flex gap-3.5">
         <div
@@ -134,7 +135,7 @@
   </div>
 
   <!-- Grafik (sedang), gaya widget Screen Time -->
-  <figure class="glass col-span-2 rounded-[22px] p-4 sm:h-[150px]">
+<figure use:draggable class="relative xl:cursor-grab xl:touch-none xl:select-none glass col-span-2 rounded-[22px] p-4 sm:h-[150px]">
     <figcaption class="flex items-baseline justify-between">
       <span class="text-[10px] font-bold tracking-wide text-[#007aff] uppercase dark:text-[#0a84ff]">{t('normalDist')}</span>
       <span class="font-mono text-[10px] text-black/45 dark:text-white/45">μ = 0, σ = 1</span>
@@ -153,14 +154,14 @@
   </figure>
 
   <!-- Foto (kecil), gaya widget Photos -->
-  <div class="glass aspect-square overflow-hidden rounded-[22px] sm:col-start-1">
+<div use:draggable class="relative xl:cursor-grab xl:touch-none xl:select-none glass aspect-square overflow-hidden rounded-[22px] xl:col-start-1">
     {#if profile.photo}
-      <img src={profile.photo} alt="{t('photo')} {profile.name}" class="size-full object-cover" width="300" height="300" loading="lazy" />
+      <img src={profile.photo} alt="{t('photo')} {profile.name}" class="size-full object-cover" width="300" height="300" loading="lazy" draggable="false" />
     {/if}
   </div>
 
   <!-- Metrik (kecil), gaya widget Stocks -->
-  <div class="glass flex aspect-square flex-col rounded-[22px] px-3.5 py-3">
+<div use:draggable class="relative xl:cursor-grab xl:touch-none xl:select-none glass flex aspect-square flex-col rounded-[22px] px-3.5 py-3">
     <p class="text-[10px] font-bold tracking-wide text-[#34c759] uppercase">Scholar</p>
     <dl class="mt-1 flex-1 space-y-[3px] text-[11px]">
       {#each metrics as m}
