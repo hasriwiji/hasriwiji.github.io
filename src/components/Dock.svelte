@@ -31,7 +31,7 @@
 
 </script>
 
-<nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-2 z-[900] flex justify-center px-2">
+<nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-2 z-[900] flex justify-center px-2 xl:pr-[9rem] xl:pl-[24rem]">
   <ul
     onmouseenter={enter}
     onmousemove={(e) => (mouseX = e.clientX)}
