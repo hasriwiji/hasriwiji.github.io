@@ -112,19 +112,24 @@
     <div class="mt-0.5 flex justify-between font-mono text-[9px] text-black/40"><span>−3σ</span><span>0</span><span>+3σ</span></div>
   </figure>
 
-  <!-- Metrik (sedang), gaya widget Stocks -->
-  <div class="glass col-span-2 flex flex-col rounded-[22px] p-4 sm:h-[150px]">
-    <div class="flex items-baseline justify-between">
-      <p class="text-[10px] font-bold tracking-wide text-[#34c759] uppercase">Google Scholar</p>
-      <p class="text-[9px] text-black/35">{profile.metrics.updated}</p>
-    </div>
-    <dl class="mt-3 grid flex-1 grid-cols-2 gap-x-4 gap-y-2.5">
+  <!-- Foto (kecil), gaya widget Photos -->
+  <div class="glass aspect-square overflow-hidden rounded-[22px] sm:col-start-1">
+    {#if profile.photo}
+      <img src={profile.photo} alt="Foto {profile.name}" class="size-full object-cover" width="300" height="300" loading="lazy" />
+    {/if}
+  </div>
+
+  <!-- Metrik (kecil), gaya widget Stocks -->
+  <div class="glass flex aspect-square flex-col rounded-[22px] px-3.5 py-3">
+    <p class="text-[10px] font-bold tracking-wide text-[#34c759] uppercase">Scholar</p>
+    <dl class="mt-1 flex-1 space-y-[3px] text-[11px]">
       {#each metrics as m}
-        <div>
-          <dt class="text-[10.5px] text-black/50">{m.label}</dt>
-          <dd class="text-[22px] leading-tight font-semibold tabular-nums">{fmt(m.value)}</dd>
+        <div class="flex items-baseline justify-between gap-2">
+          <dt class="text-black/55">{m.label}</dt>
+          <dd class="font-semibold tabular-nums">{fmt(m.value)}</dd>
         </div>
       {/each}
     </dl>
+    <p class="truncate text-[8.5px] text-black/35">{profile.metrics.updated}</p>
   </div>
 </div>

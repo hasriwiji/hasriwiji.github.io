@@ -73,16 +73,7 @@
 
 <main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 md:pb-32 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
   <!-- Sapaan -->
-  <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-[calc(364px+(100%-474px)/2)] xl:-translate-y-1/2 xl:px-[22rem] xl:pt-0">
-    {#if profile.photo}
-      <img
-        src={profile.photo}
-        alt="Foto {profile.name}"
-        width="112"
-        height="112"
-        class="mx-auto mb-6 size-24 rounded-full object-cover shadow-[0_8px_24px_-6px_rgb(0_0_0/0.3)] ring-4 ring-white sm:size-28"
-      />
-    {/if}
+  <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pt-0 xl:pr-[9rem] xl:pl-[24rem]">
     <h1 class="font-display text-[clamp(2.1rem,6.5vw,4.6rem)] xl:text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
       Saya {profile.greetingName}.<br />
       Dosen Statistika di {profile.affiliationShort}.
