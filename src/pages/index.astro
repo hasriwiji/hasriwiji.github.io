@@ -2,9 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Desktop from '../components/Desktop.svelte';
 import { profile } from '../data/profile';
-import { pick } from '../lib/lang';
 ---
 
-<Layout title={`${profile.name} · ${pick(profile.role, 'en')}, ${profile.affiliationShort}`} description={pick(profile.tagline, 'en')}>
+<Layout
+  title={`${profile.name} · Departemen Statistika ITS`}
+  description="Dosen Statistika ITS. Meneliti analisis deret waktu, peramalan, dan ekonometrika. Lihat profil, publikasi, dan mata kuliah."
+>
   <Desktop client:load />
 </Layout>
