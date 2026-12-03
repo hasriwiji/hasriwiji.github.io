@@ -1,12 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Desktop from '../components/Desktop.svelte';
+import { profile } from '../data/profile';
 ---
 
-<Layout>
-  <main class="grid min-h-dvh place-items-center p-6 text-center">
-    <div>
-      <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Portofolio</h1>
-      <p class="mt-4 text-neutral-500">Dosen Statistika, ITS. Sedang dibangun.</p>
-    </div>
-  </main>
+<Layout title={`${profile.name} · ${profile.role}, ${profile.affiliationShort}`} description={profile.tagline}>
+  <Desktop client:load />
 </Layout>

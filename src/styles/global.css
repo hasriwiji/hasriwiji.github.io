@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer components {
+  .widget {
+    @apply rounded-2xl border border-black/5 bg-white shadow-sm shadow-black/5;
+  }
+}
