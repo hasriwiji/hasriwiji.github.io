@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { folders, links } from '../data/profile';
+  import { folders } from '../data/profile';
   import AppIcon from './AppIcon.svelte';
   import { folderStyle } from './ui';
 
@@ -30,15 +30,6 @@
     return BASE * (1 + (MAX - 1) * Math.max(0, Math.cos(Math.min(d / RANGE, 1) * (Math.PI / 2))));
   }
 
-  const linkStyle: Record<string, [string, string]> = {
-    Email: ['#5fd0ff', '#1475e1'],
-    'Google Scholar': ['#6aa8ff', '#2557d6'],
-    Scopus: ['#ff9a4d', '#e2470f'],
-    SINTA: ['#4f7cff', '#1c3fb8'],
-    ORCID: ['#b4e05a', '#5c9a12'],
-    GitHub: ['#4a4a52', '#121216'],
-    LinkedIn: ['#3aa0e6', '#0a5a9c'],
-  };
 </script>
 
 <nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-2 z-[900] flex justify-center px-2">
@@ -59,28 +50,6 @@
       </li>
     {/each}
 
-    <li class="mx-1 h-11 w-px shrink-0 self-center bg-black/15" aria-hidden="true"></li>
-
-    {#each links as l, j}
-      {@const c = linkStyle[l.label] ?? ['#888', '#444']}
-      {@const i = folders.length + j}
-      <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
-        <a
-          href={l.href}
-          target={l.href.startsWith('mailto:') ? undefined : '_blank'}
-          rel="noopener"
-          aria-label={l.label}
-          class="block w-full rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
-        >
-          {#if l.label === 'Email'}
-            <AppIcon glyph="mail" from={c[0]} to={c[1]} class="w-full" />
-          {:else}
-            <AppIcon text={l.short} from={c[0]} to={c[1]} class="w-full text-[clamp(0.8rem,1.6vw,1.05rem)]" />
-          {/if}
-        </a>
-        <span class="tip">{l.label}</span>
-      </li>
-    {/each}
   </ul>
 </nav>
 

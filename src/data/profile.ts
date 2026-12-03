@@ -1,7 +1,7 @@
 // Semua konten situs ada di file ini.
 // Ganti teks dalam [kurung siku] dengan konten asli.
 
-export type Link = { label: string; href: string; short: string; color: string };
+export type Link = { label: string; href: string; icon: string };
 
 export const profile = {
   name: '[Nama Lengkap]',
@@ -15,7 +15,7 @@ export const profile = {
   email: '[email]@its.ac.id',
   office: 'Departemen Statistika, Kampus ITS Sukolilo, Surabaya 60111',
   // Taruh foto di folder public/, lalu isi misalnya '/foto.jpg'
-  photo: null as string | null,
+  photo: '/foto.webp' as string | null,
   metrics: {
     citations: null as number | null,
     hIndex: null as number | null,
@@ -33,14 +33,20 @@ export const schedule: { title: string; time: string; place: string; color: stri
   { title: '[Bimbingan / rapat]', time: 'Kamis, 09.00', place: '[Lokasi]', color: '#bf5af2' },
 ];
 
+// Panel ikon di pojok kanan bawah (2 baris x 5).
+// Kosongkan href ('') bila belum ada: ikon tetap tampil tapi tidak bisa diklik.
 export const links: Link[] = [
-  { label: 'Email', href: `mailto:${profile.email}`, short: '@', color: '#0f766e' },
-  { label: 'Google Scholar', href: '#', short: 'GS', color: '#2563eb' },
-  { label: 'Scopus', href: '#', short: 'Sc', color: '#ea580c' },
-  { label: 'SINTA', href: '#', short: 'Si', color: '#1d4ed8' },
-  { label: 'ORCID', href: '#', short: 'iD', color: '#65a30d' },
-  { label: 'GitHub', href: '#', short: 'GH', color: '#18181b' },
-  { label: 'LinkedIn', href: '#', short: 'in', color: '#0369a1' },
+  { label: 'Outlook', href: `mailto:${profile.email}`, icon: 'outlook' },
+  { label: 'Google Scholar', href: '', icon: 'scholar' },
+  { label: 'Scopus', href: '', icon: 'scopus' },
+  { label: 'SINTA', href: '', icon: 'sinta' },
+  { label: 'ORCID', href: '', icon: 'orcid' },
+  { label: 'ResearchGate', href: '', icon: 'researchgate' },
+  { label: 'LinkedIn', href: '', icon: 'linkedin' },
+  { label: 'GitHub', href: '', icon: 'github' },
+  { label: 'YouTube', href: '', icon: 'youtube' },
+  // Format WhatsApp: https://wa.me/628xxxxxxxxxx
+  { label: 'WhatsApp', href: '', icon: 'whatsapp' },
 ];
 
 export type Folder =

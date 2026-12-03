@@ -1,6 +1,7 @@
 <script lang="ts">
   import { folders, profile } from '../data/profile';
   import Dock from './Dock.svelte';
+  import Launcher from './Launcher.svelte';
   import MenuBar from './MenuBar.svelte';
   import Widgets from './Widgets.svelte';
   import Window from './Window.svelte';
@@ -97,6 +98,10 @@
       {/each}
     </ul>
   </nav>
+
+  <div class="mx-auto xl:absolute xl:right-6 xl:bottom-6 xl:mx-0">
+    <Launcher />
+  </div>
 </main>
 
 <Dock {running} onopen={open} />

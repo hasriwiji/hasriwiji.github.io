@@ -20,5 +20,8 @@
     "svelte": "^5.60.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.39.0"
   }
 }
