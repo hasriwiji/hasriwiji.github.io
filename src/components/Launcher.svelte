@@ -9,14 +9,13 @@
     siYoutube,
   } from 'simple-icons';
   import { links } from '../data/profile';
-  import { outlookPath } from './ui';
-
+  
   // Semua ubin seragam: warna merek penuh + logo resmi monokrom putih.
-  // Logo dari Simple Icons (CC0); Outlook dari Material Design Icons; LinkedIn dari public/icons.
-  type Look = { bg: string; path?: string; src?: string; text?: string; scale?: number };
+  // Logo dari Simple Icons (CC0). Outlook (ikon resmi 2025, ubin putih seperti aplikasinya) dan LinkedIn dari public/icons.
+  type Look = { bg: string; path?: string; src?: string; text?: string; scale?: number; imgScale?: number };
 
   const looks: Record<string, Look> = {
-    outlook: { bg: '#0f6cbd', path: outlookPath },
+    outlook: { bg: '#fff', src: '/icons/outlook.svg', imgScale: 0.78 },
     scholar: { bg: '#4285f4', path: siGooglescholar.path },
     scopus: { bg: '#e9711c', path: siScopus.path, scale: 0.62 },
     sinta: { bg: '#1d4ed8', text: 'SINTA' },
@@ -37,7 +36,7 @@
     aria-hidden="true"
   >
     {#if l.src}
-      <img src={l.src} alt="" width="44" height="44" class="size-full" />
+      <img src={l.src} alt="" width="44" height="44" class={l.imgScale ? 'object-contain' : 'size-full'} style={l.imgScale ? `width:${l.imgScale * 100}%;height:${l.imgScale * 100}%` : ''} />
     {:else if l.path}
       <svg viewBox="0 0 24 24" fill="#fff" style="width:{(l.scale ?? 0.55) * 100}%;height:{(l.scale ?? 0.55) * 100}%">
         <path d={l.path} />
