@@ -119,7 +119,7 @@
         {@const st = folderStyle[f.id]}
         <li>
           <button onclick={() => open(f.id)} class="group flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
-            <AppIcon glyph={st.glyph} from={st.from} to={st.to} class="w-[min(64px,100%)] transition group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-[#007aff] group-focus-visible:ring-offset-2" />
+            <AppIcon path={st.path} bg={st.bg} class="w-[min(64px,100%)] transition group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-[#007aff] group-focus-visible:ring-offset-2" />
             <span class="text-[12px] font-medium text-[#1c1c1e]">{f.title}</span>
           </button>
         </li>

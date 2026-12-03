@@ -113,7 +113,7 @@
             aria-current={f.id === fid ? 'page' : undefined}
             class="flex w-full items-center gap-2 rounded-lg px-2 py-[5px] text-left text-[13px] transition {f.id === fid ? 'bg-black/[0.08] font-semibold' : 'hover:bg-black/[0.04]'} focus-visible:outline-2 focus-visible:outline-sky-600"
           >
-            <AppIcon glyph={s.glyph} from={s.from} to={s.to} class="w-[18px] shrink-0 shadow-none" />
+            <AppIcon path={s.path} bg={s.bg} class="w-[18px] shrink-0 shadow-none" />
             {f.title}
           </button>
         </li>

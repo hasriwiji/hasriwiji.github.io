@@ -43,7 +43,7 @@
       {@const s = folderStyle[f.id]}
       <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
         <button onclick={() => onopen(f.id)} aria-label="Buka {f.title}" class="block w-full rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]">
-          <AppIcon glyph={s.glyph} from={s.from} to={s.to} class="w-full" />
+          <AppIcon path={s.path} bg={s.bg} class="w-full" />
         </button>
         <span class="tip">{f.title}</span>
         <span class="absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-black/70 transition-opacity {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
