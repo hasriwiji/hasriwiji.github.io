@@ -64,7 +64,6 @@
           <line x1="50" y1="5" x2="50" y2="11" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" transform="rotate({i * 6} 50 50)" />
         {/if}
       {/each}
-      <text x="50" y="33" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#8e8e93">SBY</text>
       <line x1="50" y1="50" x2="50" y2="29" stroke="#1c1c1e" stroke-width="3.6" stroke-linecap="round" transform="rotate({hourDeg} 50 50)" />
       <line x1="50" y1="50" x2="50" y2="14" stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round" transform="rotate({minDeg} 50 50)" />
       {#if now}
