@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '../lib/settings.svelte';
   import {
     siGithub,
     siGooglescholar,
@@ -50,7 +51,7 @@
   </span>
 {/snippet}
 
-<nav aria-label="Profil dan kontak" class="glass rounded-2xl p-3">
+<nav aria-label={t('links')} class="glass rounded-2xl p-3">
   <ul class="grid grid-cols-5 gap-2.5">
     {#each links as l}
       <li class="group relative">
@@ -66,7 +67,7 @@
             {@render tile(l.icon)}
           </a>
         {:else}
-          <span title="{l.label} (link belum diisi)" class="block cursor-default">{@render tile(l.icon)}</span>
+          <span title="{l.label} ({t('noLink')})" class="block cursor-default">{@render tile(l.icon)}</span>
         {/if}
       </li>
     {/each}

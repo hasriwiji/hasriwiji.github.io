@@ -1,6 +1,7 @@
 <script lang="ts">
   import { folders } from '../data/profile';
   import MacIcon from './MacIcon.svelte';
+  import { t, tr } from '../lib/settings.svelte';
 
   let { running, onopen }: { running: Set<string>; onopen: (id: string) => void } = $props();
 
@@ -40,11 +41,11 @@
   >
     {#each folders as f, i}
       <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
-        <button onclick={() => onopen(f.id)} aria-label="Buka {f.title}" class="block w-full rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]">
+        <button onclick={() => onopen(f.id)} aria-label="{t('openApp')} {tr(f.title)}" class="block w-full rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]">
           <MacIcon name={f.id} class="w-full drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)]" />
         </button>
-        <span class="tip">{f.title}</span>
-        <span class="absolute -bottom-[5px] left-1/2 size-[3px] -translate-x-1/2 rounded-full bg-black/70 transition-opacity {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
+        <span class="tip">{tr(f.title)}</span>
+        <span class="absolute -bottom-[5px] left-1/2 size-[3px] -translate-x-1/2 rounded-full bg-black/70 transition-opacity dark:bg-white/80 {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
       </li>
     {/each}
 
@@ -69,6 +70,10 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.12s, translate 0.12s;
+  }
+  :global(.dark) .tip {
+    color: rgb(245 245 247);
+    background: rgb(50 50 56 / 0.85);
   }
   li:hover > .tip,
   li:focus-within > .tip {

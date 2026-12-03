@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { loc } from '../lib/settings.svelte';
 
   // Ikon gaya macOS (Big Sur s.d. Tahoe): squircle, latar gradasi terang di atas,
   // objek depan berlapis dengan bayangan lembut, dan tepi kaca (specular) di atas.
@@ -23,13 +24,10 @@
   const bg = $derived(bgs[name] ?? ['#ddd', '#999']);
 
   // Ikon kalender menampilkan tanggal hari ini, seperti Calendar di macOS
-  let day = $state('');
-  let weekday = $state('');
-  onMount(() => {
-    const d = new Date();
-    day = String(d.getDate());
-    weekday = d.toLocaleDateString('id-ID', { weekday: 'short' }).replace('.', '').toUpperCase();
-  });
+  let now = $state<Date | null>(null);
+  onMount(() => (now = new Date()));
+  const day = $derived(now ? String(now.getDate()) : '');
+  const weekday = $derived(now ? now.toLocaleDateString(loc(), { weekday: 'short' }).replace('.', '').toUpperCase() : '');
 </script>
 
 <svg viewBox="0 0 100 100" class="block aspect-square overflow-visible {cls}" aria-hidden="true">

@@ -21,8 +21,16 @@ const {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <!-- Terapkan tema dan bahasa tersimpan sebelum halaman digambar, supaya tidak berkedip -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
+      } catch (e) {}
+    </script>
   </head>
-  <body class="desktop-bg min-h-dvh text-[#1e1e1e] antialiased">
+  <body class="desktop-bg min-h-dvh text-[#1e1e1e] antialiased dark:text-[#f5f5f7]">
     <slot />
   </body>
 </html>

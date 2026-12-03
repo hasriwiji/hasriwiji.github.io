@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { folders, profile } from '../data/profile';
+  import { initSettings, t, tr } from '../lib/settings.svelte';
+  import Spotlight from './Spotlight.svelte';
   import MacIcon from './MacIcon.svelte';
   import Dock from './Dock.svelte';
   import Launcher from './Launcher.svelte';
@@ -13,6 +16,14 @@
   let wins = $state<Win[]>([]);
   let nextId = 0;
   let selected = $state<string | null>(null);
+  let searching = $state(false);
+
+  onMount(initSettings);
+
+  // Judul tab ikut bahasa
+  $effect(() => {
+    document.title = `${profile.name} · ${tr(profile.role)}, ${profile.affiliationShort}`;
+  });
 
   const running = $derived(new Set(wins.map((w) => w.fid)));
 
@@ -51,7 +62,7 @@
   });
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && wins.length) close(wins[wins.length - 1].wid);
+    if (e.key === 'Escape' && !searching && wins.length) close(wins[wins.length - 1].wid);
   }
 </script>
 
@@ -69,36 +80,37 @@
   </svg>
 {/snippet}
 
-<MenuBar onopen={open} />
+<MenuBar onopen={open} onsearch={() => (searching = true)} />
+<Spotlight bind:open={searching} onpick={open} />
 
 <main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 md:pb-32 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
   <!-- Sapaan -->
   <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pt-0 xl:px-[22rem]">
-    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance">
-      Saya {profile.greetingName}.<br />
-      Dosen Statistika di <a
+    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance dark:text-white">
+      {t('heroHi')} {profile.greetingName}.<br />
+      {t('heroRole')} <a
         href={profile.affiliationUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="underline decoration-black/20 decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-black/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007aff]"
+        class="underline decoration-black/20 decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-black/60 dark:decoration-white/25 dark:hover:decoration-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007aff]"
         >{profile.affiliationShort}</a
       >.
     </h1>
-    <p class="mx-auto mt-4 max-w-xl text-pretty leading-[26px] text-black/50 sm:mt-5">{profile.tagline}</p>
+    <p class="mx-auto mt-4 max-w-xl text-pretty leading-[26px] text-black/50 sm:mt-5 dark:text-white/55">{tr(profile.tagline)}</p>
     <button
       onclick={() => open('tentang')}
-      class="mt-6 rounded-full bg-[#1c1c1e] sm:mt-8 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+      class="mt-6 rounded-full bg-[#1c1c1e] sm:mt-8 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 dark:bg-white dark:text-black dark:hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
     >
-      Kenali saya lebih dekat
+      {t('heroCta')}
     </button>
   </section>
 
-  <aside class="mx-auto xl:absolute xl:top-12 xl:left-6 xl:mx-0" aria-label="Widget">
+  <aside class="mx-auto xl:absolute xl:top-12 xl:left-6 xl:mx-0" aria-label={t('widgets')}>
     <Widgets />
   </aside>
 
   <!-- Ikon folder di desktop -->
-  <nav aria-label="Folder" class="hidden xl:absolute xl:top-12 xl:right-6 xl:block">
+  <nav aria-label={t('folders')} class="hidden xl:absolute xl:top-12 xl:right-6 xl:block">
     <ul class="grid grid-cols-1 gap-y-1">
       {#each folders as f}
         <li>
@@ -106,10 +118,10 @@
             onclick={() => open(f.id)}
             class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none w-[92px]"
           >
-            <span class="rounded-md p-1 {selected === f.id ? 'bg-black/[0.08]' : ''}">{@render folderIcon()}</span>
+            <span class="rounded-md p-1 {selected === f.id ? 'bg-black/[0.08] dark:bg-white/[0.12]' : ''}">{@render folderIcon()}</span>
             <span
               class="rounded-[5px] px-1.5 text-[12px] leading-[17px] font-medium
-                {selected === f.id ? 'bg-[#0a64d8] text-white' : 'text-[#1c1c1e] group-focus-visible:bg-[#0a64d8] group-focus-visible:text-white'}">{f.title}</span
+                {selected === f.id ? 'bg-[#0a64d8] text-white' : 'text-[#1c1c1e] dark:text-[#f5f5f7] group-focus-visible:bg-[#0a64d8] group-focus-visible:text-white'}">{tr(f.title)}</span
             >
           </button>
         </li>
@@ -118,17 +130,25 @@
   </nav>
 
   <!-- HP dan tablet: grid aplikasi ala iOS menggantikan folder desktop -->
-  <nav aria-label="Aplikasi" class="-order-1 mx-auto w-full max-w-[648px] xl:hidden">
+  <nav aria-label={t('apps')} class="-order-1 mx-auto w-full max-w-[648px] xl:hidden">
     <ul class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-7">
       {#each folders as f}
         <li>
           <button onclick={() => open(f.id)} class="group flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
             <MacIcon name={f.id} class="drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)] w-[min(64px,100%)] transition group-active:scale-95 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#007aff] rounded-[23%]" />
-            <span class="text-[12px] font-medium text-[#1c1c1e]">{f.title}</span>
+            <span class="text-[12px] font-medium text-[#1c1c1e] dark:text-[#f5f5f7]">{tr(f.title)}</span>
           </button>
         </li>
       {/each}
     </ul>
+    <!-- Tombol Cari ala layar utama iOS -->
+    <button
+      onclick={() => (searching = true)}
+      class="glass mx-auto mt-6 flex w-fit items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-[#007aff]"
+    >
+      <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      {t('search')}
+    </button>
   </nav>
 
   <div class="mx-auto xl:absolute xl:right-[52px] xl:bottom-[112px] xl:mx-0">
@@ -141,7 +161,7 @@
 <!-- HP dan tablet: latar redup di belakang jendela, ketuk untuk menutup -->
 {#if wins.length}
   <button
-    aria-label="Tutup jendela"
+    aria-label={t('closeWindow')}
     tabindex="-1"
     onclick={() => close(wins[wins.length - 1].wid)}
     class="fixed inset-0 z-[5] bg-black/25 backdrop-blur-[2px] xl:hidden"

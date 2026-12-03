@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Desktop from '../components/Desktop.svelte';
 import { profile } from '../data/profile';
+import { pick } from '../lib/lang';
 ---
 
-<Layout title={`${profile.name} · ${profile.role}, ${profile.affiliationShort}`} description={profile.tagline}>
+<Layout title={`${profile.name} · ${pick(profile.role, 'id')}, ${profile.affiliationShort}`} description={pick(profile.tagline, 'id')}>
   <Desktop client:load />
 </Layout>

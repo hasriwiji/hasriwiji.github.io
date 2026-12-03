@@ -1,6 +1,11 @@
 // Semua konten situs ada di file ini.
 // PERHATIAN: selain nama dan foto, isi di bawah masih DATA DUMMY (contoh).
 // Ganti dengan data asli sebelum situs dipublikasikan.
+//
+// Teks dwibahasa ditulis { id: '...', en: '...' }. Teks yang sama di kedua
+// bahasa (nama, judul jurnal, dll.) cukup ditulis sebagai string biasa.
+
+import type { L } from '../lib/lang';
 
 export type Link = { label: string; href: string; icon: string };
 
@@ -8,14 +13,19 @@ export const profile = {
   name: 'Hasri Wiji Aqsari',
   greetingName: 'Hasri',
   degrees: 'S.Si., M.Si.',
-  role: 'Dosen Statistika',
+  role: { id: 'Dosen Statistika', en: 'Statistics Lecturer' } as L,
   affiliation: 'Institut Teknologi Sepuluh Nopember',
   affiliationShort: 'ITS',
   affiliationUrl: 'https://www.its.ac.id/',
-  tagline:
-    'Saya meneliti analisis deret waktu dan pemodelan statistik untuk data sosial-ekonomi, lalu mengajarkannya dengan cara yang mudah dipahami.',
+  tagline: {
+    id: 'Saya meneliti analisis deret waktu dan pemodelan statistik untuk data sosial-ekonomi, lalu mengajarkannya dengan cara yang mudah dipahami.',
+    en: 'I research time series analysis and statistical modelling for socio-economic data, and teach it in a way that is easy to follow.',
+  } as L,
   email: 'hasri@example.ac.id',
-  office: 'Departemen Statistika, Kampus ITS Sukolilo, Surabaya 60111',
+  office: {
+    id: 'Departemen Statistika, Kampus ITS Sukolilo, Surabaya 60111',
+    en: 'Department of Statistics, ITS Sukolilo Campus, Surabaya 60111, Indonesia',
+  } as L,
   // Taruh foto di folder public/, lalu isi misalnya '/foto.jpg'
   photo: '/foto.webp' as string | null,
   metrics: {
@@ -24,7 +34,7 @@ export const profile = {
     i10: 6 as number | null,
     publications: 24 as number | null,
     source: 'Google Scholar',
-    updated: '1 Des 2026',
+    updated: { id: '1 Des 2026', en: 'Dec 1, 2026' } as L,
   },
 };
 
@@ -44,13 +54,15 @@ export const links: Link[] = [
   { label: 'WhatsApp', href: '', icon: 'whatsapp' },
 ];
 
+export type Course = { name: L; note?: string; href?: string };
+
 export type Folder =
-  | { id: string; title: string; kind: 'about' }
-  | { id: string; title: string; kind: 'research'; items: { title: string; text: string }[] }
-  | { id: string; title: string; kind: 'publications'; items: Publication[] }
-  | { id: string; title: string; kind: 'teaching'; items: { name: string; note?: string; href?: string }[] }
-  | { id: string; title: string; kind: 'software'; items: { name: string; type: string; text: string; href?: string; icon: 'r' | 'python' }[] }
-  | { id: string; title: string; kind: 'timeline'; groups: { heading: string; items: TimelineItem[] }[] };
+  | { id: string; title: L; kind: 'about' }
+  | { id: string; title: L; kind: 'research'; items: { title: L; text: L }[] }
+  | { id: string; title: L; kind: 'publications'; items: Publication[] }
+  | { id: string; title: L; kind: 'teaching'; items: Course[] }
+  | { id: string; title: L; kind: 'software'; items: { name: string; type: L; text: L; href?: string; icon: 'r' | 'python' }[] }
+  | { id: string; title: L; kind: 'timeline'; groups: { heading: L; items: TimelineItem[] }[] };
 
 export type Publication = {
   year: number;
@@ -60,35 +72,65 @@ export type Publication = {
   href?: string;
 };
 
-export type TimelineItem = { period: string; title: string; place: string };
+export type TimelineItem = { period: L; title: L; place: L };
 
 export const about = {
   bio: [
-    'Saya dosen di Departemen Statistika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember sejak 2019. Bidang keahlian saya analisis deret waktu, peramalan, dan statistika komputasi.',
-    'Saat ini saya mengembangkan model peramalan untuk data ekonomi regional dan inflasi, serta menyusun bahan ajar interaktif berbasis R agar mahasiswa bisa mencoba setiap metode langsung di browser.',
-  ],
-  interests: ['Analisis deret waktu', 'Peramalan', 'Ekonometrika', 'Statistika komputasi', 'Pembelajaran mesin'],
+    {
+      id: 'Saya dosen di Departemen Statistika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember sejak 2019. Bidang keahlian saya analisis deret waktu, peramalan, dan statistika komputasi.',
+      en: 'I have been a lecturer at the Department of Statistics, Faculty of Science and Data Analytics, Institut Teknologi Sepuluh Nopember since 2019. My expertise is time series analysis, forecasting, and computational statistics.',
+    },
+    {
+      id: 'Saat ini saya mengembangkan model peramalan untuk data ekonomi regional dan inflasi, serta menyusun bahan ajar interaktif berbasis R agar mahasiswa bisa mencoba setiap metode langsung di browser.',
+      en: 'I currently build forecasting models for regional economic and inflation data, and write interactive R-based teaching materials so students can try every method right in the browser.',
+    },
+  ] as L[],
+  interests: [
+    { id: 'Analisis deret waktu', en: 'Time series analysis' },
+    { id: 'Peramalan', en: 'Forecasting' },
+    { id: 'Ekonometrika', en: 'Econometrics' },
+    { id: 'Statistika komputasi', en: 'Computational statistics' },
+    { id: 'Pembelajaran mesin', en: 'Machine learning' },
+  ] as L[],
   education: [
-    { period: '2016–2018', title: 'S2, Statistika', place: 'Institut Teknologi Sepuluh Nopember' },
-    { period: '2012–2016', title: 'S1, Statistika', place: 'Institut Teknologi Sepuluh Nopember' },
+    { period: '2016–2018', title: { id: 'S2, Statistika', en: 'MSc, Statistics' }, place: 'Institut Teknologi Sepuluh Nopember' },
+    { period: '2012–2016', title: { id: 'S1, Statistika', en: 'BSc, Statistics' }, place: 'Institut Teknologi Sepuluh Nopember' },
   ] as TimelineItem[],
 };
 
 export const folders: Folder[] = [
-  { id: 'tentang', title: 'Tentang', kind: 'about' },
+  { id: 'tentang', title: { id: 'Tentang', en: 'About' }, kind: 'about' },
   {
     id: 'riset',
-    title: 'Riset',
+    title: { id: 'Riset', en: 'Research' },
     kind: 'research',
     items: [
-      { title: 'Peramalan inflasi regional', text: 'Model ARIMAX dan VAR untuk meramalkan inflasi kabupaten/kota di Jawa Timur dengan memasukkan efek hari raya.' },
-      { title: 'Deret waktu hierarkis', text: 'Rekonsiliasi peramalan dari tingkat provinsi sampai kabupaten agar hasilnya konsisten saat dijumlahkan.' },
-      { title: 'Hibah Penelitian Dosen Muda', text: 'Pendanaan internal ITS 2025 untuk pengembangan dasbor peramalan ekonomi daerah.' },
+      {
+        title: { id: 'Peramalan inflasi regional', en: 'Regional inflation forecasting' },
+        text: {
+          id: 'Model ARIMAX dan VAR untuk meramalkan inflasi kabupaten/kota di Jawa Timur dengan memasukkan efek hari raya.',
+          en: 'ARIMAX and VAR models to forecast city and regency inflation in East Java, including holiday effects.',
+        },
+      },
+      {
+        title: { id: 'Deret waktu hierarkis', en: 'Hierarchical time series' },
+        text: {
+          id: 'Rekonsiliasi peramalan dari tingkat provinsi sampai kabupaten agar hasilnya konsisten saat dijumlahkan.',
+          en: 'Reconciling forecasts from province down to regency level so that they add up consistently.',
+        },
+      },
+      {
+        title: { id: 'Hibah Penelitian Dosen Muda', en: 'Young Lecturer Research Grant' },
+        text: {
+          id: 'Pendanaan internal ITS 2025 untuk pengembangan dasbor peramalan ekonomi daerah.',
+          en: 'ITS internal funding (2025) to build a regional economic forecasting dashboard.',
+        },
+      },
     ],
   },
   {
     id: 'publikasi',
-    title: 'Publikasi',
+    title: { id: 'Publikasi', en: 'Publications' },
     kind: 'publications',
     items: [
       { year: 2026, title: 'Peramalan inflasi bulanan kota di Jawa Timur dengan model ARIMAX berefek kalender', authors: 'H. W. Aqsari, A. Pratama', venue: 'Jurnal Statistika Terapan, 8(1), 12–25' },
@@ -99,13 +141,13 @@ export const folders: Folder[] = [
   },
   {
     id: 'pengajaran',
-    title: 'Pengajaran',
+    title: { id: 'Pengajaran', en: 'Teaching' },
     kind: 'teaching',
     items: [
-      { name: 'Analisis Deret Waktu', note: 'S1' },
-      { name: 'Ekonometrika', note: 'S1' },
-      { name: 'Statistika Komputasi', note: 'S1' },
-      { name: 'Metode Peramalan', note: 'S2' },
+      { name: { id: 'Analisis Deret Waktu', en: 'Time Series Analysis' }, note: 'S1' },
+      { name: { id: 'Ekonometrika', en: 'Econometrics' }, note: 'S1' },
+      { name: { id: 'Statistika Komputasi', en: 'Computational Statistics' }, note: 'S1' },
+      { name: { id: 'Metode Peramalan', en: 'Forecasting Methods' }, note: 'S2' },
     ],
   },
   {
@@ -113,48 +155,66 @@ export const folders: Folder[] = [
     title: 'Software',
     kind: 'software',
     items: [
-      { name: 'R', type: 'Bahasa pemrograman statistik', text: 'Pemodelan statistik, analisis deret waktu, dan visualisasi data untuk riset dan bahan ajar.', href: 'https://www.r-project.org/', icon: 'r' },
-      { name: 'Python', type: 'Bahasa pemrograman', text: 'Pembelajaran mesin, pengolahan data, dan otomasi analisis.', href: 'https://www.python.org/', icon: 'python' },
+      {
+        name: 'R',
+        type: { id: 'Bahasa pemrograman statistik', en: 'Statistical programming language' },
+        text: {
+          id: 'Pemodelan statistik, analisis deret waktu, dan visualisasi data untuk riset dan bahan ajar.',
+          en: 'Statistical modelling, time series analysis, and data visualisation for research and teaching.',
+        },
+        href: 'https://www.r-project.org/',
+        icon: 'r',
+      },
+      {
+        name: 'Python',
+        type: { id: 'Bahasa pemrograman', en: 'Programming language' },
+        text: {
+          id: 'Pembelajaran mesin, pengolahan data, dan otomasi analisis.',
+          en: 'Machine learning, data wrangling, and analysis automation.',
+        },
+        href: 'https://www.python.org/',
+        icon: 'python',
+      },
     ],
   },
   {
     id: 'pengalaman',
-    title: 'Pengalaman',
+    title: { id: 'Pengalaman', en: 'Experience' },
     kind: 'timeline',
     groups: [
       {
-        heading: 'Pekerjaan',
+        heading: { id: 'Pekerjaan', en: 'Employment' },
         items: [
-          { period: '2019–sekarang', title: 'Dosen', place: 'Departemen Statistika, ITS' },
-          { period: '2018–2019', title: 'Analis Data', place: 'Lembaga riset konsultan, Surabaya' },
+          { period: { id: '2019–sekarang', en: '2019–present' }, title: { id: 'Dosen', en: 'Lecturer' }, place: { id: 'Departemen Statistika, ITS', en: 'Department of Statistics, ITS' } },
+          { period: '2018–2019', title: { id: 'Analis Data', en: 'Data Analyst' }, place: { id: 'Lembaga riset konsultan, Surabaya', en: 'Research consultancy, Surabaya' } },
         ],
       },
       {
-        heading: 'Penghargaan dan beasiswa',
+        heading: { id: 'Penghargaan dan beasiswa', en: 'Awards and scholarships' },
         items: [
-          { period: '2024', title: 'Dosen Muda Berprestasi', place: 'Fakultas Sains dan Analitika Data, ITS' },
-          { period: '2016', title: 'Beasiswa Pascasarjana', place: 'Kementerian Pendidikan' },
+          { period: '2024', title: { id: 'Dosen Muda Berprestasi', en: 'Outstanding Young Lecturer' }, place: { id: 'Fakultas Sains dan Analitika Data, ITS', en: 'Faculty of Science and Data Analytics, ITS' } },
+          { period: '2016', title: { id: 'Beasiswa Pascasarjana', en: 'Graduate Scholarship' }, place: { id: 'Kementerian Pendidikan', en: 'Ministry of Education' } },
         ],
       },
     ],
   },
   {
     id: 'kegiatan',
-    title: 'Kegiatan',
+    title: { id: 'Kegiatan', en: 'Activities' },
     kind: 'timeline',
     groups: [
       {
-        heading: 'Pengabdian masyarakat',
+        heading: { id: 'Pengabdian masyarakat', en: 'Community service' },
         items: [
-          { period: '2025', title: 'Pelatihan analisis data untuk UMKM', place: 'Dinas Koperasi, Kota Surabaya' },
-          { period: '2024', title: 'Pendampingan statistik desa', place: 'Kabupaten Sidoarjo' },
+          { period: '2025', title: { id: 'Pelatihan analisis data untuk UMKM', en: 'Data analysis training for small businesses' }, place: { id: 'Dinas Koperasi, Kota Surabaya', en: 'Cooperatives Office, Surabaya City' } },
+          { period: '2024', title: { id: 'Pendampingan statistik desa', en: 'Village statistics mentoring' }, place: { id: 'Kabupaten Sidoarjo', en: 'Sidoarjo Regency' } },
         ],
       },
       {
-        heading: 'Pembicara dan pelatihan',
+        heading: { id: 'Pembicara dan pelatihan', en: 'Talks and workshops' },
         items: [
-          { period: '2026', title: 'Workshop peramalan dengan R', place: 'Himpunan Mahasiswa Statistika ITS' },
-          { period: '2025', title: 'Webinar statistik untuk kebijakan publik', place: 'Forum Statistisi Daerah' },
+          { period: '2026', title: { id: 'Workshop peramalan dengan R', en: 'Forecasting with R workshop' }, place: { id: 'Himpunan Mahasiswa Statistika ITS', en: 'ITS Statistics Student Association' } },
+          { period: '2025', title: { id: 'Webinar statistik untuk kebijakan publik', en: 'Webinar: statistics for public policy' }, place: { id: 'Forum Statistisi Daerah', en: 'Regional Statisticians Forum' } },
         ],
       },
     ],
