@@ -11,14 +11,15 @@
   import { links } from '../data/profile';
   
   // Semua ubin seragam: warna merek penuh + logo resmi monokrom putih.
-  // Logo dari Simple Icons (CC0). Outlook (ikon resmi 2025, ubin putih seperti aplikasinya) dan LinkedIn dari public/icons.
+  // Logo dari Simple Icons (CC0). Di public/icons: LinkedIn (resmi), Outlook (versi putih dari ikon resmi 2025)
+  // dan SINTA (wayang dari brand_sinta.png situs resmi, dijadikan putih).
   type Look = { bg: string; path?: string; src?: string; text?: string; scale?: number; imgScale?: number };
 
   const looks: Record<string, Look> = {
-    outlook: { bg: '#fff', src: '/icons/outlook.svg', imgScale: 0.78 },
+    outlook: { bg: 'linear-gradient(160deg,#1490df,#0a5bc4)', src: '/icons/outlook-mono.svg', imgScale: 0.62 },
     scholar: { bg: '#4285f4', path: siGooglescholar.path },
     scopus: { bg: '#e9711c', path: siScopus.path, scale: 0.62 },
-    sinta: { bg: '#1d4ed8', text: 'SINTA' },
+    sinta: { bg: 'rgb(17 89 110)', src: '/icons/sinta.png' },
     orcid: { bg: '#a6ce39', path: siOrcid.path },
     researchgate: { bg: '#00ccbb', path: siResearchgate.path },
     linkedin: { bg: '#0a66c2', src: '/icons/linkedin.svg' },
