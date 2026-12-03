@@ -125,7 +125,7 @@
     aria-modal="true"
     aria-label={t('search')}
     transition:scale={{ start: 0.97, duration: 140 }}
-    class="glass fixed top-[14dvh] left-1/2 z-[1501] w-[min(640px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden rounded-[22px] max-md:top-14"
+    class="glass fixed top-[25dvh] left-1/2 z-[1501] w-[min(640px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden rounded-[22px] max-md:top-14"
   >
     <div class="flex items-center gap-3 px-5 py-3.5">
       <svg viewBox="0 0 24 24" class="size-[22px] shrink-0 opacity-50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -149,7 +149,7 @@
     </div>
 
     {#if q.trim()}
-      <div id="spotlight-list" role="listbox" class="max-h-[min(420px,60dvh)] overflow-y-auto border-t border-black/[0.07] p-2 dark:border-white/10">
+      <div id="spotlight-list" role="listbox" class="max-h-[min(420px,calc(70dvh-80px))] overflow-y-auto border-t border-black/[0.07] p-2 dark:border-white/10">
         {#if !results.length}
           <p class="px-3 py-6 text-center text-sm opacity-50">{t('noResults')}</p>
         {/if}
