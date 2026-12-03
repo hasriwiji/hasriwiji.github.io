@@ -110,8 +110,10 @@
   </aside>
 
   <!-- Ikon folder di desktop -->
-  <nav aria-label={t('folders')} class="hidden xl:absolute xl:top-12 xl:right-6 xl:block">
-    <ul class="grid grid-cols-1 gap-y-1">
+  <!-- Tinggi kolom dibatasi sampai di atas panel ikon; bila tidak muat, folder
+       berlanjut ke kolom baru di sebelah kiri seperti ikon desktop macOS -->
+  <nav aria-label={t('folders')} class="hidden xl:absolute xl:top-12 xl:right-6 xl:bottom-[250px] xl:block xl:w-[300px] pointer-events-none">
+    <ul class="flex h-full flex-col flex-wrap-reverse content-start gap-x-2 gap-y-1 [&>li]:pointer-events-auto">
       {#each folders as f}
         <li>
           <button
