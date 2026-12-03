@@ -74,11 +74,11 @@
 <main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 md:pb-32 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
   <!-- Sapaan -->
   <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pt-0 xl:px-[22rem]">
-    <h1 class="font-display text-[clamp(2.1rem,6.5vw,4.6rem)] xl:text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
+    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance">
       Saya {profile.greetingName}.<br />
       Dosen Statistika di {profile.affiliationShort}.
     </h1>
-    <p class="mx-auto mt-4 max-w-lg text-pretty text-black/50 sm:mt-5 md:text-lg">{profile.tagline}</p>
+    <p class="mx-auto mt-4 max-w-xl text-pretty leading-[26px] text-black/50 sm:mt-5">{profile.tagline}</p>
     <button
       onclick={() => open('tentang')}
       class="mt-6 rounded-full bg-[#1c1c1e] sm:mt-8 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"

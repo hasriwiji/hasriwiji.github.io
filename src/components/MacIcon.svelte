@@ -155,8 +155,8 @@
       </g>
     {:else if name === 'kegiatan'}
       <!-- kalender dengan tanggal hari ini -->
-      <text x="50" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#ff3b30" font-family="-apple-system, 'SF Pro Text', 'Inter Variable', sans-serif" letter-spacing=".5">{weekday}</text>
-      <text x="50" y="79" text-anchor="middle" font-size="46" font-weight="300" fill="#1c1c1e" font-family="-apple-system, 'SF Pro Display', 'Inter Variable', sans-serif">{day}</text>
+      <text x="50" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#ff3b30" font-family="inherit" letter-spacing=".5">{weekday}</text>
+      <text x="50" y="79" text-anchor="middle" font-size="46" font-weight="300" fill="#1c1c1e" font-family="inherit">{day}</text>
     {/if}
 
     <rect width="100" height="100" fill={url('sheen')} />
