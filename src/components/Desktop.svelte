@@ -76,7 +76,13 @@
   <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pt-0 xl:px-[22rem]">
     <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance">
       Saya {profile.greetingName}.<br />
-      Dosen Statistika di {profile.affiliationShort}.
+      Dosen Statistika di <a
+        href={profile.affiliationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-black/20 decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-black/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007aff]"
+        >{profile.affiliationShort}</a
+      >.
     </h1>
     <p class="mx-auto mt-4 max-w-xl text-pretty leading-[26px] text-black/50 sm:mt-5">{profile.tagline}</p>
     <button
@@ -125,7 +131,7 @@
     </ul>
   </nav>
 
-  <div class="mx-auto xl:absolute xl:right-6 xl:bottom-6 xl:mx-0">
+  <div class="mx-auto xl:absolute xl:right-[52px] xl:bottom-[112px] xl:mx-0">
     <Launcher />
   </div>
 </main>

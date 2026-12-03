@@ -32,12 +32,12 @@
 {#snippet tile(icon: string)}
   {@const l = looks[icon]}
   <span
-    class="relative grid size-11 place-items-center overflow-hidden rounded-[11px] shadow-[0_1px_3px_rgb(0_0_0/0.15)] transition group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_14px_rgb(0_0_0/0.2)]"
+    class="relative grid size-[38px] place-items-center overflow-hidden rounded-[9px] shadow-[0_1px_3px_rgb(0_0_0/0.15)] transition group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_14px_rgb(0_0_0/0.2)]"
     style="background:{l.bg}"
     aria-hidden="true"
   >
     {#if l.src}
-      <img src={l.src} alt="" width="44" height="44" class={l.imgScale ? 'object-contain' : 'size-full'} style={l.imgScale ? `width:${l.imgScale * 100}%;height:${l.imgScale * 100}%` : ''} />
+      <img src={l.src} alt="" width="38" height="38" class={l.imgScale ? 'object-contain' : 'size-full'} style={l.imgScale ? `width:${l.imgScale * 100}%;height:${l.imgScale * 100}%` : ''} />
     {:else if l.path}
       <svg viewBox="0 0 24 24" fill="#fff" style="width:{(l.scale ?? 0.55) * 100}%;height:{(l.scale ?? 0.55) * 100}%">
         <path d={l.path} />
@@ -50,7 +50,7 @@
   </span>
 {/snippet}
 
-<nav aria-label="Profil dan kontak" class="glass rounded-[22px] p-3.5">
+<nav aria-label="Profil dan kontak" class="glass rounded-2xl p-3">
   <ul class="grid grid-cols-5 gap-2.5">
     {#each links as l}
       <li class="group relative">
@@ -61,7 +61,7 @@
             rel="noopener"
             aria-label={l.label}
             title={l.label}
-            class="block rounded-[11px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+            class="block rounded-[9px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
           >
             {@render tile(l.icon)}
           </a>

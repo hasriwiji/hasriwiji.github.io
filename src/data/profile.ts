@@ -10,6 +10,7 @@ export const profile = {
   role: 'Dosen Statistika',
   affiliation: 'Institut Teknologi Sepuluh Nopember',
   affiliationShort: 'ITS',
+  affiliationUrl: 'https://www.its.ac.id/',
   tagline:
     '[Satu kalimat tentang fokus riset, misalnya: Saya meneliti analisis deret waktu dan pembelajaran mesin untuk data sosial-ekonomi.]',
   email: '[email]@its.ac.id',
