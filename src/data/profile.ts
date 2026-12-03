@@ -49,7 +49,7 @@ export type Folder =
   | { id: string; title: string; kind: 'research'; items: { title: string; text: string }[] }
   | { id: string; title: string; kind: 'publications'; items: Publication[] }
   | { id: string; title: string; kind: 'teaching'; items: { name: string; note?: string; href?: string }[] }
-  | { id: string; title: string; kind: 'software'; items: { name: string; type: string; text: string; href?: string }[] }
+  | { id: string; title: string; kind: 'software'; items: { name: string; type: string; text: string; href?: string; icon: 'hex' | 'chart' }[] }
   | { id: string; title: string; kind: 'timeline'; groups: { heading: string; items: TimelineItem[] }[] };
 
 export type Publication = {
@@ -113,8 +113,8 @@ export const folders: Folder[] = [
     title: 'Software',
     kind: 'software',
     items: [
-      { name: 'kalenderID', type: 'Paket R', text: 'Variabel dummy hari raya Indonesia (Idulfitri, Iduladha, Natal) untuk model deret waktu.' },
-      { name: 'Ramal', type: 'Aplikasi Shiny', text: 'Unggah data, pilih model, dan bandingkan hasil peramalan langsung di browser.' },
+      { name: 'kalenderID', type: 'Paket R', text: 'Variabel dummy hari raya Indonesia (Idulfitri, Iduladha, Natal) untuk model deret waktu.', icon: 'hex' },
+      { name: 'Ramal', type: 'Aplikasi Shiny', text: 'Unggah data, pilih model, dan bandingkan hasil peramalan langsung di browser.', icon: 'chart' },
     ],
   },
   {
