@@ -1,21 +1,26 @@
 <script lang="ts">
-  import { siGithub, siGooglescholar, siOrcid, siResearchgate, siScopus, siWhatsapp, siYoutube } from 'simple-icons';
+  import { siResearchgate } from 'simple-icons';
   import { links } from '../data/profile';
 
-  // bg = warna ubin, fg = warna logo. Logo dari Simple Icons (CC0);
-  // LinkedIn, Outlook dan SINTA tidak ada di sana, jadi digambar sendiri.
-  type Look = { bg: string; fg: string; path?: string; text?: string };
+  // Logo resmi ada di public/icons (sumber: situs merek & Wikimedia Commons).
+  // fill = logo memenuhi ubin; pad = logo di tengah ubin putih.
+  type Look =
+    | { kind: 'img'; src: string; bg: string; fit: 'fill' | 'pad'; size?: string }
+    | { kind: 'mask'; src: string; bg: string; fg: string }
+    | { kind: 'path'; path: string; bg: string; fg: string }
+    | { kind: 'text'; text: string; bg: string; fg: string };
+
   const looks: Record<string, Look> = {
-    outlook: { bg: 'linear-gradient(160deg,#28a8ea,#0a5fc4)', fg: '#fff' },
-    scholar: { bg: '#fff', fg: '#4285f4', path: siGooglescholar.path },
-    scopus: { bg: '#fff', fg: '#e9711c', path: siScopus.path },
-    sinta: { bg: 'linear-gradient(160deg,#3d6fe0,#1a3f9e)', fg: '#fff', text: 'sinta' },
-    orcid: { bg: '#fff', fg: '#a6ce39', path: siOrcid.path },
-    researchgate: { bg: '#00ccbb', fg: '#fff', path: siResearchgate.path },
-    linkedin: { bg: '#0a66c2', fg: '#fff', text: 'in' },
-    github: { bg: '#181717', fg: '#fff', path: siGithub.path },
-    youtube: { bg: '#fff', fg: '#ff0000', path: siYoutube.path },
-    whatsapp: { bg: 'linear-gradient(160deg,#5ef17a,#1fb84c)', fg: '#fff', path: siWhatsapp.path },
+    outlook: { kind: 'img', src: '/icons/outlook.svg', bg: '#fff', fit: 'pad', size: '68%' },
+    scholar: { kind: 'img', src: '/icons/scholar.svg', bg: '#fff', fit: 'pad', size: '62%' },
+    scopus: { kind: 'img', src: '/icons/scopus.svg', bg: '#fff', fit: 'pad', size: '84%' },
+    sinta: { kind: 'text', text: 'SINTA', bg: 'linear-gradient(160deg,#2f6fe4,#163c96)', fg: '#fff' },
+    orcid: { kind: 'img', src: '/icons/orcid.svg', bg: '#fff', fit: 'pad', size: '66%' },
+    researchgate: { kind: 'path', path: siResearchgate.path, bg: '#00ccbb', fg: '#fff' },
+    linkedin: { kind: 'img', src: '/icons/linkedin.svg', bg: '#0a66c2', fit: 'fill' },
+    github: { kind: 'mask', src: '/icons/github.svg', bg: '#181717', fg: '#fff' },
+    youtube: { kind: 'img', src: '/icons/youtube.svg', bg: '#fff', fit: 'pad', size: '70%' },
+    whatsapp: { kind: 'img', src: '/icons/whatsapp.svg', bg: '#fff', fit: 'pad', size: '70%' },
   };
 </script>
 
@@ -26,17 +31,22 @@
     style="background:{l.bg}"
     aria-hidden="true"
   >
-    {#if icon === 'outlook'}
-      <svg viewBox="0 0 24 24" class="size-7">
-        <path d="M9 7h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9z" fill="#fff" opacity=".35" />
-        <path d="M9 8.5l6.5 4.5L22 8.5" fill="none" stroke="#fff" stroke-width="1.3" />
-        <rect x="2" y="5" width="11" height="14" rx="2" fill="#0a4fa8" />
-        <ellipse cx="7.5" cy="12" rx="2.6" ry="3.3" fill="none" stroke="#fff" stroke-width="1.8" />
-      </svg>
-    {:else if l.path}
+    {#if l.kind === 'img'}
+      <img
+        src={l.src}
+        alt=""
+        width="44"
+        height="44"
+        loading="lazy"
+        class={l.fit === 'fill' ? 'size-full' : 'object-contain'}
+        style={l.fit === 'pad' ? `width:${l.size};height:${l.size}` : ''}
+      />
+    {:else if l.kind === 'mask'}
+      <span class="size-[62%]" style="background:{l.fg};mask:url({l.src}) center/contain no-repeat;-webkit-mask:url({l.src}) center/contain no-repeat"></span>
+    {:else if l.kind === 'path'}
       <svg viewBox="0 0 24 24" class="size-6" fill={l.fg}><path d={l.path} /></svg>
     {:else}
-      <span class="font-bold tracking-tight {l.text === 'in' ? 'text-[22px]' : 'text-[12px]'}" style="color:{l.fg}">{l.text}</span>
+      <span class="text-[10.5px] font-extrabold tracking-wide" style="color:{l.fg}">{l.text}</span>
     {/if}
   </span>
 {/snippet}
