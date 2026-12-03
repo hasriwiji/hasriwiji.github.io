@@ -2,7 +2,8 @@ import { ui, type UiKey } from './i18n';
 import { locale, pick, type L, type Lang } from './lang';
 
 // Bahasa dan tema, dibagikan ke semua komponen
-export const settings = $state({ lang: 'id' as Lang, dark: false });
+// Default: English dan tema terang; pilihan pengunjung disimpan di localStorage
+export const settings = $state({ lang: 'en' as Lang, dark: false });
 
 export const tr = (v: L) => pick(v, settings.lang);
 export const t = (k: UiKey) => ui[k][settings.lang];
@@ -21,14 +22,6 @@ export function initSettings() {
     if (l === 'id' || l === 'en') settings.lang = l;
   } catch {}
   settings.dark = document.documentElement.classList.contains('dark');
-  // Tanpa pilihan manual, tema mengikuti sistem
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    let chosen = null;
-    try {
-      chosen = localStorage.getItem('theme');
-    } catch {}
-    if (!chosen) setDark(e.matches, false);
-  });
 }
 
 export function setLang(l: Lang) {
@@ -37,8 +30,8 @@ export function setLang(l: Lang) {
   save('lang', l);
 }
 
-export function setDark(on: boolean, persist = true) {
+export function setDark(on: boolean) {
   settings.dark = on;
   document.documentElement.classList.toggle('dark', on);
-  if (persist) save('theme', on ? 'dark' : 'light');
+  save('theme', on ? 'dark' : 'light');
 }

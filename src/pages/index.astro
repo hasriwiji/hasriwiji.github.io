@@ -5,6 +5,6 @@ import { profile } from '../data/profile';
 import { pick } from '../lib/lang';
 ---
 
-<Layout title={`${profile.name} · ${pick(profile.role, 'id')}, ${profile.affiliationShort}`} description={pick(profile.tagline, 'id')}>
+<Layout title={`${profile.name} · ${pick(profile.role, 'en')}, ${profile.affiliationShort}`} description={pick(profile.tagline, 'en')}>
   <Desktop client:load />
 </Layout>

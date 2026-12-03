@@ -28,7 +28,7 @@ const p = (v: L, l: Lang) => pick(v, l);
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,7 +40,7 @@ const p = (v: L, l: Lang) => pick(v, l);
         var q = new URLSearchParams(location.search);
         var l = q.get('lang');
         try { l = l || localStorage.getItem('lang'); } catch (e) {}
-        document.documentElement.lang = l === 'en' ? 'en' : 'id';
+        document.documentElement.lang = l === 'id' ? 'id' : 'en';
         document.title = 'CV · ' + document.title.split(' · ')[1];
         if (q.get('print') === '1') addEventListener('load', function () { setTimeout(print, 300); });
       })();

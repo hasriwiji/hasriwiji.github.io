@@ -9,12 +9,12 @@ interface Props {
 
 const {
   title = 'Portofolio',
-  description = 'Dosen Statistika, Institut Teknologi Sepuluh Nopember',
+  description = 'Statistics Lecturer, Institut Teknologi Sepuluh Nopember',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,9 +24,8 @@ const {
     <!-- Terapkan tema dan bahasa tersimpan sebelum halaman digambar, supaya tidak berkedip -->
     <script is:inline>
       try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
-        if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('lang') === 'id') document.documentElement.lang = 'id';
       } catch (e) {}
     </script>
   </head>
