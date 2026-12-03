@@ -1,53 +1,52 @@
 <script lang="ts">
-  import { siResearchgate } from 'simple-icons';
+  import {
+    siGithub,
+    siGooglescholar,
+    siOrcid,
+    siResearchgate,
+    siScopus,
+    siWhatsapp,
+    siYoutube,
+  } from 'simple-icons';
   import { links } from '../data/profile';
+  import { outlookPath } from './ui';
 
-  // Logo resmi ada di public/icons (sumber: situs merek & Wikimedia Commons).
-  // fill = logo memenuhi ubin; pad = logo di tengah ubin putih.
-  type Look =
-    | { kind: 'img'; src: string; bg: string; fit: 'fill' | 'pad'; size?: string }
-    | { kind: 'mask'; src: string; bg: string; fg: string }
-    | { kind: 'path'; path: string; bg: string; fg: string }
-    | { kind: 'text'; text: string; bg: string; fg: string };
+  // Semua ubin seragam: warna merek penuh + logo resmi monokrom putih.
+  // Logo dari Simple Icons (CC0); Outlook dari Material Design Icons; LinkedIn dari public/icons.
+  type Look = { bg: string; path?: string; src?: string; text?: string; scale?: number };
 
   const looks: Record<string, Look> = {
-    outlook: { kind: 'img', src: '/icons/outlook.svg', bg: '#fff', fit: 'pad', size: '68%' },
-    scholar: { kind: 'img', src: '/icons/scholar.svg', bg: '#fff', fit: 'pad', size: '62%' },
-    scopus: { kind: 'img', src: '/icons/scopus.svg', bg: '#fff', fit: 'pad', size: '84%' },
-    sinta: { kind: 'text', text: 'SINTA', bg: 'linear-gradient(160deg,#2f6fe4,#163c96)', fg: '#fff' },
-    orcid: { kind: 'img', src: '/icons/orcid.svg', bg: '#fff', fit: 'pad', size: '66%' },
-    researchgate: { kind: 'path', path: siResearchgate.path, bg: '#00ccbb', fg: '#fff' },
-    linkedin: { kind: 'img', src: '/icons/linkedin.svg', bg: '#0a66c2', fit: 'fill' },
-    github: { kind: 'mask', src: '/icons/github.svg', bg: '#181717', fg: '#fff' },
-    youtube: { kind: 'img', src: '/icons/youtube.svg', bg: '#fff', fit: 'pad', size: '70%' },
-    whatsapp: { kind: 'img', src: '/icons/whatsapp.svg', bg: '#fff', fit: 'pad', size: '70%' },
+    outlook: { bg: '#0f6cbd', path: outlookPath },
+    scholar: { bg: '#4285f4', path: siGooglescholar.path },
+    scopus: { bg: '#e9711c', path: siScopus.path, scale: 0.62 },
+    sinta: { bg: '#1d4ed8', text: 'SINTA' },
+    orcid: { bg: '#a6ce39', path: siOrcid.path },
+    researchgate: { bg: '#00ccbb', path: siResearchgate.path },
+    linkedin: { bg: '#0a66c2', src: '/icons/linkedin.svg' },
+    github: { bg: '#181717', path: siGithub.path },
+    youtube: { bg: '#ff0000', path: siYoutube.path },
+    whatsapp: { bg: '#25d366', path: siWhatsapp.path },
   };
 </script>
 
 {#snippet tile(icon: string)}
   {@const l = looks[icon]}
   <span
-    class="relative grid size-11 place-items-center overflow-hidden rounded-[11px] shadow-[0_1px_3px_rgb(0_0_0/0.12),inset_0_0_0_0.5px_rgb(0_0_0/0.08)] transition group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_14px_rgb(0_0_0/0.18)]"
+    class="relative grid size-11 place-items-center overflow-hidden rounded-[11px] shadow-[0_1px_3px_rgb(0_0_0/0.15)] transition group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_14px_rgb(0_0_0/0.2)]"
     style="background:{l.bg}"
     aria-hidden="true"
   >
-    {#if l.kind === 'img'}
-      <img
-        src={l.src}
-        alt=""
-        width="44"
-        height="44"
-        loading="lazy"
-        class={l.fit === 'fill' ? 'size-full' : 'object-contain'}
-        style={l.fit === 'pad' ? `width:${l.size};height:${l.size}` : ''}
-      />
-    {:else if l.kind === 'mask'}
-      <span class="size-[62%]" style="background:{l.fg};mask:url({l.src}) center/contain no-repeat;-webkit-mask:url({l.src}) center/contain no-repeat"></span>
-    {:else if l.kind === 'path'}
-      <svg viewBox="0 0 24 24" class="size-6" fill={l.fg}><path d={l.path} /></svg>
+    {#if l.src}
+      <img src={l.src} alt="" width="44" height="44" class="size-full" />
+    {:else if l.path}
+      <svg viewBox="0 0 24 24" fill="#fff" style="width:{(l.scale ?? 0.55) * 100}%;height:{(l.scale ?? 0.55) * 100}%">
+        <path d={l.path} />
+      </svg>
     {:else}
-      <span class="text-[10.5px] font-extrabold tracking-wide" style="color:{l.fg}">{l.text}</span>
+      <span class="text-[10.5px] font-extrabold tracking-wide text-white">{l.text}</span>
     {/if}
+    <!-- kilau halus agar senada dengan ikon dock -->
+    <span class="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-b from-white/15 to-transparent shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]"></span>
   </span>
 {/snippet}
 

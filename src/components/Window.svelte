@@ -49,7 +49,7 @@
   });
 
   function down(e: PointerEvent) {
-    if (e.button !== 0 || window.innerWidth < 768) return;
+    if (e.button !== 0 || window.innerWidth < 1280) return;
     if ((e.target as HTMLElement).closest('button, a')) return;
     drag = { px: e.clientX, py: e.clientY, x, y };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -90,8 +90,9 @@
   style="--x:{x}px;--y:{y}px;z-index:{z}"
   class="fixed flex overflow-hidden bg-[#f7f7f9]/90 text-[#1d1d1f] ring-1 ring-black/10 backdrop-blur-3xl backdrop-saturate-150 transition-shadow
     {active ? 'shadow-[0_30px_80px_-10px_rgb(0_0_0/0.5),0_0_0_0.5px_rgb(0_0_0/0.2)]' : 'shadow-[0_12px_40px_-8px_rgb(0_0_0/0.35)]'}
-    max-md:inset-x-0 max-md:top-9 max-md:bottom-0 max-md:rounded-t-[26px]
-    md:top-(--y) md:left-(--x) md:h-[min(560px,calc(100dvh-140px))] md:w-[min(820px,94vw)] md:rounded-[26px]"
+    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px]
+    md:rounded-[26px] md:max-xl:top-1/2 md:max-xl:left-1/2 md:max-xl:h-[min(640px,82dvh)] md:max-xl:w-[min(820px,92vw)] md:max-xl:-translate-x-1/2 md:max-xl:-translate-y-1/2
+    xl:top-(--y) xl:left-(--x) xl:h-[min(560px,calc(100dvh-140px))] xl:w-[min(820px,94vw)]"
 >
   <!-- Sidebar mengambang -->
   <aside
@@ -120,6 +121,26 @@
     </ul>
   </aside>
 
+  <!-- HP: sheet ala iOS dengan tombol Tutup dan pindah folder lewat chip -->
+  <div class="shrink-0 md:hidden">
+    <div class="mx-auto mt-2 h-1.5 w-10 rounded-full bg-black/15" aria-hidden="true"></div>
+    <div class="flex items-center justify-between px-5 pt-3 pb-2">
+      <h2 class="text-[22px] font-bold">{folder.title}</h2>
+      <button onclick={onclose} class="rounded-full bg-black/[0.06] px-3.5 py-1.5 text-[15px] font-semibold text-[#007aff] focus-visible:outline-2 focus-visible:outline-[#007aff]">Tutup</button>
+    </div>
+    <ul class="flex gap-2 overflow-x-auto px-5 pb-3 [scrollbar-width:none]">
+      {#each folders as f}
+        <li class="shrink-0">
+          <button
+            onclick={() => onnavigate(f.id)}
+            aria-current={f.id === fid ? 'page' : undefined}
+            class="rounded-full px-3.5 py-1.5 text-[13px] font-medium {f.id === fid ? 'bg-[#1c1c1e] text-white' : 'bg-black/[0.06] text-black/70'}"
+          >{f.title}</button>
+        </li>
+      {/each}
+    </ul>
+  </div>
+
   <div class="flex min-w-0 flex-1 flex-col">
     <!-- Toolbar -->
     <header
@@ -127,16 +148,15 @@
       onpointermove={move}
       onpointerup={up}
       onpointercancel={up}
-      class="flex h-14 shrink-0 items-center gap-3 px-5 select-none md:cursor-default md:pl-3"
+      class="hidden h-14 shrink-0 items-center gap-3 pr-5 pl-3 select-none md:flex"
     >
-      <div class="md:hidden">{@render lights()}</div>
       <div class="hidden items-center gap-1 text-black/35 md:flex" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7" /></svg>
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7" /></svg>
       </div>
       <h2 class="truncate text-[15px] font-bold">{folder.title}</h2>
     </header>
-    <div bind:this={body} class="flex-1 overflow-y-auto overscroll-contain px-6 pb-8 md:px-8">
+    <div bind:this={body} class="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 md:px-8 md:pb-8">
       <WindowContent {folder} />
     </div>
   </div>

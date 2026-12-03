@@ -1,10 +1,12 @@
 <script lang="ts">
   import { folders, profile } from '../data/profile';
+  import AppIcon from './AppIcon.svelte';
   import Dock from './Dock.svelte';
   import Launcher from './Launcher.svelte';
   import MenuBar from './MenuBar.svelte';
   import Widgets from './Widgets.svelte';
   import Window from './Window.svelte';
+  import { folderStyle } from './ui';
 
   type Win = { wid: number; fid: string; offset: number };
 
@@ -22,6 +24,11 @@
 
   function open(fid: string) {
     selected = fid;
+    // HP dan tablet: satu jendela saja, seperti aplikasi iOS/iPadOS
+    if (window.innerWidth < 1280 && wins.length) {
+      wins = [{ ...wins[wins.length - 1], fid }];
+      return;
+    }
     const w = wins.find((x) => x.fid === fid);
     if (w) return raise(w.wid);
     wins = [...wins, { wid: nextId, fid, offset: nextId }];
@@ -37,6 +44,12 @@
     const w = wins.find((x) => x.wid === wid);
     if (w) w.fid = fid;
   }
+
+  // HP dan tablet: halaman di belakang jendela tidak ikut tergulir
+  $effect(() => {
+    const lock = wins.length > 0 && window.innerWidth < 1280;
+    document.body.style.overflow = lock ? 'hidden' : '';
+  });
 
   function onkeydown(e: KeyboardEvent) {
     if (e.key === 'Escape' && wins.length) close(wins[wins.length - 1].wid);
@@ -59,17 +72,17 @@
 
 <MenuBar onopen={open} />
 
-<main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-10 px-4 pt-14 pb-36 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
+<main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 md:pb-32 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
   <!-- Sapaan -->
-  <section class="order-first pt-6 text-center xl:absolute xl:inset-x-0 xl:top-[calc(364px+(100%-474px)/2)] xl:-translate-y-1/2 xl:px-[22rem] xl:pt-0">
-    <h1 class="font-display text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
+  <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-[calc(364px+(100%-474px)/2)] xl:-translate-y-1/2 xl:px-[22rem] xl:pt-0">
+    <h1 class="font-display text-[clamp(2.1rem,6.5vw,4.6rem)] xl:text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
       Saya {profile.greetingName}.<br />
       Dosen Statistika di {profile.affiliationShort}.
     </h1>
-    <p class="mx-auto mt-5 max-w-lg text-pretty text-black/50 md:text-lg">{profile.tagline}</p>
+    <p class="mx-auto mt-4 max-w-lg text-pretty text-black/50 sm:mt-5 md:text-lg">{profile.tagline}</p>
     <button
       onclick={() => open('tentang')}
-      class="mt-8 rounded-full bg-[#1c1c1e] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+      class="mt-6 rounded-full bg-[#1c1c1e] sm:mt-8 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
     >
       Kenali saya lebih dekat
     </button>
@@ -80,13 +93,13 @@
   </aside>
 
   <!-- Ikon folder di desktop -->
-  <nav aria-label="Folder" class="xl:absolute xl:top-12 xl:right-6">
-    <ul class="grid grid-cols-4 gap-x-1 gap-y-4 sm:grid-cols-7 xl:grid-cols-1 xl:gap-y-1">
+  <nav aria-label="Folder" class="hidden xl:absolute xl:top-12 xl:right-6 xl:block">
+    <ul class="grid grid-cols-1 gap-y-1">
       {#each folders as f}
         <li>
           <button
             onclick={() => open(f.id)}
-            class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none xl:w-[92px]"
+            class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none w-[92px]"
           >
             <span class="rounded-md p-1 {selected === f.id ? 'bg-black/[0.08]' : ''}">{@render folderIcon()}</span>
             <span
@@ -99,12 +112,37 @@
     </ul>
   </nav>
 
+  <!-- HP dan tablet: grid aplikasi ala iOS menggantikan folder desktop -->
+  <nav aria-label="Aplikasi" class="-order-1 mx-auto w-full max-w-[648px] xl:hidden">
+    <ul class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-7">
+      {#each folders as f}
+        {@const st = folderStyle[f.id]}
+        <li>
+          <button onclick={() => open(f.id)} class="group flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
+            <AppIcon glyph={st.glyph} from={st.from} to={st.to} class="w-[min(64px,100%)] transition group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-[#007aff] group-focus-visible:ring-offset-2" />
+            <span class="text-[12px] font-medium text-[#1c1c1e]">{f.title}</span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+  </nav>
+
   <div class="mx-auto xl:absolute xl:right-6 xl:bottom-6 xl:mx-0">
     <Launcher />
   </div>
 </main>
 
-<Dock {running} onopen={open} />
+<div class="hidden md:block {wins.length ? 'max-xl:!hidden' : ''}"><Dock {running} onopen={open} /></div>
+
+<!-- HP dan tablet: latar redup di belakang jendela, ketuk untuk menutup -->
+{#if wins.length}
+  <button
+    aria-label="Tutup jendela"
+    tabindex="-1"
+    onclick={() => close(wins[wins.length - 1].wid)}
+    class="fixed inset-0 z-[5] bg-black/25 backdrop-blur-[2px] xl:hidden"
+  ></button>
+{/if}
 
 {#each wins as w, i (w.wid)}
   <Window

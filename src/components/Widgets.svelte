@@ -46,8 +46,8 @@
 
 <div class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(4,150px)]">
   <!-- Jam (kecil) -->
-  <div class="glass aspect-square rounded-[22px] p-2.5" aria-hidden="true">
-    <svg viewBox="0 0 100 100" class="size-full">
+  <div class="glass grid aspect-square place-items-center rounded-[22px] p-2.5 max-sm:aspect-auto" aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="size-full max-sm:max-w-[150px]">
       {#each Array(60) as _, i}
         {#if i % 5 === 0}
           <line x1="50" y1="5" x2="50" y2="11" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" transform="rotate({i * 6} 50 50)" />
@@ -65,7 +65,7 @@
   </div>
 
   <!-- Kalender (kecil) -->
-  <div class="glass aspect-square rounded-[22px] px-3.5 py-3">
+  <div class="glass rounded-[22px] px-3.5 py-3 sm:aspect-square">
     <p class="text-[10px] leading-none font-bold tracking-wide text-[#ff3b30] uppercase">{now ? cal.weekday : ' '}</p>
     <p class="mt-0.5 font-display text-[26px] leading-none font-semibold tabular-nums">{now ? cal.today : ' '}</p>
     <div class="mt-2 grid grid-cols-7 text-center text-[7.5px] leading-[13px] font-semibold text-black/60 tabular-nums">
@@ -79,7 +79,7 @@
   </div>
 
   <!-- Jadwal (sedang), gaya widget Kalender "Up Next" -->
-  <div class="glass col-span-2 rounded-[22px] p-4 max-sm:aspect-[2/1] sm:h-[150px]">
+  <div class="glass col-span-2 rounded-[22px] p-4 sm:h-[150px]">
     <p class="text-[10px] font-bold tracking-wide text-[#ff3b30] uppercase">Jadwal minggu ini</p>
     <ul class="mt-2 space-y-1.5">
       {#each schedule as s}
@@ -95,7 +95,7 @@
   </div>
 
   <!-- Grafik (sedang), gaya widget Screen Time -->
-  <figure class="glass col-span-2 rounded-[22px] p-4 max-sm:aspect-[2/1] sm:h-[150px]">
+  <figure class="glass col-span-2 rounded-[22px] p-4 sm:h-[150px]">
     <figcaption class="flex items-baseline justify-between">
       <span class="text-[10px] font-bold tracking-wide text-[#007aff] uppercase">Distribusi normal</span>
       <span class="font-mono text-[10px] text-black/45">μ = 0, σ = 1</span>
