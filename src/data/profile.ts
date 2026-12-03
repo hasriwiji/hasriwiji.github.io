@@ -49,7 +49,7 @@ export type Folder =
   | { id: string; title: string; kind: 'research'; items: { title: string; text: string }[] }
   | { id: string; title: string; kind: 'publications'; items: Publication[] }
   | { id: string; title: string; kind: 'teaching'; items: { name: string; note?: string; href?: string }[] }
-  | { id: string; title: string; kind: 'software'; items: { name: string; type: string; text: string; href?: string; icon: 'hex' | 'chart' }[] }
+  | { id: string; title: string; kind: 'software'; items: { name: string; type: string; text: string; href?: string; icon: 'r' | 'python' }[] }
   | { id: string; title: string; kind: 'timeline'; groups: { heading: string; items: TimelineItem[] }[] };
 
 export type Publication = {
@@ -113,8 +113,8 @@ export const folders: Folder[] = [
     title: 'Software',
     kind: 'software',
     items: [
-      { name: 'kalenderID', type: 'Paket R', text: 'Variabel dummy hari raya Indonesia (Idulfitri, Iduladha, Natal) untuk model deret waktu.', icon: 'hex' },
-      { name: 'Ramal', type: 'Aplikasi Shiny', text: 'Unggah data, pilih model, dan bandingkan hasil peramalan langsung di browser.', icon: 'chart' },
+      { name: 'R', type: 'Bahasa pemrograman statistik', text: 'Pemodelan statistik, analisis deret waktu, dan visualisasi data untuk riset dan bahan ajar.', href: 'https://www.r-project.org/', icon: 'r' },
+      { name: 'Python', type: 'Bahasa pemrograman', text: 'Pembelajaran mesin, pengolahan data, dan otomasi analisis.', href: 'https://www.python.org/', icon: 'python' },
     ],
   },
   {

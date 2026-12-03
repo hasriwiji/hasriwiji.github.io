@@ -95,11 +95,11 @@
       {/each}
     </ul>
   {:else if folder.kind === 'software'}
-    <p class="text-neutral-600">Perangkat lunak terbuka untuk riset dan pengajaran.</p>
+    <p class="text-neutral-600">Bahasa pemrograman yang saya gunakan untuk riset dan pengajaran.</p>
     <ul class="divide-y divide-black/5">
       {#each folder.items as s}
         <li class="flex items-center gap-4 py-4">
-          <SoftwareIcon kind={s.icon} name={s.name} class="size-16 shrink-0" />
+          <SoftwareIcon kind={s.icon} class="size-16 shrink-0" />
           <div class="min-w-0 flex-1">
             <h3 class="text-[17px] leading-tight font-semibold">{s.name}</h3>
             <p class="text-[13px] text-neutral-500">{s.type}</p>
