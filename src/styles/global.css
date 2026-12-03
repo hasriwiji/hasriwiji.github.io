@@ -3,6 +3,15 @@
 /* Mode gelap: kelas .dark di <html> (diatur oleh tombol di menu bar) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Tailwind 4 membuat kursor tombol tetap panah; kembalikan ke tangan supaya jelas bisa diklik */
+@layer base {
+  button:not(:disabled),
+  [role='button'],
+  [role='option'] {
+    cursor: pointer;
+  }
+}
+
 @theme {
   /* Satu font untuk semua teks, mengikuti referensi */
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
