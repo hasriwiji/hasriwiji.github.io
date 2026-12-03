@@ -41,7 +41,6 @@
     { label: 'Publikasi', value: profile.metrics.publications },
   ];
 
-  const initial = profile.greetingName.replace(/[[\]]/g, '').slice(0, 1) || 'S';
 </script>
 
 <div class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(4,150px)]">
@@ -113,26 +112,19 @@
     <div class="mt-0.5 flex justify-between font-mono text-[9px] text-black/40"><span>−3σ</span><span>0</span><span>+3σ</span></div>
   </figure>
 
-  <!-- Foto (kecil) -->
-  <div class="glass aspect-square overflow-hidden rounded-[22px]">
-    {#if profile.photo}
-      <img src={profile.photo} alt="Foto {profile.name}" class="size-full object-cover" width="300" height="300" loading="lazy" />
-    {:else}
-      <div class="grid size-full place-items-center bg-gradient-to-br from-[#e8eefc] to-[#d6def5] font-display text-5xl font-bold text-[#3b5bdb]">{initial}</div>
-    {/if}
-  </div>
-
-  <!-- Metrik (kecil), gaya widget Stocks -->
-  <div class="glass flex aspect-square flex-col rounded-[22px] px-3.5 py-3">
-    <p class="text-[10px] font-bold tracking-wide text-[#34c759] uppercase">Scholar</p>
-    <dl class="mt-1 flex-1 space-y-[3px] text-[11px]">
+  <!-- Metrik (sedang), gaya widget Stocks -->
+  <div class="glass col-span-2 flex flex-col rounded-[22px] p-4 sm:h-[150px]">
+    <div class="flex items-baseline justify-between">
+      <p class="text-[10px] font-bold tracking-wide text-[#34c759] uppercase">Google Scholar</p>
+      <p class="text-[9px] text-black/35">{profile.metrics.updated}</p>
+    </div>
+    <dl class="mt-3 grid flex-1 grid-cols-2 gap-x-4 gap-y-2.5">
       {#each metrics as m}
-        <div class="flex items-baseline justify-between gap-2">
-          <dt class="text-black/55">{m.label}</dt>
-          <dd class="font-semibold tabular-nums">{fmt(m.value)}</dd>
+        <div>
+          <dt class="text-[10.5px] text-black/50">{m.label}</dt>
+          <dd class="text-[22px] leading-tight font-semibold tabular-nums">{fmt(m.value)}</dd>
         </div>
       {/each}
     </dl>
-    <p class="truncate text-[8.5px] text-black/35">{profile.metrics.updated}</p>
   </div>
 </div>

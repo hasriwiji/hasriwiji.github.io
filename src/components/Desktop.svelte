@@ -1,12 +1,11 @@
 <script lang="ts">
   import { folders, profile } from '../data/profile';
-  import AppIcon from './AppIcon.svelte';
+  import MacIcon from './MacIcon.svelte';
   import Dock from './Dock.svelte';
   import Launcher from './Launcher.svelte';
   import MenuBar from './MenuBar.svelte';
   import Widgets from './Widgets.svelte';
   import Window from './Window.svelte';
-  import { folderStyle } from './ui';
 
   type Win = { wid: number; fid: string; offset: number };
 
@@ -75,6 +74,15 @@
 <main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 md:pb-32 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
   <!-- Sapaan -->
   <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-[calc(364px+(100%-474px)/2)] xl:-translate-y-1/2 xl:px-[22rem] xl:pt-0">
+    {#if profile.photo}
+      <img
+        src={profile.photo}
+        alt="Foto {profile.name}"
+        width="112"
+        height="112"
+        class="mx-auto mb-6 size-24 rounded-full object-cover shadow-[0_8px_24px_-6px_rgb(0_0_0/0.3)] ring-4 ring-white sm:size-28"
+      />
+    {/if}
     <h1 class="font-display text-[clamp(2.1rem,6.5vw,4.6rem)] xl:text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
       Saya {profile.greetingName}.<br />
       Dosen Statistika di {profile.affiliationShort}.
@@ -116,10 +124,9 @@
   <nav aria-label="Aplikasi" class="-order-1 mx-auto w-full max-w-[648px] xl:hidden">
     <ul class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-7">
       {#each folders as f}
-        {@const st = folderStyle[f.id]}
         <li>
           <button onclick={() => open(f.id)} class="group flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
-            <AppIcon path={st.path} bg={st.bg} class="w-[min(64px,100%)] transition group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-[#007aff] group-focus-visible:ring-offset-2" />
+            <MacIcon name={f.id} class="drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)] w-[min(64px,100%)] transition group-active:scale-95 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#007aff] rounded-[23%]" />
             <span class="text-[12px] font-medium text-[#1c1c1e]">{f.title}</span>
           </button>
         </li>

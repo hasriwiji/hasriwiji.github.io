@@ -2,9 +2,8 @@
   import { onMount } from 'svelte';
   import { scale } from 'svelte/transition';
   import { folders } from '../data/profile';
-  import AppIcon from './AppIcon.svelte';
+  import MacIcon from './MacIcon.svelte';
   import WindowContent from './WindowContent.svelte';
-  import { folderStyle } from './ui';
 
   let {
     fid,
@@ -106,14 +105,13 @@
     <p class="mb-1 px-2 text-[11px] font-semibold text-black/40">Favorit</p>
     <ul class="space-y-0.5">
       {#each folders as f}
-        {@const s = folderStyle[f.id]}
         <li>
           <button
             onclick={() => onnavigate(f.id)}
             aria-current={f.id === fid ? 'page' : undefined}
             class="flex w-full items-center gap-2 rounded-lg px-2 py-[5px] text-left text-[13px] transition {f.id === fid ? 'bg-black/[0.08] font-semibold' : 'hover:bg-black/[0.04]'} focus-visible:outline-2 focus-visible:outline-sky-600"
           >
-            <AppIcon path={s.path} bg={s.bg} class="w-[18px] shrink-0 shadow-none" />
+            <MacIcon name={f.id} class="w-[18px] shrink-0" />
             {f.title}
           </button>
         </li>

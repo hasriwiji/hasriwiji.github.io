@@ -1,7 +1,6 @@
 <script lang="ts">
   import { folders } from '../data/profile';
-  import AppIcon from './AppIcon.svelte';
-  import { folderStyle } from './ui';
+  import MacIcon from './MacIcon.svelte';
 
   let { running, onopen }: { running: Set<string>; onopen: (id: string) => void } = $props();
 
@@ -40,10 +39,9 @@
     class="glass pointer-events-auto flex max-w-full items-end gap-1.5 overflow-x-auto rounded-[28px] px-2 pt-2 pb-2 max-md:[&_li]:!w-11 md:overflow-visible"
   >
     {#each folders as f, i}
-      {@const s = folderStyle[f.id]}
       <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
         <button onclick={() => onopen(f.id)} aria-label="Buka {f.title}" class="block w-full rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]">
-          <AppIcon path={s.path} bg={s.bg} class="w-full" />
+          <MacIcon name={f.id} class="w-full drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)]" />
         </button>
         <span class="tip">{f.title}</span>
         <span class="absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-black/70 transition-opacity {running.has(f.id) ? 'opacity-100' : 'opacity-0'}"></span>
