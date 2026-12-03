@@ -6,10 +6,16 @@
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Latar terang netral, mengikuti referensi */
+/* Latar terang dengan cahaya pastel samar di pojok (di belakang widget dan panel ikon),
+   supaya efek kaca terlihat; bagian tengah tetap nyaris putih */
 .desktop-bg {
   background-color: #fbfbfa;
-  background-image: radial-gradient(80% 60% at 50% 45%, #ffffff 0%, transparent 70%);
+  background-image:
+    radial-gradient(38% 45% at 8% 10%, rgb(125 185 255 / 0.32) 0%, transparent 70%),
+    radial-gradient(30% 38% at 26% 30%, rgb(190 160 255 / 0.22) 0%, transparent 70%),
+    radial-gradient(34% 42% at 96% 94%, rgb(255 170 210 / 0.26) 0%, transparent 70%),
+    radial-gradient(30% 36% at 82% 80%, rgb(150 200 255 / 0.22) 0%, transparent 70%);
+  background-attachment: fixed;
 }
 
 /* Liquid Glass terang: tembus pandang, blur, kilau di tepi atas */
