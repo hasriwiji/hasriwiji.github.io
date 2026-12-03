@@ -26,6 +26,13 @@ export const profile = {
   },
 };
 
+// Widget "Jadwal" di desktop (gaya widget Kalender "Up Next" macOS)
+export const schedule: { title: string; time: string; place: string; color: string }[] = [
+  { title: '[Mata kuliah]', time: 'Senin, 07.30–10.00', place: '[Ruang]', color: '#ff9f0a' },
+  { title: 'Jam konsultasi', time: 'Rabu, 13.00–15.00', place: '[Ruang dosen]', color: '#30b0c7' },
+  { title: '[Bimbingan / rapat]', time: 'Kamis, 09.00', place: '[Lokasi]', color: '#bf5af2' },
+];
+
 export const links: Link[] = [
   { label: 'Email', href: `mailto:${profile.email}`, short: '@', color: '#0f766e' },
   { label: 'Google Scholar', href: '#', short: 'GS', color: '#2563eb' },

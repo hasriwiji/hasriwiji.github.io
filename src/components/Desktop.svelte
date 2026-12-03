@@ -1,95 +1,97 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { folders, links, profile } from '../data/profile';
+  import { folders, profile } from '../data/profile';
+  import Dock from './Dock.svelte';
+  import MenuBar from './MenuBar.svelte';
   import Widgets from './Widgets.svelte';
   import Window from './Window.svelte';
-  import WindowContent from './WindowContent.svelte';
 
-  // Urutan = tumpukan jendela; elemen terakhir paling atas
-  let stack = $state<string[]>([]);
-  let opened = 0;
-  const offsets = new Map<string, number>();
-  let clock = $state('');
+  type Win = { wid: number; fid: string; offset: number };
 
-  onMount(() => {
-    const tick = () =>
-      (clock = new Date().toLocaleString('id-ID', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-      }));
-    tick();
-    const t = setInterval(tick, 15000);
-    return () => clearInterval(t);
-  });
+  // Urutan = tumpukan jendela; elemen terakhir paling atas dan aktif
+  let wins = $state<Win[]>([]);
+  let nextId = 0;
+  let selected = $state<string | null>(null);
 
-  function open(id: string) {
-    if (!stack.includes(id)) offsets.set(id, opened++);
-    stack = [...stack.filter((s) => s !== id), id];
+  const running = $derived(new Set(wins.map((w) => w.fid)));
+
+  function raise(wid: number) {
+    const w = wins.find((x) => x.wid === wid);
+    if (w && wins[wins.length - 1] !== w) wins = [...wins.filter((x) => x.wid !== wid), w];
   }
 
-  function close(id: string) {
-    stack = stack.filter((s) => s !== id);
-    if (stack.length === 0) opened = 0;
+  function open(fid: string) {
+    selected = fid;
+    const w = wins.find((x) => x.fid === fid);
+    if (w) return raise(w.wid);
+    wins = [...wins, { wid: nextId, fid, offset: nextId }];
+    nextId++;
+  }
+
+  function close(wid: number) {
+    wins = wins.filter((x) => x.wid !== wid);
+    if (!wins.length) nextId = 0;
+  }
+
+  function navigate(wid: number, fid: string) {
+    const w = wins.find((x) => x.wid === wid);
+    if (w) w.fid = fid;
   }
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && stack.length) close(stack[stack.length - 1]);
+    if (e.key === 'Escape' && wins.length) close(wins[wins.length - 1].wid);
   }
 </script>
 
 <svelte:window {onkeydown} />
 
 {#snippet folderIcon()}
-  <svg viewBox="0 0 64 52" class="h-11 w-14 drop-shadow-sm transition group-hover:-translate-y-0.5" aria-hidden="true">
-    <path d="M4 8a4 4 0 0 1 4-4h15l5 5h28a4 4 0 0 1 4 4v3H4z" fill="#38a3e8" />
-    <rect x="4" y="13" width="56" height="35" rx="4" fill="#6cc1f5" />
-    <rect x="4" y="13" width="56" height="3" fill="#93d2f8" />
+  <svg viewBox="0 0 64 52" class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" aria-hidden="true">
+    <defs>
+      <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9df2" /><stop offset="1" stop-color="#1b7fe0" /></linearGradient>
+      <linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cdfd" /><stop offset="1" stop-color="#4fb0f6" /></linearGradient>
+    </defs>
+    <path d="M3 8.5A3.5 3.5 0 0 1 6.5 5h15.2a3 3 0 0 1 2.1.9L27 9h30.5A3.5 3.5 0 0 1 61 12.5V18H3z" fill="url(#fb)" />
+    <rect x="3" y="13" width="58" height="35" rx="4.5" fill="url(#ff)" />
+    <rect x="3" y="13" width="58" height="1.5" rx="0.75" fill="#c4e6ff" />
   </svg>
 {/snippet}
 
-<!-- Bilah menu -->
-<header class="fixed inset-x-0 top-0 z-[1000] flex h-8 items-center gap-4 border-b border-black/5 bg-white/70 px-4 text-[0.8rem] backdrop-blur-md">
-  <span class="font-bold" aria-hidden="true">∑</span>
-  <span class="font-semibold">{profile.name}</span>
-  <span class="hidden text-neutral-500 sm:inline">Statistika {profile.affiliationShort}</span>
-  <span class="ml-auto text-neutral-600 tabular-nums">{clock}</span>
-</header>
+<MenuBar onopen={open} />
 
-<main class="mx-auto grid min-h-dvh max-w-[96rem] gap-8 px-4 pt-14 pb-32 md:grid-cols-[auto_1fr_auto] md:items-start md:px-6">
+<main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-10 px-4 pt-14 pb-36 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
   <!-- Sapaan -->
-  <section class="order-first text-center md:order-none md:col-start-2 md:self-center">
-    <h1 class="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05] font-extrabold tracking-tight text-balance">
+  <section class="order-first pt-6 text-center xl:absolute xl:inset-x-0 xl:top-[calc(364px+(100%-474px)/2)] xl:-translate-y-1/2 xl:px-[22rem] xl:pt-0">
+    <h1 class="font-display text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
       Saya {profile.greetingName}.<br />
       Dosen Statistika di {profile.affiliationShort}.
     </h1>
-    <p class="mx-auto mt-5 max-w-lg text-pretty text-neutral-500 md:text-lg">{profile.tagline}</p>
+    <p class="mx-auto mt-5 max-w-lg text-pretty text-black/50 md:text-lg">{profile.tagline}</p>
     <button
       onclick={() => open('tentang')}
-      class="mt-7 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+      class="mt-8 rounded-full bg-[#1c1c1e] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
     >
       Kenali saya lebih dekat
     </button>
   </section>
 
-  <!-- Widget -->
-  <aside class="md:col-start-1 md:row-start-1" aria-label="Widget">
+  <aside class="mx-auto xl:absolute xl:top-12 xl:left-6 xl:mx-0" aria-label="Widget">
     <Widgets />
   </aside>
 
-  <!-- Folder -->
-  <nav aria-label="Folder" class="md:col-start-3 md:row-start-1">
-    <ul class="grid grid-cols-4 gap-x-2 gap-y-5 md:grid-cols-1 md:gap-y-4">
+  <!-- Ikon folder di desktop -->
+  <nav aria-label="Folder" class="xl:absolute xl:top-12 xl:right-6">
+    <ul class="grid grid-cols-4 gap-x-1 gap-y-4 sm:grid-cols-7 xl:grid-cols-1 xl:gap-y-1">
       {#each folders as f}
         <li>
           <button
             onclick={() => open(f.id)}
-            class="group flex w-full flex-col items-center gap-1 rounded-lg p-1.5 text-center focus-visible:bg-sky-500/15 focus-visible:outline-none md:w-24"
+            class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none xl:w-[92px]"
           >
-            {@render folderIcon()}
-            <span class="rounded px-1 text-xs font-medium text-neutral-800 group-hover:bg-sky-600 group-hover:text-white">{f.title}</span>
+            <span class="rounded-md p-1 {selected === f.id ? 'bg-black/[0.08]' : ''}">{@render folderIcon()}</span>
+            <span
+              class="rounded-[5px] px-1.5 text-[12px] leading-[17px] font-medium
+                {selected === f.id ? 'bg-[#0a64d8] text-white' : 'text-[#1c1c1e] group-focus-visible:bg-[#0a64d8] group-focus-visible:text-white'}">{f.title}</span
+            >
           </button>
         </li>
       {/each}
@@ -97,38 +99,16 @@
   </nav>
 </main>
 
-<!-- Dock -->
-<nav aria-label="Tautan profil" class="fixed inset-x-0 bottom-4 z-[999] flex justify-center px-4">
-  <ul class="flex gap-2 overflow-x-auto rounded-2xl border border-black/10 bg-white/70 p-2 shadow-lg shadow-black/10 backdrop-blur-md">
-    {#each links as l}
-      <li>
-        <a
-          href={l.href}
-          target={l.href.startsWith('mailto:') ? undefined : '_blank'}
-          rel="noopener"
-          title={l.label}
-          aria-label={l.label}
-          class="grid size-11 place-items-center rounded-xl text-sm font-bold text-white shadow-sm transition hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-          style="background:{l.color}"
-        >
-          {l.short}
-        </a>
-      </li>
-    {/each}
-  </ul>
-</nav>
+<Dock {running} onopen={open} />
 
-<!-- Jendela -->
-{#each folders as f (f.id)}
-  {#if stack.includes(f.id)}
-    <Window
-      title={f.title}
-      z={10 + stack.indexOf(f.id)}
-      offset={offsets.get(f.id) ?? 0}
-      onclose={() => close(f.id)}
-      onfocus={() => open(f.id)}
-    >
-      <WindowContent folder={f} />
-    </Window>
-  {/if}
+{#each wins as w, i (w.wid)}
+  <Window
+    fid={w.fid}
+    z={10 + i}
+    offset={w.offset}
+    active={i === wins.length - 1}
+    onclose={() => close(w.wid)}
+    onfocus={() => raise(w.wid)}
+    onnavigate={(id) => navigate(w.wid, id)}
+  />
 {/each}
