@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { profile, schedule } from '../data/profile';
+  import { folders, profile, type Publication } from '../data/profile';
 
   // Ukuran mengikuti widget macOS: kecil = persegi, sedang = lebar dua kali kecil
   let now = $state<Date | null>(null);
@@ -32,6 +32,18 @@
   const pdf = (z: number) => Math.exp(-(z * z) / 2);
   const bars = Array.from({ length: bins }, (_, i) => pdf(-3 + (6 * (i + 0.5)) / bins));
   const curve = Array.from({ length: 61 }, (_, i) => `${(i / 60) * 280},${62 - pdf(-3 + i / 10) * 54}`).join(' ');
+
+  // Publikasi terbaru (gaya widget Now Playing): diambil dari folder Publikasi
+  const pubFolder = folders.find((f) => f.kind === 'publications');
+  const pubs: Publication[] = pubFolder && pubFolder.kind === 'publications'
+    ? [...pubFolder.items].sort((a, b) => b.year - a.year)
+    : [];
+  let pi = $state(0);
+  const pub = $derived(pubs[pi]);
+  const step = (d: number) => (pi = (pi + d + pubs.length) % pubs.length);
+  const initials = (v: string) =>
+    v.replace(/[[\]]/g, '').split(/[\s,]+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'J';
+  const covers = ['linear-gradient(140deg,#ff8a5b,#e8432e)', 'linear-gradient(140deg,#5ac8fa,#0a6fe6)', 'linear-gradient(140deg,#b18cff,#6d3ff0)', 'linear-gradient(140deg,#5fe39b,#0c9a5c)'];
 
   const fmt = (n: number | null) => (n === null ? '—' : n.toLocaleString('id-ID'));
   const metrics = [
@@ -77,20 +89,48 @@
     </div>
   </div>
 
-  <!-- Jadwal (sedang), gaya widget Kalender "Up Next" -->
-  <div class="glass col-span-2 rounded-[22px] p-4 sm:h-[150px]">
-    <p class="text-[10px] font-bold tracking-wide text-[#ff3b30] uppercase">Jadwal minggu ini</p>
-    <ul class="mt-2 space-y-1.5">
-      {#each schedule as s}
-        <li class="flex gap-2">
-          <span class="w-[3px] shrink-0 rounded-full" style="background:{s.color}"></span>
-          <div class="min-w-0 text-[11.5px] leading-tight">
-            <p class="truncate font-semibold">{s.title}</p>
-            <p class="truncate text-black/50">{s.time} · {s.place}</p>
+  <!-- Publikasi terbaru (sedang), gaya widget Now Playing -->
+  <div class="glass col-span-2 flex flex-col justify-between rounded-[22px] p-4 sm:h-[150px]">
+    {#if pub}
+      <div class="flex gap-3.5">
+        <div
+          class="grid size-[72px] shrink-0 place-items-center rounded-xl text-[22px] font-extrabold text-white shadow-[0_4px_12px_-2px_rgb(0_0_0/0.25)]"
+          style="background:{covers[pi % covers.length]}"
+          aria-hidden="true"
+        >
+          {initials(pub.venue)}
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[10px] font-bold tracking-wide text-[#ff3b30] uppercase">Publikasi terbaru</p>
+          <p class="mt-0.5 line-clamp-2 text-[13px] leading-snug font-semibold">{pub.title}</p>
+          <p class="truncate text-[11px] text-black/50">{pub.venue} · {pub.year}</p>
+        </div>
+      </div>
+      <div>
+        <div class="h-[3px] w-full overflow-hidden rounded-full bg-black/10">
+          <div class="h-full rounded-full bg-black/45 transition-[width] duration-300" style="width:{((pi + 1) / pubs.length) * 100}%"></div>
+        </div>
+        <div class="mt-1.5 flex items-center justify-between text-[10px] text-black/40 tabular-nums">
+          <span>{pi + 1}</span>
+          <div class="flex items-center gap-4 text-black/80">
+            <button onclick={() => step(-1)} aria-label="Publikasi sebelumnya" class="rounded p-0.5 hover:text-black focus-visible:outline-2 focus-visible:outline-[#007aff]">
+              <svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+            </button>
+            {#if pub.href}
+              <a href={pub.href} target="_blank" rel="noopener" aria-label="Baca publikasi" class="rounded p-0.5 hover:text-black focus-visible:outline-2 focus-visible:outline-[#007aff]">
+                <svg viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d="M7 4.5v15L19.5 12z" /></svg>
+              </a>
+            {:else}
+              <span class="p-0.5 opacity-35" title="Link artikel belum diisi"><svg viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d="M7 4.5v15L19.5 12z" /></svg></span>
+            {/if}
+            <button onclick={() => step(1)} aria-label="Publikasi berikutnya" class="rounded p-0.5 hover:text-black focus-visible:outline-2 focus-visible:outline-[#007aff]">
+              <svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
+            </button>
           </div>
-        </li>
-      {/each}
-    </ul>
+          <span>{pubs.length}</span>
+        </div>
+      </div>
+    {/if}
   </div>
 
   <!-- Grafik (sedang), gaya widget Screen Time -->

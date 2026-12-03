@@ -27,13 +27,6 @@ export const profile = {
   },
 };
 
-// Widget "Jadwal" di desktop (gaya widget Kalender "Up Next" macOS)
-export const schedule: { title: string; time: string; place: string; color: string }[] = [
-  { title: '[Mata kuliah]', time: 'Senin, 07.30–10.00', place: '[Ruang]', color: '#ff9f0a' },
-  { title: 'Jam konsultasi', time: 'Rabu, 13.00–15.00', place: '[Ruang dosen]', color: '#30b0c7' },
-  { title: '[Bimbingan / rapat]', time: 'Kamis, 09.00', place: '[Lokasi]', color: '#bf5af2' },
-];
-
 // Panel ikon di pojok kanan bawah (2 baris x 5).
 // Kosongkan href ('') bila belum ada: ikon tetap tampil tapi tidak bisa diklik.
 export const links: Link[] = [
