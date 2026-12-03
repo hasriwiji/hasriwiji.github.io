@@ -4,8 +4,8 @@
 export type Link = { label: string; href: string; icon: string };
 
 export const profile = {
-  name: '[Nama Lengkap]',
-  greetingName: '[Nama Panggilan]',
+  name: 'Hasri Wiji Aqsari',
+  greetingName: 'Hasri',
   degrees: '[S.Si., M.Si., Ph.D.]',
   role: 'Dosen Statistika',
   affiliation: 'Institut Teknologi Sepuluh Nopember',
