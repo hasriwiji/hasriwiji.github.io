@@ -28,6 +28,8 @@
     const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
     return {
       weekday: d.toLocaleDateString(loc(), { weekday: 'long' }),
+      month: d.toLocaleDateString(loc(), { month: 'long' }),
+      full: d.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
       today: d.getDate(),
       cells: [...Array(first.getDay()).fill(0), ...Array.from({ length: days }, (_, i) => i + 1)],
     };
@@ -130,15 +132,15 @@
     </svg>
   </div>
 
-  <!-- Kalender (kecil) -->
-  <div use:draggable class="{w} px-3.5 py-3 sm:aspect-square">
-    <p class="{kicker} text-[#e64980]">{now ? cal.weekday : ' '}</p>
-    <p class="mt-0.5 font-display text-[26px] leading-none font-semibold tabular-nums">{now ? cal.today : ' '}</p>
-    <div class="mt-2 grid grid-cols-7 text-center text-[7.5px] leading-[13px] font-semibold text-black/60 tabular-nums dark:text-white/70">
-      {#each [...t('days')] as d}<span class="text-black/35 dark:text-white/35">{d}</span>{/each}
+  <!-- Kalender (kecil) ala widget bulan macOS: nama bulan rose, grid tanggal mengisi kotak,
+       hari ini ditandai lingkaran rose -->
+  <div use:draggable class="{w} flex flex-col px-3 pt-3 pb-2.5 sm:aspect-square" title={now ? cal.full : ''}>
+    <p class="{kicker} pl-[3px] text-[#e64980]">{now ? cal.month : ' '}</p>
+    <div class="mt-1.5 grid flex-1 grid-cols-7 content-between text-center text-[9px] leading-none font-semibold tabular-nums">
+      {#each [...t('days')] as d}<span class="grid h-[14px] place-items-center text-black/40 dark:text-white/40">{d}</span>{/each}
       {#if now}
         {#each cal.cells as c}
-          <span class="mx-auto grid size-[13px] place-items-center rounded-full {c === cal.today ? 'bg-[#e64980] text-white' : ''}">{c || ''}</span>
+          <span class="mx-auto grid size-[15px] place-items-center rounded-full {c === cal.today ? 'bg-[#e64980] font-bold text-white' : ''}">{c || ''}</span>
         {/each}
       {/if}
     </div>

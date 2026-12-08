@@ -13,8 +13,9 @@
 }
 
 @theme {
-  /* Satu font untuk semua teks, mengikuti referensi */
-  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Antarmuka memakai font sistem ala macOS: SF Pro di perangkat Apple, Inter di lainnya.
+     Judul besar (font-display) tetap Bricolage supaya punya karakter */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -92,3 +93,4 @@ html.dark .glass-menu {
     0 20px 50px -10px rgb(0 0 0 / 0.6);
   color: #f5f5f7;
 }
+

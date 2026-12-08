@@ -34,6 +34,7 @@
 
   function open(fid: string) {
     selected = fid;
+    marked = [];
     // HP dan tablet: satu jendela saja, seperti aplikasi iOS/iPadOS
     if (window.innerWidth < 1280 && wins.length) {
       wins = [{ ...wins[wins.length - 1], fid }];
@@ -69,22 +70,63 @@
     if (wins.length > 0 && narrow) return lockScroll();
   });
 
+  // Desktop: kotak seleksi ala macOS saat drag di area kosong. Folder yang
+  // tersentuh kotak ikut terpilih; klik area kosong membatalkan pilihan.
+  let box = $state<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  let marked = $state<string[]>([]);
+  const rect = $derived(
+    box && {
+      left: Math.min(box.x0, box.x1),
+      top: Math.min(box.y0, box.y1),
+      width: Math.abs(box.x1 - box.x0),
+      height: Math.abs(box.y1 - box.y0),
+    },
+  );
+
+  function deskDown(e: PointerEvent) {
+    if (narrow || e.button !== 0 || !(e.target as HTMLElement).hasAttribute('data-desk')) return;
+    e.preventDefault();
+    selected = null;
+    marked = [];
+    box = { x0: e.clientX, y0: e.clientY, x1: e.clientX, y1: e.clientY };
+  }
+
+  function deskMove(e: PointerEvent) {
+    if (!box) return;
+    box.x1 = e.clientX;
+    box.y1 = e.clientY;
+    const r = rect!;
+    marked = [...document.querySelectorAll<HTMLElement>('[data-fid]')]
+      .filter((el) => {
+        const b = el.getBoundingClientRect();
+        return b.left < r.left + r.width && b.right > r.left && b.top < r.top + r.height && b.bottom > r.top;
+      })
+      .map((el) => el.dataset.fid!);
+  }
+
+  const isSel = (fid: string) => selected === fid || marked.includes(fid);
+
   function onkeydown(e: KeyboardEvent) {
     if (e.key === 'Escape' && !searching && wins.length) close(wins[wins.length - 1].wid);
+    // Enter = tombol utama (Kenali saya), hanya bila tidak ada jendela, pencarian, atau elemen lain yang sedang fokus
+    if (e.key === 'Enter' && !searching && !wins.length && document.activeElement === document.body) {
+      e.preventDefault();
+      open('tentang');
+    }
   }
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydown} onpointermove={deskMove} onpointerup={() => (box = null)} onpointercancel={() => (box = null)} />
 
 
 <MenuBar onopen={open} onsearch={() => (searching = true)} />
 <Spotlight bind:open={searching} onpick={open} />
 
-<main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
+<main data-desk onpointerdown={deskDown} class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
   <!-- Sapaan -->
   <!-- Desktop: satu layar tanpa gulir. Sapaan ditengahkan di ruang antara menu bar dan dock,
        jadi dock tidak pernah menutupi teks walau jendela browser pendek -->
-  <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-8 xl:bottom-[calc(clamp(16px,7vh,70px)+84px)] xl:flex xl:flex-col xl:items-center xl:justify-center xl:pt-0 xl:px-[22rem]">
+  <section data-desk class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-8 xl:bottom-[calc(clamp(16px,7vh,70px)+84px)] xl:flex xl:flex-col xl:items-center xl:justify-center xl:pt-0 xl:px-[22rem]">
     <!-- HP: widget disembunyikan, jadi foto tampil di atas sapaan -->
     {#if profile.photo}
       <span class="mx-auto mb-5 block size-24 rounded-full bg-[linear-gradient(135deg,#f783ac,#ffc078)] p-[3px] shadow-[0_6px_20px_-6px_rgb(214_51_108/0.4)] md:hidden">
@@ -108,12 +150,15 @@
       >.
     </h1>
     <p class="mx-auto mt-4 max-w-xl text-pretty leading-[26px] text-black/50 sm:mt-5 dark:text-white/55">{tr(profile.tagline)}</p>
+    <!-- Tombol utama: kapsul kaca bertint rose ala macOS Tahoe. Resep kacanya sama dengan dock
+         (blur, garis terang tipis di tepi atas, bayangan lembut rose) supaya senada.
+         Efek tekan menggelap, tooltip saat hover, dan Enter juga membukanya -->
     <button
       onclick={() => open('tentang')}
-      class="group mt-5 inline-flex items-center gap-1.5 py-2.5 text-[15px] font-semibold text-[#d6336c] underline decoration-[#d6336c]/30 decoration-2 underline-offset-[6px] transition hover:decoration-[#d6336c] sm:mt-7 dark:text-[#f06595] dark:decoration-[#f06595]/35 dark:hover:decoration-[#f06595] focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6336c]"
+      title={t('heroCtaTip')}
+      class="mt-5 inline-flex items-center rounded-full border border-white/50 bg-[#d6336c]/80 px-5 py-2.5 text-[14px] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_10px_30px_-8px_rgb(214_51_108/0.45)] backdrop-blur-2xl backdrop-saturate-150 transition hover:bg-[#d6336c]/90 active:brightness-90 motion-reduce:transition-none sm:mt-7 dark:border-white/10 dark:bg-[#f06595]/75 dark:hover:bg-[#f06595]/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6336c]"
     >
       {t('heroCta')}
-      <svg viewBox="0 0 16 16" class="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
     </button>
   </section>
 
@@ -128,15 +173,15 @@
   <nav aria-label={t('folders')} class="hidden xl:absolute xl:top-12 xl:right-6 xl:bottom-[150px] xl:block xl:w-[300px] pointer-events-none">
     <ul class="flex h-full flex-col flex-wrap-reverse content-start gap-x-2 gap-y-1 [&>li]:pointer-events-auto">
       {#each folders as f}
-        <li use:draggable={{ button: true }} class="touch-none">
+        <li use:draggable={{ button: true }} data-fid={f.id} class="touch-none">
           <button
             onclick={() => open(f.id)}
             class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none w-[92px]"
           >
-            <span class="rounded-md p-1 {selected === f.id ? 'bg-black/[0.08] dark:bg-white/[0.12]' : ''}"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
+            <span class="rounded-md p-1 {isSel(f.id) ? 'bg-black/[0.08] dark:bg-white/[0.12]' : ''}"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
             <span
               class="rounded-[5px] px-1.5 text-[12px] leading-[17px] font-medium
-                {selected === f.id ? 'bg-[#d6336c] text-white' : 'text-[#1c1c1e] dark:text-[#f5f5f7] group-focus-visible:bg-[#d6336c] group-focus-visible:text-white'}">{tr(f.title)}</span
+                {isSel(f.id) ? 'bg-[#d6336c] text-white' : 'text-[#1c1c1e] dark:text-[#f5f5f7] group-focus-visible:bg-[#d6336c] group-focus-visible:text-white'}">{tr(f.title)}</span
             >
           </button>
         </li>
@@ -170,6 +215,13 @@
     <Launcher />
   </div>
 </main>
+
+{#if rect && (rect.width > 2 || rect.height > 2)}
+  <div
+    class="pointer-events-none fixed z-[4] rounded-[3px] border border-[#d6336c]/60 bg-[#d6336c]/10 dark:border-[#f06595]/70 dark:bg-[#f06595]/15"
+    style="left:{rect.left}px;top:{rect.top}px;width:{rect.width}px;height:{rect.height}px"
+  ></div>
+{/if}
 
 <!-- Desktop: dock berisi tautan sosial media. HP dan tablet: dock disembunyikan, tautan tampil sebagai panel -->
 <div class="hidden xl:block"><Dock /></div>

@@ -293,7 +293,7 @@
               onclick={() => pick(hit)}
               onkeydown={() => {}}
               onmousemove={() => (sel = i)}
-              class="flex items-center gap-3 rounded-xl px-3 py-2 {i === sel ? 'bg-[#0a64d8] text-white' : ''}"
+              class="flex items-center gap-3 rounded-xl px-3 py-2 {i === sel ? 'bg-[#d6336c] text-white dark:bg-[#f06595]' : ''}"
             >
               <FolderIcon class="h-6 w-7 shrink-0" />
               <div class="min-w-0 flex-1">

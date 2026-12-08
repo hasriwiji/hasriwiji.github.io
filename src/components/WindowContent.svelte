@@ -49,11 +49,12 @@
         <p class="text-sm text-neutral-500 dark:text-neutral-400">{profile.degrees}</p>
         <p class="mt-0.5 text-sm text-neutral-700 dark:text-neutral-300">{tr(profile.role)}, {profile.affiliation}</p>
       </div>
+      <!-- Tombol utama jendela: resep kaca rose yang sama dengan tombol "Kenali saya" dan dock -->
       <a
         href={cvHref}
         target="_blank"
         rel="noopener"
-        class="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#d6336c] px-4 py-2.5 xl:col-span-1 xl:py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#c2255c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
+        class="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/50 bg-[#d6336c]/80 px-4 py-2.5 xl:col-span-1 xl:py-2 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_10px_30px_-8px_rgb(214_51_108/0.45)] backdrop-blur-2xl backdrop-saturate-150 transition hover:bg-[#d6336c]/90 active:brightness-90 dark:border-white/10 dark:bg-[#f06595]/75 dark:hover:bg-[#f06595]/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
       >
         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
         {t('downloadCv')}

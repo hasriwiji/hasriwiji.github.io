@@ -39,7 +39,7 @@
         <span class="block text-[11px] opacity-55">{settings.dark ? t('on') : t('off')}</span>
       </span>
       <!-- sakelar ala iOS -->
-      <span class="relative h-[22px] w-[38px] shrink-0 rounded-full transition {settings.dark ? 'bg-[#34c759]' : 'bg-black/15 dark:bg-white/20'}" aria-hidden="true">
+      <span class="relative h-[22px] w-[38px] shrink-0 rounded-full transition {settings.dark ? 'bg-[#d6336c]' : 'bg-black/15 dark:bg-white/20'}" aria-hidden="true">
         <span class="absolute top-[2px] left-[2px] size-[18px] rounded-full bg-white shadow transition-transform {settings.dark ? 'translate-x-4' : ''}"></span>
       </span>
     </button>
@@ -57,7 +57,7 @@
           <button
             onclick={() => setLang(code as 'id' | 'en')}
             aria-pressed={settings.lang === code}
-            class="rounded-[8px] py-1.5 font-semibold transition focus-visible:outline-2 focus-visible:outline-[#d6336c] {settings.lang === code ? 'bg-white text-[#1c1c1e] shadow-[0_1px_3px_rgb(0_0_0/0.15)]' : 'opacity-60 hover:opacity-100'}"
+            class="rounded-[8px] py-1.5 font-semibold transition focus-visible:outline-2 focus-visible:outline-[#d6336c] {settings.lang === code ? 'bg-white text-[#1c1c1e] shadow-[0_1px_3px_rgb(0_0_0/0.15)] dark:bg-[#2a2026] dark:text-white dark:shadow-[0_1px_3px_rgb(0_0_0/0.4)]' : 'opacity-60 hover:opacity-100'}"
           >{name}</button>
         {/each}
       </div>
