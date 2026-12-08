@@ -50,7 +50,6 @@ export const ui = {
   off: { id: 'Mati', en: 'Off' },
   langLabel: { id: 'Bahasa', en: 'Language' },
   cvShort: { id: 'Unduh CV', en: 'Download CV' },
-  ccHint: { id: 'Ganti tema & bahasa di sini', en: 'Change theme & language here' },
   days: { id: 'MSSRKJS', en: 'SMTWTFS' },
 } as const;
 

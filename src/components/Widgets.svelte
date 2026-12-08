@@ -3,7 +3,6 @@
   import { folders, links, profile, type Publication } from '../data/profile';
   import { loc, t, tr } from '../lib/settings.svelte';
   import { draggable } from '../lib/drag';
-  import ConceptWidget from './ConceptWidget.svelte';
 
   // Widget gaya macOS. Prinsip Apple HIG: satu gagasan per widget, isi nyata,
   // bisa dibaca sekilas. Kecil = persegi 150px, sedang = dua kali lebar.
@@ -55,35 +54,37 @@
   const navBtn = 'grid size-6 place-items-center rounded-full text-black/55 transition hover:bg-black/[0.06] hover:text-black focus-visible:outline-2 focus-visible:outline-[#d6336c] dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white';
 </script>
 
-<div class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(4,150px)]">
-  <!-- Jam (kecil): waktu lokal pengunjung -->
-  <div use:draggable class="{w} grid aspect-square place-items-center p-2.5 max-sm:aspect-auto" role="img" aria-label="{t('clock')} {String(tm.h).padStart(2, '0')}:{String(tm.m).padStart(2, '0')}">
-    <svg viewBox="0 0 100 100" class="size-full max-sm:max-w-[150px]" aria-hidden="true">
-      {#each Array(12) as _, i}
-        <line x1="50" y1="5" x2="50" y2={i % 3 === 0 ? 12 : 10} stroke="#8e8e93" stroke-width={i % 3 === 0 ? 2.4 : 1.6} stroke-linecap="round" transform="rotate({i * 30} 50 50)" />
-      {/each}
-      <line x1="50" y1="50" x2="50" y2="29" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate({hourDeg} 50 50)" />
-      <line x1="50" y1="50" x2="50" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" transform="rotate({minDeg} 50 50)" />
-      {#if now}
-        <line x1="50" y1="58" x2="50" y2="10" stroke="#e64980" stroke-width="1" stroke-linecap="round" transform="rotate({secDeg} 50 50)" />
+<!-- Desktop: dua kolom di kiri supaya tidak menabrak sapaan di layar pendek -->
+<div class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(4,150px)] xl:grid-cols-[repeat(2,150px)]">
+  <!-- Profil (sedang): kartu nama. Foto bulat tanpa bingkai, nama dan jabatan,
+       angka Google Scholar sebaris di bawah. Paling atas: widget terpenting -->
+  <div use:draggable class="{w} col-span-2 flex h-[150px] flex-col justify-between p-3.5" title="{t('updated')} {tr(profile.metrics.updated)}">
+    <div class="flex items-center gap-3">
+      {#if profile.photo}
+        <!-- avatar.webp: potongan wajah; bingkai gradasi rose ke peach -->
+        <span class="size-[56px] shrink-0 rounded-full bg-[linear-gradient(135deg,#f783ac,#ffc078)] p-[2.5px]">
+          <img src={profile.avatar} alt="{t('photo')} {profile.name}" width="300" height="300" loading="lazy" draggable="false"
+            class="size-full rounded-full border-2 border-white object-cover dark:border-[#2a2026]" />
+        </span>
       {/if}
-      <circle cx="50" cy="50" r="2.4" fill="currentColor" />
-      <circle cx="50" cy="50" r="1.1" fill="#e64980" />
-    </svg>
-  </div>
-
-  <!-- Kalender (kecil) -->
-  <div use:draggable class="{w} px-3.5 py-3 sm:aspect-square">
-    <p class="{kicker} text-[#e64980]">{now ? cal.weekday : ' '}</p>
-    <p class="mt-0.5 font-display text-[26px] leading-none font-semibold tabular-nums">{now ? cal.today : ' '}</p>
-    <div class="mt-2 grid grid-cols-7 text-center text-[7.5px] leading-[13px] font-semibold text-black/60 tabular-nums dark:text-white/70">
-      {#each [...t('days')] as d}<span class="text-black/35 dark:text-white/35">{d}</span>{/each}
-      {#if now}
-        {#each cal.cells as c}
-          <span class="mx-auto grid size-[13px] place-items-center rounded-full {c === cal.today ? 'bg-[#e64980] text-white' : ''}">{c || ''}</span>
-        {/each}
-      {/if}
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[15px] leading-tight font-bold">{profile.name}</p>
+        <p class="mt-0.5 truncate text-[11px] text-black/55 dark:text-white/60">{tr(profile.role)}, {profile.affiliationShort}</p>
+        {#if scholarHref}
+          <a href={scholarHref} target="_blank" rel="noopener" class="mt-1.5 inline-block text-[9px] leading-none font-bold tracking-wide text-[#d6336c] uppercase hover:underline dark:text-[#f06595]">Google Scholar ↗</a>
+        {:else}
+          <p class="mt-1.5 text-[9px] leading-none font-bold tracking-wide text-[#d6336c] uppercase dark:text-[#f06595]">Google Scholar</p>
+        {/if}
+      </div>
     </div>
+    <dl class="grid grid-cols-4 rounded-[14px] bg-[#d6336c]/[0.07] py-2 text-center dark:bg-[#f06595]/10">
+      {#each metrics as m}
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-[8.5px] leading-none text-black/55 dark:text-white/60">{m.label}</dt>
+          <dd class="text-[16px] leading-none font-bold tracking-tight tabular-nums">{fmt(m.value)}</dd>
+        </div>
+      {/each}
+    </dl>
   </div>
 
   <!-- Publikasi terbaru (sedang) -->
@@ -113,37 +114,33 @@
     {/if}
   </div>
 
-  <!-- Konsep statistik hari ini (sedang). Simulator CLT tersimpan di CltWidget.svelte -->
-  <ConceptWidget cls={w} {kicker} {navBtn} />
-
-  <!-- Profil (sedang): kartu nama. Foto bulat bercincin rose, nama dan jabatan,
-       angka Google Scholar sebaris di bawah. Desktop: mulai baris baru di kolom kiri -->
-  <div use:draggable class="{w} col-span-2 flex h-[150px] flex-col justify-between p-3.5 xl:col-start-1" title="{t('updated')} {tr(profile.metrics.updated)}">
-    <div class="flex items-center gap-3">
-      {#if profile.photo}
-        <!-- avatar.webp: potongan wajah, supaya wajah di tengah lingkaran -->
-        <span class="size-[56px] shrink-0 overflow-hidden rounded-full ring-2 ring-[#f06595] ring-offset-2 ring-offset-white/60 dark:ring-offset-transparent">
-          <img src={profile.avatar} alt="{t('photo')} {profile.name}" width="300" height="300" loading="lazy" draggable="false"
-            class="size-full object-cover" />
-        </span>
-      {/if}
-      <div class="min-w-0 flex-1">
-        <p class="truncate text-[15px] leading-tight font-bold">{profile.name}</p>
-        <p class="mt-0.5 truncate text-[11px] text-black/55 dark:text-white/60">{tr(profile.role)}, {profile.affiliationShort}</p>
-        {#if scholarHref}
-          <a href={scholarHref} target="_blank" rel="noopener" class="mt-1.5 inline-block text-[9px] leading-none font-bold tracking-wide text-[#d6336c] uppercase hover:underline dark:text-[#f06595]">Google Scholar ↗</a>
-        {:else}
-          <p class="mt-1.5 text-[9px] leading-none font-bold tracking-wide text-[#d6336c] uppercase dark:text-[#f06595]">Google Scholar</p>
-        {/if}
-      </div>
-    </div>
-    <dl class="grid grid-cols-4 rounded-[14px] bg-[#d6336c]/[0.07] py-2 text-center dark:bg-[#f06595]/10">
-      {#each metrics as m}
-        <div class="flex flex-col-reverse">
-          <dt class="mt-1 text-[8.5px] leading-none text-black/55 dark:text-white/60">{m.label}</dt>
-          <dd class="text-[16px] leading-none font-bold tracking-tight tabular-nums">{fmt(m.value)}</dd>
-        </div>
+  <!-- Jam (kecil): waktu lokal pengunjung. Tablet: jam + kalender di tengah baris kedua -->
+  <div use:draggable class="{w} grid aspect-square place-items-center p-2.5 max-sm:aspect-auto sm:col-start-2 xl:col-start-1" role="img" aria-label="{t('clock')} {String(tm.h).padStart(2, '0')}:{String(tm.m).padStart(2, '0')}">
+    <svg viewBox="0 0 100 100" class="size-full max-sm:max-w-[150px]" aria-hidden="true">
+      {#each Array(12) as _, i}
+        <line x1="50" y1="5" x2="50" y2={i % 3 === 0 ? 12 : 10} stroke="#8e8e93" stroke-width={i % 3 === 0 ? 2.4 : 1.6} stroke-linecap="round" transform="rotate({i * 30} 50 50)" />
       {/each}
-    </dl>
+      <line x1="50" y1="50" x2="50" y2="29" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate({hourDeg} 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" transform="rotate({minDeg} 50 50)" />
+      {#if now}
+        <line x1="50" y1="58" x2="50" y2="10" stroke="#e64980" stroke-width="1" stroke-linecap="round" transform="rotate({secDeg} 50 50)" />
+      {/if}
+      <circle cx="50" cy="50" r="2.4" fill="currentColor" />
+      <circle cx="50" cy="50" r="1.1" fill="#e64980" />
+    </svg>
+  </div>
+
+  <!-- Kalender (kecil) -->
+  <div use:draggable class="{w} px-3.5 py-3 sm:aspect-square">
+    <p class="{kicker} text-[#e64980]">{now ? cal.weekday : ' '}</p>
+    <p class="mt-0.5 font-display text-[26px] leading-none font-semibold tabular-nums">{now ? cal.today : ' '}</p>
+    <div class="mt-2 grid grid-cols-7 text-center text-[7.5px] leading-[13px] font-semibold text-black/60 tabular-nums dark:text-white/70">
+      {#each [...t('days')] as d}<span class="text-black/35 dark:text-white/35">{d}</span>{/each}
+      {#if now}
+        {#each cal.cells as c}
+          <span class="mx-auto grid size-[13px] place-items-center rounded-full {c === cal.today ? 'bg-[#e64980] text-white' : ''}">{c || ''}</span>
+        {/each}
+      {/if}
+    </div>
   </div>
 </div>

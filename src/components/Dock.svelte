@@ -3,7 +3,8 @@
   import SocialTile from './SocialTile.svelte';
   import { t } from '../lib/settings.svelte';
 
-  // Dock desktop berisi tautan sosial media; isi portofolio dibuka lewat folder di desktop
+  // Dock desktop berisi tautan sosial media; isi portofolio dibuka lewat folder di desktop.
+  // Kaca bersemburat blush supaya menyatu dengan latar pink
   const apps = links;
 
   const BASE = 40;
@@ -33,12 +34,12 @@
 
 </script>
 
-<nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-6 z-[900] xl:bottom-[70px] flex justify-center px-2">
+<nav aria-label="Dock" class="pointer-events-none fixed inset-x-0 bottom-6 z-[900] xl:bottom-[clamp(16px,7vh,70px)] flex justify-center px-2">
   <ul
     onmouseenter={enter}
     onmousemove={(e) => (mouseX = e.clientX)}
     onmouseleave={() => (mouseX = null)}
-    class="glass pointer-events-auto flex max-w-full items-end gap-2.5 overflow-x-auto rounded-2xl px-3 py-2 max-md:[&_li]:!w-11 md:overflow-visible"
+    class="pointer-events-auto flex max-w-full items-end gap-2.5 overflow-x-auto rounded-2xl border border-white/80 bg-[#fff0f5]/70 px-3 py-2 shadow-[inset_0_1px_0_#fff,0_10px_30px_-8px_rgb(214_51_108/0.28)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#2a2026]/60 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_30px_-8px_rgb(0_0_0/0.5)] max-md:[&_li]:!w-11 md:overflow-visible"
   >
     {#each apps as l, i}
       <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">

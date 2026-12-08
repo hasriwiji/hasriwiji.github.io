@@ -80,22 +80,24 @@
 <MenuBar onopen={open} onsearch={() => (searching = true)} />
 <Spotlight bind:open={searching} onpick={open} />
 
-<main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:min-h-[760px] xl:p-0">
+<main class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
   <!-- Sapaan -->
-  <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pt-0 xl:px-[22rem]">
+  <!-- Desktop: satu layar tanpa gulir. Sapaan ditengahkan di ruang antara menu bar dan dock,
+       jadi dock tidak pernah menutupi teks walau jendela browser pendek -->
+  <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-8 xl:bottom-[calc(clamp(16px,7vh,70px)+84px)] xl:flex xl:flex-col xl:items-center xl:justify-center xl:pt-0 xl:px-[22rem]">
     <!-- HP: widget disembunyikan, jadi foto tampil di atas sapaan -->
     {#if profile.photo}
-      <span class="mx-auto mb-5 block size-24 overflow-hidden rounded-full shadow-[0_8px_24px_-6px_rgb(214_51_108/0.45)] ring-[3px] ring-[#f06595] ring-offset-[3px] ring-offset-[#fdf8f6] md:hidden dark:ring-offset-[#1c1519]">
+      <span class="mx-auto mb-5 block size-24 rounded-full bg-[linear-gradient(135deg,#f783ac,#ffc078)] p-[3px] shadow-[0_6px_20px_-6px_rgb(214_51_108/0.4)] md:hidden">
         <img
           src={profile.avatar}
           alt="{t('photo')} {profile.name}"
           width="300"
           height="300"
-          class="size-full object-cover"
+          class="size-full rounded-full border-[3px] border-[#fdf8f6] object-cover dark:border-[#1c1519]"
         />
       </span>
     {/if}
-    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance dark:text-white">
+    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] xl:text-[clamp(2.4rem,min(3.9vw,8.5vh),3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance dark:text-white">
       {t('heroHi')} {profile.greetingName}.<br />
       {t('heroRole')} <a
         href={profile.affiliationUrl}

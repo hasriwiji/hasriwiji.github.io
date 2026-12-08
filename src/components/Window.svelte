@@ -109,7 +109,7 @@
   style="--x:{x}px;--y:{y}px;z-index:{z}"
   class="fixed flex overflow-hidden bg-[#fcf6f8]/90 text-[#1d1d1f] ring-1 ring-black/10 dark:bg-[#2a2026]/90 dark:text-[#f5f5f7] dark:ring-white/10 backdrop-blur-3xl backdrop-saturate-150 transition-shadow
     {active ? 'shadow-[0_30px_80px_-10px_rgb(0_0_0/0.5),0_0_0_0.5px_rgb(0_0_0/0.2)]' : 'shadow-[0_12px_40px_-8px_rgb(0_0_0/0.35)]'}
-    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px] max-md:bg-[#f9f1f4] max-md:backdrop-blur-none max-md:dark:bg-black
+    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px] max-md:bg-[#f9f1f4] max-md:backdrop-blur-none max-md:dark:bg-[#150f13]
     md:rounded-[26px] md:max-xl:top-[calc(50%+22px)] md:max-xl:left-1/2 md:max-xl:h-[min(640px,calc(100dvh-76px))] md:max-xl:w-[min(820px,92vw)] md:max-xl:-translate-x-1/2 md:max-xl:-translate-y-1/2
     xl:top-(--y) xl:left-(--x) xl:h-[min(560px,calc(100dvh-140px))] xl:w-[min(820px,94vw)]"
 >
@@ -153,7 +153,7 @@
           <button
             onclick={() => onnavigate(f.id)}
             aria-current={f.id === fid ? 'page' : undefined}
-            class="rounded-full px-3.5 py-1.5 text-[14px] font-medium {f.id === fid ? 'bg-[#d6336c] text-white dark:bg-[#f06595]' : 'bg-white text-black/75 shadow-[0_0_0_0.5px_rgb(0_0_0/0.08)] dark:bg-[#1c1c1e] dark:text-white/80'}"
+            class="rounded-full px-3.5 py-1.5 text-[14px] font-medium {f.id === fid ? 'bg-[#d6336c] text-white dark:bg-[#f06595]' : 'bg-white text-black/75 shadow-[0_0_0_0.5px_rgb(0_0_0/0.08)] dark:bg-[#2a2026] dark:text-white/80'}"
           >{tr(f.title)}</button>
         </li>
       {/each}

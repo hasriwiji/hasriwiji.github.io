@@ -2,7 +2,6 @@
   import { onMount } from 'svelte';
   import { folders, profile } from '../data/profile';
   import { loc, settings, t, tr } from '../lib/settings.svelte';
-  import { fade } from 'svelte/transition';
   import ControlCentre from './ControlCentre.svelte';
 
   let { onopen, onsearch }: { onopen: (id: string) => void; onsearch: () => void } = $props();
@@ -21,25 +20,8 @@
   const menu = folders.filter((f) => ['tentang', 'riset', 'publikasi', 'pengajaran'].includes(f.id));
   let cc = $state(false);
 
-  // Petunjuk sekali saja untuk pengunjung baru: menunjuk tombol Pusat Kontrol
-  let hint = $state(false);
-  onMount(() => {
-    try {
-      if (localStorage.getItem('ccHint')) return;
-    } catch {}
-    const show = setTimeout(() => (hint = true), 1200);
-    const hide = setTimeout(dismiss, 9000);
-    return () => (clearTimeout(show), clearTimeout(hide));
-  });
-  function dismiss() {
-    hint = false;
-    try {
-      localStorage.setItem('ccHint', '1');
-    } catch {}
-  }
   function toggleCc() {
     cc = !cc;
-    dismiss();
   }
   const btn = 'grid place-items-center rounded-md transition hover:bg-black/[0.07] dark:hover:bg-white/10 focus-visible:bg-black/10 focus-visible:outline-none';
 </script>
@@ -54,19 +36,6 @@
 
 {#snippet chevron()}
   <svg viewBox="0 0 12 12" class="size-2.5 opacity-60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
-{/snippet}
-
-{#snippet hintBubble(pos: string)}
-  {#if hint && !cc}
-    <button
-      onclick={toggleCc}
-      transition:fade={{ duration: 200 }}
-      class="absolute right-0 {pos} z-[1200] rounded-xl bg-[#d6336c] px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-[0_8px_24px_-4px_rgb(214_51_108/0.5)] animate-bounce [animation-iteration-count:2]"
-    >
-      <span class="absolute -top-1 right-5 size-2.5 rotate-45 bg-[#d6336c]" aria-hidden="true"></span>
-      {t('ccHint')}
-    </button>
-  {/if}
 {/snippet}
 
 {#snippet searchIcon()}
@@ -118,7 +87,6 @@
         <span>{settings.lang.toUpperCase()}</span>
         {@render chevron()}
       </button>
-      {@render hintBubble('top-[30px]')}
     </div>
   </div>
   <span class="min-w-[9.5rem] pl-2 text-right font-medium whitespace-pre tabular-nums">{clock}</span>
@@ -143,7 +111,6 @@
     <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0 M5.5 12.5a10 10 0 0 1 13 0 M9 16a5 5 0 0 1 6 0" /><circle cx="12" cy="19.5" r="1" fill="currentColor" /></svg>
     <svg viewBox="0 0 28 14" class="h-3.5" fill="none" stroke="currentColor" aria-hidden="true"><rect x="0.75" y="0.75" width="23" height="12.5" rx="3.5" stroke-opacity="0.5" /><rect x="2.5" y="2.5" width="16" height="9" rx="2" fill="currentColor" stroke="none" /><path d="M26 5v4" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.5" /></svg>
   </button>
-  {@render hintBubble('top-[38px]')}
   </div>
 </div>
 
