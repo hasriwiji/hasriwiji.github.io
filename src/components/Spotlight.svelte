@@ -165,7 +165,7 @@
     aria-modal="true"
     aria-label={t('search')}
     transition:fly={{ y: 24, duration: 180 }}
-    class="fixed inset-0 z-[1501] flex flex-col bg-[#f2f2f7] text-[#1c1c1e] dark:bg-black dark:text-[#f5f5f7]"
+    class="fixed inset-0 z-[1501] flex flex-col bg-[#f9f1f4] text-[#1c1c1e] dark:bg-black dark:text-[#f5f5f7]"
   >
     <div class="flex items-center gap-3 px-4 pt-3 pb-2">
       <label class="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-black/[0.07] px-3 text-black/45 dark:bg-white/[0.13] dark:text-white/50">
@@ -187,7 +187,7 @@
           </button>
         {/if}
       </label>
-      <button onclick={() => (open = false)} class="shrink-0 text-[17px] text-[#007aff] dark:text-[#0a84ff]">{t('cancel')}</button>
+      <button onclick={() => (open = false)} class="shrink-0 text-[17px] text-[#d6336c] dark:text-[#f06595]">{t('cancel')}</button>
     </div>
 
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-10">

@@ -61,9 +61,9 @@
     <button
       onclick={toggleCc}
       transition:fade={{ duration: 200 }}
-      class="absolute right-0 {pos} z-[1200] rounded-xl bg-[#007aff] px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-[0_8px_24px_-4px_rgb(0_122_255/0.5)] animate-bounce [animation-iteration-count:2]"
+      class="absolute right-0 {pos} z-[1200] rounded-xl bg-[#d6336c] px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-[0_8px_24px_-4px_rgb(214_51_108/0.5)] animate-bounce [animation-iteration-count:2]"
     >
-      <span class="absolute -top-1 right-5 size-2.5 rotate-45 bg-[#007aff]" aria-hidden="true"></span>
+      <span class="absolute -top-1 right-5 size-2.5 rotate-45 bg-[#d6336c]" aria-hidden="true"></span>
       {t('ccHint')}
     </button>
   {/if}
@@ -111,7 +111,7 @@
         aria-expanded={cc}
         aria-label={t('controlCentre')}
         title={t('controlCentre')}
-        class="flex h-[22px] items-center gap-1 rounded-full px-2 text-[11.5px] font-bold ring-1 transition focus-visible:outline-2 focus-visible:outline-[#007aff]
+        class="flex h-[22px] items-center gap-1 rounded-full px-2 text-[11.5px] font-bold ring-1 transition focus-visible:outline-2 focus-visible:outline-[#d6336c]
           {cc ? 'bg-black/[0.12] ring-black/10 dark:bg-white/20 dark:ring-white/15' : 'bg-black/[0.06] ring-black/[0.08] hover:bg-black/[0.1] dark:bg-white/10 dark:ring-white/10 dark:hover:bg-white/15'}"
       >
         {@render modeIcon('size-3.5')}
@@ -126,7 +126,7 @@
 
 <!-- HP dan tablet: status bar ala iOS/iPadOS -->
 <div
-  class="fixed inset-x-0 top-0 z-[1000] flex h-11 items-center justify-between bg-[#fbfbfa]/95 px-6 text-[15px] font-semibold text-[#1c1c1e] backdrop-blur-xl xl:hidden dark:bg-[#16161a]/95 dark:text-[#f5f5f7]"
+  class="fixed inset-x-0 top-0 z-[1000] flex h-11 items-center justify-between bg-[#fdf8f6]/95 px-6 text-[15px] font-semibold text-[#1c1c1e] backdrop-blur-xl xl:hidden dark:bg-[#1c1519]/95 dark:text-[#f5f5f7]"
 >
   <span class="tabular-nums" aria-hidden="true">{short}</span>
   <div class="relative -mr-2">
@@ -134,7 +134,7 @@
     onclick={toggleCc}
     aria-expanded={cc}
     aria-label={t('controlCentre')}
-    class="flex items-center gap-1.5 rounded-full py-1 pr-2 pl-1 transition {cc ? 'bg-black/[0.08] dark:bg-white/15' : ''} focus-visible:outline-2 focus-visible:outline-[#007aff]"
+    class="flex items-center gap-1.5 rounded-full py-1 pr-2 pl-1 transition {cc ? 'bg-black/[0.08] dark:bg-white/15' : ''} focus-visible:outline-2 focus-visible:outline-[#d6336c]"
   >
     <span class="flex h-6 items-center gap-1 rounded-full bg-black/[0.07] px-2 text-[12px] font-bold ring-1 ring-black/[0.08] dark:bg-white/12 dark:ring-white/10">
       {@render modeIcon('size-3.5')}{settings.lang.toUpperCase()}{@render chevron()}

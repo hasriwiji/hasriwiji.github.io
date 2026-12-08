@@ -9,7 +9,7 @@
   const tile = 'rounded-[16px] bg-white/80 shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.06)] dark:bg-white/[0.09] dark:shadow-[inset_0_0_0_0.5px_rgb(255_255_255/0.06)]';
   const circle = 'grid size-8 shrink-0 place-items-center rounded-full transition';
   const circleOff = 'bg-black/[0.08] text-[#1c1c1e] dark:bg-white/15 dark:text-white';
-  const circleOn = 'bg-[#007aff] text-white';
+  const circleOn = 'bg-[#d6336c] text-white';
 
   function onkeydown(e: KeyboardEvent) {
     if (open && e.key === 'Escape') {
@@ -30,7 +30,7 @@
     class="glass-menu fixed top-12 right-2 z-[1101] grid w-[min(320px,calc(100vw-16px))] origin-top-right grid-cols-2 gap-2.5 rounded-[22px] p-2.5 text-[13px] xl:top-9"
   >
     <!-- Mode gelap -->
-    <button onclick={() => setDark(!settings.dark)} aria-pressed={settings.dark} class="{tile} col-span-2 flex items-center gap-3 p-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#007aff]">
+    <button onclick={() => setDark(!settings.dark)} aria-pressed={settings.dark} class="{tile} col-span-2 flex items-center gap-3 p-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#d6336c]">
       <span class="{circle} {settings.dark ? circleOn : circleOff}">
         <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg>
       </span>
@@ -57,7 +57,7 @@
           <button
             onclick={() => setLang(code as 'id' | 'en')}
             aria-pressed={settings.lang === code}
-            class="rounded-[8px] py-1.5 font-semibold transition focus-visible:outline-2 focus-visible:outline-[#007aff] {settings.lang === code ? 'bg-white text-[#1c1c1e] shadow-[0_1px_3px_rgb(0_0_0/0.15)]' : 'opacity-60 hover:opacity-100'}"
+            class="rounded-[8px] py-1.5 font-semibold transition focus-visible:outline-2 focus-visible:outline-[#d6336c] {settings.lang === code ? 'bg-white text-[#1c1c1e] shadow-[0_1px_3px_rgb(0_0_0/0.15)]' : 'opacity-60 hover:opacity-100'}"
           >{name}</button>
         {/each}
       </div>

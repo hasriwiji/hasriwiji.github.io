@@ -48,7 +48,7 @@
             target={l.href.startsWith('mailto:') ? undefined : '_blank'}
             rel="noopener"
             aria-label={l.label}
-            class="block rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+            class="block rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
           >
             <SocialTile icon={l.icon} class="w-full rounded-[23%]" />
           </a>

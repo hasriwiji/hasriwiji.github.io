@@ -52,7 +52,7 @@
 
   const w = 'relative glass rounded-[22px] xl:cursor-grab xl:touch-none xl:select-none';
   const kicker = 'text-[10px] leading-none font-bold tracking-wide uppercase';
-  const navBtn = 'grid size-6 place-items-center rounded-full text-black/55 transition hover:bg-black/[0.06] hover:text-black focus-visible:outline-2 focus-visible:outline-[#007aff] dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white';
+  const navBtn = 'grid size-6 place-items-center rounded-full text-black/55 transition hover:bg-black/[0.06] hover:text-black focus-visible:outline-2 focus-visible:outline-[#d6336c] dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white';
 </script>
 
 <div class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(4,150px)]">
@@ -65,22 +65,22 @@
       <line x1="50" y1="50" x2="50" y2="29" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate({hourDeg} 50 50)" />
       <line x1="50" y1="50" x2="50" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" transform="rotate({minDeg} 50 50)" />
       {#if now}
-        <line x1="50" y1="58" x2="50" y2="10" stroke="#ff3b30" stroke-width="1" stroke-linecap="round" transform="rotate({secDeg} 50 50)" />
+        <line x1="50" y1="58" x2="50" y2="10" stroke="#e64980" stroke-width="1" stroke-linecap="round" transform="rotate({secDeg} 50 50)" />
       {/if}
       <circle cx="50" cy="50" r="2.4" fill="currentColor" />
-      <circle cx="50" cy="50" r="1.1" fill="#ff3b30" />
+      <circle cx="50" cy="50" r="1.1" fill="#e64980" />
     </svg>
   </div>
 
   <!-- Kalender (kecil) -->
   <div use:draggable class="{w} px-3.5 py-3 sm:aspect-square">
-    <p class="{kicker} text-[#ff3b30]">{now ? cal.weekday : ' '}</p>
+    <p class="{kicker} text-[#e64980]">{now ? cal.weekday : ' '}</p>
     <p class="mt-0.5 font-display text-[26px] leading-none font-semibold tabular-nums">{now ? cal.today : ' '}</p>
     <div class="mt-2 grid grid-cols-7 text-center text-[7.5px] leading-[13px] font-semibold text-black/60 tabular-nums dark:text-white/70">
       {#each [...t('days')] as d}<span class="text-black/35 dark:text-white/35">{d}</span>{/each}
       {#if now}
         {#each cal.cells as c}
-          <span class="mx-auto grid size-[13px] place-items-center rounded-full {c === cal.today ? 'bg-[#ff3b30] text-white' : ''}">{c || ''}</span>
+          <span class="mx-auto grid size-[13px] place-items-center rounded-full {c === cal.today ? 'bg-[#e64980] text-white' : ''}">{c || ''}</span>
         {/each}
       {/if}
     </div>
@@ -90,7 +90,7 @@
   <div use:draggable class="{w} col-span-2 flex flex-col p-4 sm:h-[150px]">
     {#if pub}
       <div class="flex items-center justify-between">
-        <p class="{kicker} text-[#ff9500]">{t('latestPub')}</p>
+        <p class="{kicker} text-[#f76f5c]">{t('latestPub')}</p>
         <div class="flex items-center gap-0.5">
           <button onclick={() => step(-1)} aria-label={t('prevPub')} class={navBtn}>
             <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
@@ -100,12 +100,12 @@
           </button>
         </div>
       </div>
-      <button onclick={() => onopen(pubFolder!.id)} class="mt-1.5 flex-1 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-[#007aff]">
+      <button onclick={() => onopen(pubFolder!.id)} class="mt-1.5 flex-1 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-[#d6336c]">
         <span class="line-clamp-2 text-[14px] leading-snug font-semibold">{pub.title}</span>
         <span class="mt-1 block truncate text-[11.5px] text-black/50 dark:text-white/50">{pub.venue}</span>
       </button>
       <div class="flex items-center justify-between">
-        <span class="rounded-md bg-[#ff9500]/15 px-1.5 py-0.5 text-[10.5px] font-bold text-[#c96f00] tabular-nums dark:text-[#ffb340]">{pub.year}</span>
+        <span class="rounded-md bg-[#f76f5c]/15 px-1.5 py-0.5 text-[10.5px] font-bold text-[#d6452f] tabular-nums dark:text-[#ffa094]">{pub.year}</span>
         <div class="flex gap-1" aria-hidden="true">
           {#each pubs as _, i}<span class="size-1.5 rounded-full transition {i === pi ? 'bg-black/60 dark:bg-white/75' : 'bg-black/15 dark:bg-white/20'}"></span>{/each}
         </div>
@@ -116,28 +116,34 @@
   <!-- Konsep statistik hari ini (sedang). Simulator CLT tersimpan di CltWidget.svelte -->
   <ConceptWidget cls={w} {kicker} {navBtn} />
 
-  <!-- Profil (sedang): latar biru #0179c2 sama dengan latar foto, angka Google Scholar
-       di panel kaca kanan. Desktop: mulai baris baru di kolom kiri -->
-  <div use:draggable class="{w} col-span-2 h-[150px] overflow-hidden !border-transparent !bg-[#0179c2] !shadow-[0_8px_28px_-6px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.06)] xl:col-start-1" title="{t('updated')} {tr(profile.metrics.updated)}">
-    {#if profile.photo}
-      <img src={profile.photo} alt="{t('photo')} {profile.name}" width="300" height="300" loading="lazy" draggable="false"
-        class="absolute bottom-0 left-[11px] size-[150px] object-cover" />
-    {/if}
-    <div class="absolute inset-y-2.5 right-2.5 flex w-[134px] flex-col rounded-[16px] bg-white/85 p-3 shadow-[0_2px_10px_rgb(0_0_0/0.08)] backdrop-blur-xl dark:bg-[#1c1c1e]/75">
-      {#if scholarHref}
-        <a href={scholarHref} target="_blank" rel="noopener" class="{kicker} self-center text-[#4285f4] hover:underline">Google Scholar ↗</a>
-      {:else}
-        <p class="{kicker} self-center text-[#4285f4]">Google Scholar</p>
+  <!-- Profil (sedang): kartu nama. Foto bulat bercincin rose, nama dan jabatan,
+       angka Google Scholar sebaris di bawah. Desktop: mulai baris baru di kolom kiri -->
+  <div use:draggable class="{w} col-span-2 flex h-[150px] flex-col justify-between p-3.5 xl:col-start-1" title="{t('updated')} {tr(profile.metrics.updated)}">
+    <div class="flex items-center gap-3">
+      {#if profile.photo}
+        <!-- avatar.webp: potongan wajah, supaya wajah di tengah lingkaran -->
+        <span class="size-[56px] shrink-0 overflow-hidden rounded-full ring-2 ring-[#f06595] ring-offset-2 ring-offset-white/60 dark:ring-offset-transparent">
+          <img src={profile.avatar} alt="{t('photo')} {profile.name}" width="300" height="300" loading="lazy" draggable="false"
+            class="size-full object-cover" />
+        </span>
       {/if}
-      <!-- 2x2 simetris: tiap sel rata tengah, dipisah garis tipis -->
-      <dl class="mt-2.5 grid flex-1 grid-cols-2 grid-rows-2 text-center">
-        {#each metrics as m, i}
-          <div class="flex flex-col items-center justify-center {i % 2 === 0 ? 'border-r' : ''} {i < 2 ? 'border-b' : ''} border-black/[0.08] dark:border-white/10">
-            <dd class="text-[18px] leading-none font-bold tracking-tight tabular-nums">{fmt(m.value)}</dd>
-            <dt class="mt-1 text-[9px] leading-none text-black/55 dark:text-white/60">{m.label}</dt>
-          </div>
-        {/each}
-      </dl>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[15px] leading-tight font-bold">{profile.name}</p>
+        <p class="mt-0.5 truncate text-[11px] text-black/55 dark:text-white/60">{tr(profile.role)}, {profile.affiliationShort}</p>
+        {#if scholarHref}
+          <a href={scholarHref} target="_blank" rel="noopener" class="mt-1.5 inline-block text-[9px] leading-none font-bold tracking-wide text-[#d6336c] uppercase hover:underline dark:text-[#f06595]">Google Scholar ↗</a>
+        {:else}
+          <p class="mt-1.5 text-[9px] leading-none font-bold tracking-wide text-[#d6336c] uppercase dark:text-[#f06595]">Google Scholar</p>
+        {/if}
+      </div>
     </div>
+    <dl class="grid grid-cols-4 rounded-[14px] bg-[#d6336c]/[0.07] py-2 text-center dark:bg-[#f06595]/10">
+      {#each metrics as m}
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-[8.5px] leading-none text-black/55 dark:text-white/60">{m.label}</dt>
+          <dd class="text-[16px] leading-none font-bold tracking-tight tabular-nums">{fmt(m.value)}</dd>
+        </div>
+      {/each}
+    </dl>
   </div>
 </div>

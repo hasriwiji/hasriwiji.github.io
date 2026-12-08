@@ -18,7 +18,7 @@
             href={l.href}
             target={l.href.startsWith('mailto:') ? undefined : '_blank'}
             rel="noopener"
-            class="group flex flex-col items-center gap-1.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+            class="group flex flex-col items-center gap-1.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
           >
             <SocialTile icon={l.icon} class="w-[min(52px,100%)] rounded-[23%] transition group-active:scale-95" />
             <span class="whitespace-nowrap text-[11px] font-medium tracking-tight text-[#1c1c1e] dark:text-[#f5f5f7]">{short(l.label)}</span>

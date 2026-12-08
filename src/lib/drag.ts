@@ -1,8 +1,10 @@
 // Svelte action: widget bisa digeser dengan mouse/jari di layar desktop (>= 1280px),
 // seperti widget di elenagonci.com. Tombol dan link di dalam widget tetap bisa diklik.
+// Opsi `button`: elemen itu sendiri tombol (ikon folder) - boleh digeser dari tombolnya,
+// dan klik setelah digeser diabaikan supaya folder tidak ikut terbuka.
 let top = 1;
 
-export function draggable(node: HTMLElement) {
+export function draggable(node: HTMLElement, opts: { button?: boolean } = {}) {
   let start: { x: number; y: number; dx: number; dy: number } | null = null;
   let dx = 0;
   let dy = 0;
@@ -12,7 +14,7 @@ export function draggable(node: HTMLElement) {
 
   function down(e: PointerEvent) {
     if (!enabled() || e.button !== 0) return;
-    if ((e.target as HTMLElement).closest('button, a')) return;
+    if (!opts.button && (e.target as HTMLElement).closest('button, a')) return;
     start = { x: e.clientX, y: e.clientY, dx, dy };
     moved = false;
     node.setPointerCapture(e.pointerId);
@@ -36,8 +38,21 @@ export function draggable(node: HTMLElement) {
   }
 
   function up() {
+    if (start && moved) {
+      start = null;
+      node.style.cursor = '';
+      // Telan klik yang menyusul pointerup supaya folder tidak terbuka
+      node.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => node.removeEventListener('click', swallow, { capture: true }), 0);
+      return;
+    }
     start = null;
     node.style.cursor = '';
+  }
+
+  function swallow(e: Event) {
+    e.stopPropagation();
+    e.preventDefault();
   }
 
   // Layar mengecil di bawah desktop: kembalikan ke posisi semula

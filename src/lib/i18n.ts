@@ -2,7 +2,7 @@
 export const ui = {
   heroHi: { id: 'Saya', en: "I'm" },
   heroRole: { id: 'Dosen Statistika di', en: 'Statistics lecturer at' },
-  heroCta: { id: 'Kenali saya lebih dekat', en: 'Get to know me' },
+  heroCta: { id: 'Kenali saya', en: 'Get to know me' },
   interests: { id: 'Minat riset', en: 'Research interests' },
   education: { id: 'Pendidikan', en: 'Education' },
   contact: { id: 'Kontak', en: 'Contact' },

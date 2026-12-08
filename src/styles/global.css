@@ -21,12 +21,12 @@
 /* Latar terang dengan cahaya pastel samar di pojok (di belakang widget dan panel ikon),
    supaya efek kaca terlihat; bagian tengah tetap nyaris putih */
 .desktop-bg {
-  background-color: #fbfbfa;
+  background-color: #fdf8f6;
   background-image:
-    radial-gradient(38% 45% at 8% 10%, rgb(125 185 255 / 0.32) 0%, transparent 70%),
-    radial-gradient(30% 38% at 26% 30%, rgb(190 160 255 / 0.22) 0%, transparent 70%),
-    radial-gradient(34% 42% at 96% 94%, rgb(255 170 210 / 0.26) 0%, transparent 70%),
-    radial-gradient(30% 36% at 82% 80%, rgb(150 200 255 / 0.22) 0%, transparent 70%);
+    radial-gradient(38% 45% at 8% 10%, rgb(255 175 205 / 0.34) 0%, transparent 70%),
+    radial-gradient(30% 38% at 26% 30%, rgb(215 175 255 / 0.22) 0%, transparent 70%),
+    radial-gradient(34% 42% at 96% 94%, rgb(255 190 170 / 0.3) 0%, transparent 70%),
+    radial-gradient(30% 36% at 82% 80%, rgb(255 165 200 / 0.24) 0%, transparent 70%);
   background-attachment: fixed;
 }
 
@@ -50,12 +50,12 @@ html.dark {
 }
 
 html.dark .desktop-bg {
-  background-color: #16161a;
+  background-color: #1c1519;
   background-image:
-    radial-gradient(38% 45% at 8% 10%, rgb(60 110 220 / 0.32) 0%, transparent 70%),
-    radial-gradient(30% 38% at 26% 30%, rgb(120 80 220 / 0.22) 0%, transparent 70%),
-    radial-gradient(34% 42% at 96% 94%, rgb(200 70 140 / 0.22) 0%, transparent 70%),
-    radial-gradient(30% 36% at 82% 80%, rgb(60 120 220 / 0.2) 0%, transparent 70%);
+    radial-gradient(38% 45% at 8% 10%, rgb(200 60 130 / 0.3) 0%, transparent 70%),
+    radial-gradient(30% 38% at 26% 30%, rgb(140 70 200 / 0.22) 0%, transparent 70%),
+    radial-gradient(34% 42% at 96% 94%, rgb(210 90 110 / 0.24) 0%, transparent 70%),
+    radial-gradient(30% 36% at 82% 80%, rgb(190 60 140 / 0.2) 0%, transparent 70%);
 }
 
 html.dark .glass {

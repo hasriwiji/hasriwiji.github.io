@@ -23,7 +23,7 @@
 
 <div use:draggable class="{cls} col-span-2 flex flex-col p-4 sm:h-[150px]">
   <div class="flex items-center justify-between gap-2">
-    <p class="{kicker} text-[#248a3d] dark:text-[#30d158]">{i === today ? t('conceptToday') : t('concept')}</p>
+    <p class="{kicker} text-[#e67700] dark:text-[#ffc078]">{i === today ? t('conceptToday') : t('concept')}</p>
     <div class="-my-1 -mr-1.5 flex">
       <button onclick={() => step(-1)} aria-label={t('prev')} class={navBtn}><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
       <button onclick={() => step(1)} aria-label={t('next')} class={navBtn}><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
@@ -34,7 +34,7 @@
       <p class="truncate text-[16px] leading-tight font-bold tracking-tight">{tr(c.name)}</p>
       <p class="mt-1 line-clamp-3 text-[12px] leading-[1.4] text-black/60 dark:text-white/65">{tr(c.text)}</p>
       {#if c.formula}
-        <p class="mt-auto self-start rounded-md bg-[#34c759]/[0.13] px-1.5 py-0.5 font-serif text-[11.5px] text-[#1d7a35] italic dark:bg-[#30d158]/15 dark:text-[#7ee29a]">{tr(c.formula)}</p>
+        <p class="mt-auto self-start rounded-md bg-[#f59f00]/[0.13] px-1.5 py-0.5 font-serif text-[11.5px] text-[#b35900] italic dark:bg-[#f59f00]/15 dark:text-[#ffd8a8]">{tr(c.formula)}</p>
       {/if}
     </div>
   {/key}

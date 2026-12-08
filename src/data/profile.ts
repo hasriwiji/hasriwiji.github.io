@@ -28,6 +28,8 @@ export const profile = {
   } as L,
   // Taruh foto di folder public/, lalu isi misalnya '/foto.jpg'
   photo: '/foto.webp' as string | null,
+  // Potongan wajah untuk foto bulat kecil (widget, header jendela, hero di HP)
+  avatar: '/avatar.webp',
   metrics: {
     citations: 248 as number | null,
     hIndex: 8 as number | null,

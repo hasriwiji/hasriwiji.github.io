@@ -90,7 +90,7 @@
     <button
       onclick={onclose}
       aria-label="{t('close')} {tr(folder.title)}"
-      class="grid size-3 place-items-center rounded-full ring-[0.5px] ring-black/15 {active ? 'bg-[#ff5f57]' : 'bg-black/15 dark:bg-white/20'} group-hover/l:bg-[#ff5f57] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+      class="grid size-3 place-items-center rounded-full ring-[0.5px] ring-black/15 {active ? 'bg-[#ff5f57]' : 'bg-black/15 dark:bg-white/20'} group-hover/l:bg-[#ff5f57] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
     >
       <svg viewBox="0 0 12 12" class="size-2 opacity-0 group-hover/l:opacity-100" stroke="#4d0000" stroke-width="1.4" stroke-linecap="round"><path d="M3.5 3.5l5 5m0-5l-5 5" /></svg>
     </button>
@@ -107,9 +107,9 @@
   onpointerdowncapture={onfocus}
   transition:scale={{ start: 0.94, duration: reduced ? 0 : 180, opacity: 0 }}
   style="--x:{x}px;--y:{y}px;z-index:{z}"
-  class="fixed flex overflow-hidden bg-[#f7f7f9]/90 text-[#1d1d1f] ring-1 ring-black/10 dark:bg-[#26262a]/90 dark:text-[#f5f5f7] dark:ring-white/10 backdrop-blur-3xl backdrop-saturate-150 transition-shadow
+  class="fixed flex overflow-hidden bg-[#fcf6f8]/90 text-[#1d1d1f] ring-1 ring-black/10 dark:bg-[#2a2026]/90 dark:text-[#f5f5f7] dark:ring-white/10 backdrop-blur-3xl backdrop-saturate-150 transition-shadow
     {active ? 'shadow-[0_30px_80px_-10px_rgb(0_0_0/0.5),0_0_0_0.5px_rgb(0_0_0/0.2)]' : 'shadow-[0_12px_40px_-8px_rgb(0_0_0/0.35)]'}
-    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px] max-md:bg-[#f2f2f7] max-md:backdrop-blur-none max-md:dark:bg-black
+    max-md:inset-x-0 max-md:top-12 max-md:bottom-0 max-md:flex-col max-md:rounded-t-[20px] max-md:bg-[#f9f1f4] max-md:backdrop-blur-none max-md:dark:bg-black
     md:rounded-[26px] md:max-xl:top-[calc(50%+22px)] md:max-xl:left-1/2 md:max-xl:h-[min(640px,calc(100dvh-76px))] md:max-xl:w-[min(820px,92vw)] md:max-xl:-translate-x-1/2 md:max-xl:-translate-y-1/2
     xl:top-(--y) xl:left-(--x) xl:h-[min(560px,calc(100dvh-140px))] xl:w-[min(820px,94vw)]"
 >
@@ -129,7 +129,7 @@
           <button
             onclick={() => onnavigate(f.id)}
             aria-current={f.id === fid ? 'page' : undefined}
-            class="flex w-full items-center gap-2 rounded-lg px-2 py-[5px] text-left text-[13px] transition {f.id === fid ? 'bg-black/[0.08] font-semibold dark:bg-white/[0.12]' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'} focus-visible:outline-2 focus-visible:outline-sky-600"
+            class="flex w-full items-center gap-2 rounded-lg px-2 py-[5px] text-left text-[13px] transition {f.id === fid ? 'bg-black/[0.08] font-semibold dark:bg-white/[0.12]' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'} focus-visible:outline-2 focus-visible:outline-pink-600"
           >
             <FolderIcon class="h-[15px] w-[18px] shrink-0" />
             {tr(f.title)}
@@ -143,7 +143,7 @@
   <div class="shrink-0 md:hidden">
     <div class="mx-auto mt-2 h-1.5 w-10 rounded-full bg-black/15 dark:bg-white/25" aria-hidden="true"></div>
     <div class="flex justify-end px-4 pt-1">
-      <button onclick={onclose} class="py-1 text-[17px] font-semibold text-[#007aff] focus-visible:outline-2 focus-visible:outline-[#007aff] dark:text-[#0a84ff]">{t('close')}</button>
+      <button onclick={onclose} class="py-1 text-[17px] font-semibold text-[#d6336c] focus-visible:outline-2 focus-visible:outline-[#d6336c] dark:text-[#f06595]">{t('close')}</button>
     </div>
     <h2 class="px-4 pb-3 text-[30px] leading-tight font-bold tracking-tight">{tr(folder.title)}</h2>
     <!-- Chip folder bisa digeser; ujung kanan memudar sebagai petunjuk -->
@@ -153,7 +153,7 @@
           <button
             onclick={() => onnavigate(f.id)}
             aria-current={f.id === fid ? 'page' : undefined}
-            class="rounded-full px-3.5 py-1.5 text-[14px] font-medium {f.id === fid ? 'bg-[#007aff] text-white dark:bg-[#0a84ff]' : 'bg-white text-black/75 shadow-[0_0_0_0.5px_rgb(0_0_0/0.08)] dark:bg-[#1c1c1e] dark:text-white/80'}"
+            class="rounded-full px-3.5 py-1.5 text-[14px] font-medium {f.id === fid ? 'bg-[#d6336c] text-white dark:bg-[#f06595]' : 'bg-white text-black/75 shadow-[0_0_0_0.5px_rgb(0_0_0/0.08)] dark:bg-[#1c1c1e] dark:text-white/80'}"
           >{tr(f.title)}</button>
         </li>
       {/each}
@@ -174,7 +174,7 @@
         {#each [{ d: -1, path: 'M15 5l-7 7 7 7', label: t('back') }, { d: 1, path: 'M9 5l7 7-7 7', label: t('forward') }] as b}
           {@const ok = b.d < 0 ? pos > 0 : pos < hist.length - 1}
           <button onclick={() => go(b.d)} disabled={!ok} aria-label={b.label} title={b.label}
-            class="grid size-7 place-items-center rounded-md transition {ok ? 'text-black/60 hover:bg-black/[0.06] dark:text-white/65 dark:hover:bg-white/10' : 'text-black/20 dark:text-white/20'} focus-visible:outline-2 focus-visible:outline-sky-600">
+            class="grid size-7 place-items-center rounded-md transition {ok ? 'text-black/60 hover:bg-black/[0.06] dark:text-white/65 dark:hover:bg-white/10' : 'text-black/20 dark:text-white/20'} focus-visible:outline-2 focus-visible:outline-pink-600">
             <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={b.path} /></svg>
           </button>
         {/each}

@@ -18,7 +18,7 @@
 
   const label = 'mb-2 px-1 text-[12px] font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400';
   const muted = 'text-neutral-600 dark:text-neutral-400';
-  const link = 'text-sky-800 underline-offset-4 hover:underline dark:text-sky-400';
+  const link = 'text-pink-800 underline-offset-4 hover:underline dark:text-pink-400';
   // Isi ditaruh di kartu putih ala daftar berkelompok iOS / System Settings macOS
   const card = 'rounded-xl bg-white px-4 shadow-[0_0_0_0.5px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.04)] dark:bg-white/[0.06] max-md:dark:bg-[#1c1c1e] md:px-5';
 </script>
@@ -42,7 +42,7 @@
     <!-- HP: foto + nama sebaris, tombol CV melebar di bawah. Tablet/desktop: tombol di kanan -->
     <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3.5 md:grid-cols-[auto_1fr_auto] {card} py-4">
       {#if profile.photo}
-        <img src={profile.photo} alt="" width="300" height="300" class="size-16 shrink-0 rounded-full object-cover md:size-[72px]" />
+        <span class="size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-[#f06595] ring-offset-2 ring-offset-white md:size-[72px] dark:ring-offset-[#2a2026]"><img src={profile.avatar} alt="" width="300" height="300" class="size-full object-cover" /></span>
       {/if}
       <div class="min-w-0">
         <p class="text-xl leading-tight font-bold tracking-tight md:text-2xl">{profile.name}</p>
@@ -53,7 +53,7 @@
         href={cvHref}
         target="_blank"
         rel="noopener"
-        class="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007aff] px-4 py-2.5 md:col-span-1 md:py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0068d9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+        class="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#d6336c] px-4 py-2.5 md:col-span-1 md:py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#c2255c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
       >
         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
         {t('downloadCv')}

@@ -3,6 +3,7 @@
   import { folders, profile } from '../data/profile';
   import { initSettings, t, tr } from '../lib/settings.svelte';
   import { lockScroll } from '../lib/scrollLock';
+  import { draggable } from '../lib/drag';
   import Spotlight from './Spotlight.svelte';
   import Dock from './Dock.svelte';
   import FolderIcon from './FolderIcon.svelte';
@@ -84,13 +85,15 @@
   <section class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2 xl:pt-0 xl:px-[22rem]">
     <!-- HP: widget disembunyikan, jadi foto tampil di atas sapaan -->
     {#if profile.photo}
-      <img
-        src={profile.photo}
-        alt="{t('photo')} {profile.name}"
-        width="300"
-        height="300"
-        class="mx-auto mb-5 size-24 rounded-full object-cover shadow-[0_6px_20px_rgb(0_0_0/0.15)] ring-4 ring-white md:hidden dark:ring-white/15"
-      />
+      <span class="mx-auto mb-5 block size-24 overflow-hidden rounded-full shadow-[0_8px_24px_-6px_rgb(214_51_108/0.45)] ring-[3px] ring-[#f06595] ring-offset-[3px] ring-offset-[#fdf8f6] md:hidden dark:ring-offset-[#1c1519]">
+        <img
+          src={profile.avatar}
+          alt="{t('photo')} {profile.name}"
+          width="300"
+          height="300"
+          class="size-full object-cover"
+        />
+      </span>
     {/if}
     <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance dark:text-white">
       {t('heroHi')} {profile.greetingName}.<br />
@@ -98,16 +101,17 @@
         href={profile.affiliationUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="underline decoration-black/20 decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-black/60 dark:decoration-white/25 dark:hover:decoration-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007aff]"
+        class="underline decoration-black/20 decoration-[3px] underline-offset-[6px] transition-colors hover:decoration-black/60 dark:decoration-white/25 dark:hover:decoration-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6336c]"
         >{profile.affiliationShort}</a
       >.
     </h1>
     <p class="mx-auto mt-4 max-w-xl text-pretty leading-[26px] text-black/50 sm:mt-5 dark:text-white/55">{tr(profile.tagline)}</p>
     <button
       onclick={() => open('tentang')}
-      class="mt-6 rounded-full bg-[#1c1c1e] sm:mt-8 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-black/75 dark:bg-white dark:text-black dark:hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007aff]"
+      class="group mt-5 inline-flex items-center gap-1.5 py-2.5 text-[15px] font-semibold text-[#d6336c] underline decoration-[#d6336c]/30 decoration-2 underline-offset-[6px] transition hover:decoration-[#d6336c] sm:mt-7 dark:text-[#f06595] dark:decoration-[#f06595]/35 dark:hover:decoration-[#f06595] focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6336c]"
     >
       {t('heroCta')}
+      <svg viewBox="0 0 16 16" class="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
     </button>
   </section>
 
@@ -122,7 +126,7 @@
   <nav aria-label={t('folders')} class="hidden xl:absolute xl:top-12 xl:right-6 xl:bottom-[150px] xl:block xl:w-[300px] pointer-events-none">
     <ul class="flex h-full flex-col flex-wrap-reverse content-start gap-x-2 gap-y-1 [&>li]:pointer-events-auto">
       {#each folders as f}
-        <li>
+        <li use:draggable={{ button: true }} class="touch-none">
           <button
             onclick={() => open(f.id)}
             class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none w-[92px]"
@@ -130,7 +134,7 @@
             <span class="rounded-md p-1 {selected === f.id ? 'bg-black/[0.08] dark:bg-white/[0.12]' : ''}"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
             <span
               class="rounded-[5px] px-1.5 text-[12px] leading-[17px] font-medium
-                {selected === f.id ? 'bg-[#0a64d8] text-white' : 'text-[#1c1c1e] dark:text-[#f5f5f7] group-focus-visible:bg-[#0a64d8] group-focus-visible:text-white'}">{tr(f.title)}</span
+                {selected === f.id ? 'bg-[#d6336c] text-white' : 'text-[#1c1c1e] dark:text-[#f5f5f7] group-focus-visible:bg-[#d6336c] group-focus-visible:text-white'}">{tr(f.title)}</span
             >
           </button>
         </li>
@@ -143,7 +147,7 @@
     <!-- Kolom pencarian ala iOS; membuka Spotlight -->
     <button
       onclick={() => (searching = true)}
-      class="mx-auto mb-6 flex h-10 w-full max-w-[420px] items-center gap-2 rounded-xl bg-black/[0.06] px-3 text-left text-[15px] text-black/40 transition active:bg-black/10 focus-visible:outline-2 focus-visible:outline-[#007aff] dark:bg-white/10 dark:text-white/45"
+      class="mx-auto mb-6 flex h-10 w-full max-w-[420px] items-center gap-2 rounded-xl bg-black/[0.06] px-3 text-left text-[15px] text-black/40 transition active:bg-black/10 focus-visible:outline-2 focus-visible:outline-[#d6336c] dark:bg-white/10 dark:text-white/45"
     >
       <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
       <span class="truncate">{t('searchPh')}</span>
@@ -152,7 +156,7 @@
       {#each folders as f}
         <li>
           <button onclick={() => open(f.id)} class="group flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
-            <span class="grid h-16 place-items-center rounded-xl transition group-active:scale-95 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#007aff]"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
+            <span class="grid h-16 place-items-center rounded-xl transition group-active:scale-95 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#d6336c]"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
             <span class="text-[12px] font-medium text-[#1c1c1e] dark:text-[#f5f5f7]">{tr(f.title)}</span>
           </button>
         </li>
