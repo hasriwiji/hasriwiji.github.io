@@ -1,0 +1,32 @@
+---
+// Profil untuk mesin pencari dan pembaca layar. Isi jendela Profil baru dibuat
+// setelah diklik, jadi ringkasan yang sama ditulis di HTML awal supaya terbaca
+// Google. Disembunyikan secara visual (sr-only); isinya sama dengan jendela Profil.
+import { about, folders, links, profile } from '../data/profile';
+import { pick } from '../lib/lang';
+
+const pubs = folders.flatMap((f) => (f.kind === 'publications' ? f.items : [])).sort((a, b) => b.year - a.year);
+const profiles = links.filter((l) => l.href && l.icon !== 'email');
+---
+
+<article class="sr-only">
+  <h2>{profile.name}, {profile.degrees}</h2>
+  <p>{pick(profile.role, 'en')}, {profile.affiliation} ({profile.affiliationShort}).</p>
+  <p lang="id">{pick(profile.role, 'id')}, Departemen Statistika, {profile.affiliation} ({profile.affiliationShort}).</p>
+  {about.bio.map((b) => <p>{pick(b, 'en')}</p>)}
+  {about.bio.map((b) => <p lang="id">{pick(b, 'id')}</p>)}
+  <h3>Research interests</h3>
+  <ul>{about.interests.map((i) => <li>{pick(i, 'en')} (<span lang="id">{pick(i, 'id')}</span>)</li>)}</ul>
+  <h3>Education</h3>
+  <ul>{about.education.map((e) => <li>{pick(e.title, 'en')}, {pick(e.place, 'en')}, {pick(e.period, 'en')}</li>)}</ul>
+  {pubs.length > 0 && (
+    <>
+      <h3>Publications</h3>
+      <ul>{pubs.map((p) => <li>{p.authors} ({p.year}). {p.title}. {p.venue}.</li>)}</ul>
+    </>
+  )}
+  <h3>Contact</h3>
+  <p>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+  <p><a href="/cv">Curriculum vitae</a></p>
+  {profiles.length > 0 && <ul>{profiles.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}</ul>}
+</article>

@@ -1,12 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Desktop from '../components/Desktop.svelte';
-import { profile } from '../data/profile';
+import SeoProfile from '../components/SeoProfile.astro';
+import { about, links, profile } from '../data/profile';
+import { pick } from '../lib/lang';
+
+// Data terstruktur schema.org: memberi tahu Google bahwa situs ini profil resmi
+// Hasri Wiji Aqsari, lengkap dengan tautan ke profil lain (sameAs)
+const site = Astro.site!;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: ['Hasri Wiji', 'Hasri'],
+  honorificSuffix: profile.degrees,
+  url: site.href,
+  image: profile.photo ? new URL(profile.photo, site).href : undefined,
+  email: `mailto:${profile.email}`,
+  jobTitle: [pick(profile.role, 'en'), pick(profile.role, 'id')],
+  worksFor: {
+    '@type': 'CollegeOrUniversity',
+    name: profile.affiliation,
+    alternateName: profile.affiliationShort,
+    url: profile.affiliationUrl,
+    department: { '@type': 'Organization', name: 'Departemen Statistika ITS' },
+  },
+  alumniOf: [...new Set(about.education.map((e) => pick(e.place, 'en')))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  knowsAbout: about.interests.map((i) => pick(i, 'en')),
+  sameAs: links.filter((l) => l.href && l.icon !== 'email').map((l) => l.href),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: profile.name, url: site.href };
 ---
 
 <Layout
   title={`${profile.name} · Departemen Statistika ITS`}
-  description="Dosen Statistika ITS. Meneliti analisis deret waktu, peramalan, dan ekonometrika. Lihat profil, publikasi, dan mata kuliah."
+  description={`${profile.name}, dosen Statistika ITS. Meneliti analisis deret waktu, peramalan, dan ekonometrika. Lihat profil, publikasi, dan mata kuliah.`}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify([person, website])} />
+  <SeoProfile />
   <Desktop client:load />
 </Layout>

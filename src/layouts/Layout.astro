@@ -30,6 +30,7 @@ const ogImage = new URL('/og.jpg?v=4', Astro.site).href;
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
+    <slot name="head" />
     <link rel="canonical" href={pageUrl} />
     <!-- Open Graph: kartu pratinjau saat tautan dibagikan -->
     <meta property="og:type" content="website" />

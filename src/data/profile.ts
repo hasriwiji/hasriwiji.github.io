@@ -21,7 +21,7 @@ export const profile = {
     id: 'Saya meneliti analisis deret waktu dan pemodelan statistik untuk data sosial-ekonomi, lalu mengajarkannya dengan cara yang mudah dipahami.',
     en: 'I research time series analysis and statistical modelling for socio-economic data, and teach it in a way that is easy to follow.',
   } as L,
-  email: 'hasri@example.ac.id',
+  email: 'hasriwiji@its.ac.id',
   office: {
     id: 'Departemen Statistika, Kampus ITS Sukolilo, Surabaya 60111',
     en: 'Department of Statistics, ITS Sukolilo Campus, Surabaya 60111, Indonesia',
