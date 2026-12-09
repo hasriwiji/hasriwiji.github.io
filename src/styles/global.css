@@ -13,22 +13,47 @@
 }
 
 @theme {
-  /* Antarmuka memakai font sistem ala macOS: SF Pro di perangkat Apple, Inter di lainnya.
-     Judul besar (font-display) tetap Bricolage supaya punya karakter */
+  /* Antarmuka dan judul memakai font sistem Apple: SF Pro (Text/Display) di Mac, iPhone, iPad;
+     Inter di perangkat lain. SF Pro tidak boleh dipasang sebagai font web (lisensi Apple),
+     jadi hanya dipanggil lewat -apple-system */
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter Variable", system-ui, sans-serif;
 }
 
-/* Latar terang dengan cahaya pastel samar di pojok (di belakang widget dan panel ikon),
-   supaya efek kaca terlihat; bagian tengah tetap nyaris putih */
+/* HP dan iPad: wallpaper "pink aesthetic" (referensi Pinterest), dusty rose kalem dengan
+   cahaya lembut. Desktop memakai latar pastel sendiri (lihat di bawah mode gelap) */
 .desktop-bg {
-  background-color: #fdf8f6;
+  background-color: #dba7b7;
   background-image:
-    radial-gradient(38% 45% at 8% 10%, rgb(255 175 205 / 0.34) 0%, transparent 70%),
-    radial-gradient(30% 38% at 26% 30%, rgb(215 175 255 / 0.22) 0%, transparent 70%),
-    radial-gradient(34% 42% at 96% 94%, rgb(255 190 170 / 0.3) 0%, transparent 70%),
-    radial-gradient(30% 36% at 82% 80%, rgb(255 165 200 / 0.24) 0%, transparent 70%);
+    radial-gradient(55% 35% at 15% 10%, rgb(255 236 242 / 0.85) 0%, transparent 70%),
+    radial-gradient(50% 35% at 90% 40%, rgb(246 205 218 / 0.7) 0%, transparent 70%),
+    radial-gradient(60% 40% at 20% 85%, rgb(196 128 152 / 0.6) 0%, transparent 70%),
+    linear-gradient(170deg, #efc6d2 0%, #dca3b5 50%, #c08397 100%);
   background-attachment: fixed;
+}
+
+/* HP: Home Screen iPhone bergaya "pink aesthetic" (referensi Pinterest: Home Screen iOS 26
+   pink). Semua serba dusty rose: wallpaper pink kalem, ikon blush bersimbol garis rose,
+   widget kaca pink, label putih. Tablet (iPad) memakai Home Screen yang sama */
+@media (max-width: 1279px) {
+  .home-label { color: #fff; text-shadow: 0 1px 2px rgb(110 40 65 / 0.45); }
+  /* Status bar tiruan hanya untuk layar non-sentuh; HP asli sudah punya status bar sistem */
+  @media (pointer: fine) and (max-width: 767px) { :root { --sb: 54px; } }
+  @media (pointer: coarse) { .phone-status { display: none; } }
+  /* HP: di halaman aplikasi (latar terang) teks status bar jadi hitam.
+     iPad: jendela mengambang di atas wallpaper, jadi teks tetap putih */
+  /* Bayangan tipis seperti label ikon supaya jam dan ikon putih terbaca di wallpaper pink terang */
+  .phone-status { filter: drop-shadow(0 1px 1.5px rgb(110 40 65 / 0.5)); }
+  @media (max-width: 767px) { html:not(.dark):has(.phone-app) .phone-status { color: #000; filter: none; } }
+  .home-glass {
+    background: rgb(238 186 204 / 0.5);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 10px 30px -12px rgb(120 40 70 / 0.35);
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    color: #fff;
+  }
+  html.dark .home-glass { background: rgb(90 30 60 / 0.45); border-color: rgb(255 255 255 / 0.1); }
 }
 
 /* Liquid Glass terang: tembus pandang, blur, kilau di tepi atas */
@@ -51,12 +76,32 @@ html.dark {
 }
 
 html.dark .desktop-bg {
-  background-color: #1c1519;
+  background-color: #1e0a18;
   background-image:
-    radial-gradient(38% 45% at 8% 10%, rgb(200 60 130 / 0.3) 0%, transparent 70%),
-    radial-gradient(30% 38% at 26% 30%, rgb(140 70 200 / 0.22) 0%, transparent 70%),
-    radial-gradient(34% 42% at 96% 94%, rgb(210 90 110 / 0.24) 0%, transparent 70%),
-    radial-gradient(30% 36% at 82% 80%, rgb(190 60 140 / 0.2) 0%, transparent 70%);
+    radial-gradient(60% 40% at 15% 8%, rgb(170 50 110 / 0.5) 0%, transparent 70%),
+    radial-gradient(70% 50% at 10% 75%, rgb(80 25 100 / 0.45) 0%, transparent 70%),
+    linear-gradient(170deg, #5a1838 0%, #2c0c24 50%, #120610 100%);
+}
+
+/* Desktop (macOS): latar terang dengan cahaya pastel samar di pojok (di belakang widget dan panel
+   ikon), supaya efek kaca terlihat; bagian tengah tetap nyaris putih */
+@media (min-width: 1280px) {
+  .desktop-bg {
+    background-color: #fdf8f6;
+    background-image:
+      radial-gradient(38% 45% at 8% 10%, rgb(255 175 205 / 0.34) 0%, transparent 70%),
+      radial-gradient(30% 38% at 26% 30%, rgb(215 175 255 / 0.22) 0%, transparent 70%),
+      radial-gradient(34% 42% at 96% 94%, rgb(255 190 170 / 0.3) 0%, transparent 70%),
+      radial-gradient(30% 36% at 82% 80%, rgb(255 165 200 / 0.24) 0%, transparent 70%);
+  }
+  html.dark .desktop-bg {
+    background-color: #1c1519;
+    background-image:
+      radial-gradient(38% 45% at 8% 10%, rgb(200 60 130 / 0.3) 0%, transparent 70%),
+      radial-gradient(30% 38% at 26% 30%, rgb(140 70 200 / 0.22) 0%, transparent 70%),
+      radial-gradient(34% 42% at 96% 94%, rgb(210 90 110 / 0.24) 0%, transparent 70%),
+      radial-gradient(30% 36% at 82% 80%, rgb(190 60 140 / 0.2) 0%, transparent 70%);
+  }
 }
 
 html.dark .glass {
@@ -94,3 +139,91 @@ html.dark .glass-menu {
   color: #f5f5f7;
 }
 
+
+/* Scrollbar ala macOS: tipis, membulat, tanpa jalur dan tanpa panah. Jempol bening sampai
+   kursor berada di area gulir, mirip scrollbar overlay macOS yang muncul saat dipakai */
+.mac-scroll::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+.mac-scroll::-webkit-scrollbar-track,
+.mac-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.mac-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+.mac-scroll::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  background-color: transparent;
+}
+.mac-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgb(0 0 0 / 0.3);
+}
+.mac-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(0 0 0 / 0.45);
+}
+.dark .mac-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 0.3);
+}
+.dark .mac-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(255 255 255 / 0.45);
+}
+/* Firefox tidak mengenal ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  .mac-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(0 0 0 / 0.3) transparent;
+  }
+  .dark .mac-scroll {
+    scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+  }
+}
+
+/* Selama jendela beranimasi: blur kaca dimatikan dan sidebar dibuat padat sementara,
+   supaya animasi berjalan mulus di GPU */
+.win-anim {
+  will-change: transform, opacity;
+}
+.win-anim,
+.win-anim * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.win-anim aside {
+  background-color: #f9eef2 !important;
+}
+html.dark .win-anim aside {
+  background-color: #2a2026 !important;
+}
+
+/* Jendela sudah dipromosikan ke lapisan GPU sejak awal, jadi frame pertama animasi tidak tersendat */
+section[role='dialog'] {
+  backface-visibility: hidden;
+}
+
+/* HP dan iPad: indikator gulir ala iOS (tipis, membulat, tanpa jalur dan panah) untuk semua area
+   gulir, termasuk Settings, Search, dan halaman. Di perangkat sentuh browser sudah memakai
+   indikator overlay sendiri; aturan ini merapikan tampilan di jendela browser sempit */
+@media (max-width: 1279px) {
+  *::-webkit-scrollbar { width: 7px; height: 7px; }
+  *::-webkit-scrollbar-track, *::-webkit-scrollbar-corner { background: transparent; }
+  *::-webkit-scrollbar-button { display: none; }
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    background-color: rgb(0 0 0 / 0.28);
+  }
+  .dark *::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 0.3); }
+  /* Jendela aplikasi (.mac-scroll) ikut gaya iOS, bukan gaya hover macOS */
+  .mac-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+  .mac-scroll::-webkit-scrollbar-thumb { border-width: 2px; background-color: rgb(0 0 0 / 0.28); }
+  .dark .mac-scroll::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 0.3); }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / 0.28) transparent; }
+    .dark * { scrollbar-color: rgb(255 255 255 / 0.3) transparent; }
+  }
+}

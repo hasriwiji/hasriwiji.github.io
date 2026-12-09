@@ -1,6 +1,7 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/inter';
+// Inter dengan sumbu ukuran optik (opsz): judul besar otomatis memakai potongan Display,
+// pengganti SF Pro di perangkat non-Apple
+import '@fontsource-variable/inter/opsz.css';
 import '../styles/global.css';
 
 interface Props {
@@ -52,7 +53,9 @@ const ogImage = new URL('/og.jpg?v=4', Astro.site).href;
     <!-- Terapkan tema dan bahasa tersimpan sebelum halaman digambar, supaya tidak berkedip -->
     <script is:inline>
       try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        var th = localStorage.getItem('theme');
+        // 'auto': ikuti mode terang/gelap perangkat pengunjung
+        if (th === 'dark' || (th === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
         if (localStorage.getItem('lang') === 'id') document.documentElement.lang = 'id';
       } catch (e) {}
     </script>

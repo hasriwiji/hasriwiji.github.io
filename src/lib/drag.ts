@@ -17,9 +17,11 @@ export function draggable(node: HTMLElement, opts: { button?: boolean } = {}) {
     if (!opts.button && (e.target as HTMLElement).closest('button, a')) return;
     start = { x: e.clientX, y: e.clientY, dx, dy };
     moved = false;
-    node.setPointerCapture(e.pointerId);
     node.style.zIndex = String(++top);
-    node.style.cursor = 'grabbing';
+    // Gerak dan lepas didengar di window: pointer belum ditangkap, jadi bisa sudah keluar dari elemen
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   }
 
   function move(e: PointerEvent) {
@@ -27,6 +29,12 @@ export function draggable(node: HTMLElement, opts: { button?: boolean } = {}) {
     const nx = start.dx + e.clientX - start.x;
     const ny = start.dy + e.clientY - start.y;
     if (!moved && Math.hypot(nx - start.dx, ny - start.dy) < 3) return;
+    if (!moved) {
+      // Tangkap pointer baru setelah benar-benar digeser. Bila ditangkap sejak ditekan,
+      // Chrome mengirim klik ke elemen penangkap (li), bukan ke tombol folder, jadi folder tidak terbuka
+      node.setPointerCapture(e.pointerId);
+      node.style.cursor = 'grabbing';
+    }
     moved = true;
     // Jaga agar widget tidak keluar dari layar
     const r = node.getBoundingClientRect();
@@ -38,6 +46,9 @@ export function draggable(node: HTMLElement, opts: { button?: boolean } = {}) {
   }
 
   function up() {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
     if (start && moved) {
       start = null;
       node.style.cursor = '';
@@ -63,16 +74,11 @@ export function draggable(node: HTMLElement, opts: { button?: boolean } = {}) {
   }
 
   node.addEventListener('pointerdown', down);
-  node.addEventListener('pointermove', move);
-  node.addEventListener('pointerup', up);
-  node.addEventListener('pointercancel', up);
   window.addEventListener('resize', reset);
   return {
     destroy() {
       node.removeEventListener('pointerdown', down);
-      node.removeEventListener('pointermove', move);
-      node.removeEventListener('pointerup', up);
-      node.removeEventListener('pointercancel', up);
+      up();
       window.removeEventListener('resize', reset);
     },
   };

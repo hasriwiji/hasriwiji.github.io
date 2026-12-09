@@ -7,11 +7,18 @@
   // Kaca bersemburat blush supaya menyatu dengan latar pink
   const apps = links;
 
+  // Pembesaran ala macOS: ikon di bawah kursor membesar, tetangga mengecil bertahap
+  // sampai sekitar tiga ikon ke tiap sisi. Rak dock tetap setinggi semula; ikon menyembul ke atas
   const BASE = 40;
-  const MAX = 1.4;
-  const RANGE = 110;
+  const MAX = 1.6;
+  const RANGE = 150;
 
   let mouseX = $state<number | null>(null);
+  // Transisi hanya saat kursor masuk dan keluar; selama kursor bergerak ikon langsung mengikuti
+  let easing = $state(true);
+  let easeTimer: ReturnType<typeof setTimeout>;
+  // Ikon memantul saat diklik, seperti aplikasi yang sedang dibuka di macOS
+  let bouncing = $state<number | null>(null);
   let items: HTMLElement[] = $state([]);
   const reduced =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,6 +27,9 @@
   let centers: number[] = [];
 
   function enter() {
+    easing = true;
+    clearTimeout(easeTimer);
+    easeTimer = setTimeout(() => (easing = false), 160);
     centers = items.map((el) => {
       const r = el.getBoundingClientRect();
       return r.left + r.width / 2;
@@ -38,25 +48,35 @@
   <ul
     onmouseenter={enter}
     onmousemove={(e) => (mouseX = e.clientX)}
-    onmouseleave={() => (mouseX = null)}
+    onmouseleave={() => ((easing = true), (mouseX = null))}
     class="pointer-events-auto flex max-w-full items-end gap-2.5 overflow-x-auto rounded-2xl border border-white/80 bg-[#fff0f5]/70 px-3 py-2 shadow-[inset_0_1px_0_#fff,0_10px_30px_-8px_rgb(214_51_108/0.28)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#2a2026]/60 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_30px_-8px_rgb(0_0_0/0.5)] max-md:[&_li]:!w-11 md:overflow-visible"
   >
     {#each apps as l, i}
-      <li bind:this={items[i]} class="group relative shrink-0 transition-[width] duration-150 ease-out" style="width:{size(i)}px">
+      <li
+        bind:this={items[i]}
+        class="group relative flex shrink-0 flex-col justify-end {easing ? 'transition-[width] duration-150 ease-out' : ''}"
+        style="width:{size(i)}px;height:{BASE}px"
+      >
         {#if l.href}
           <a
             href={l.href}
             target={l.href.startsWith('mailto:') ? undefined : '_blank'}
             rel="noopener"
             aria-label={l.label}
-            class="block rounded-[23%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
+            onclick={() => {
+              if (reduced) return;
+              bouncing = null;
+              requestAnimationFrame(() => (bouncing = i));
+            }}
+            onanimationend={() => (bouncing = null)}
+            class="block shrink-0 rounded-[23%] {bouncing === i ? 'bounce' : ''} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6336c]"
           >
             <SocialTile icon={l.icon} class="w-full rounded-[23%]" />
           </a>
         {:else}
-          <span class="block cursor-default" aria-label="{l.label} ({t('noLink')})"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></span>
+          <span class="block shrink-0 cursor-pointer" aria-label="{l.label} ({t('noLink')})"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></span>
         {/if}
-        <span class="tip">{l.label}</span>
+        <span class="tip" style="bottom:{size(i) + 10}px">{l.label}</span>
       </li>
     {/each}
 
@@ -66,7 +86,6 @@
 <style>
   .tip {
     position: absolute;
-    bottom: calc(100% + 10px);
     left: 50%;
     translate: -50% 4px;
     white-space: nowrap;
@@ -81,6 +100,15 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.12s, translate 0.12s;
+  }
+  /* Pantulan ala macOS: dua lompatan yang makin rendah */
+  .bounce {
+    animation: bounce 0.9s cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  @keyframes bounce {
+    0%, 50%, 100% { translate: 0 0; }
+    25% { translate: 0 -45%; }
+    75% { translate: 0 -20%; }
   }
   :global(.dark) .tip {
     color: rgb(245 245 247);

@@ -1,10 +1,11 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { fade, fly, scale, slide } from 'svelte/transition';
+  import { fade, scale } from 'svelte/transition';
   import { folders } from '../data/profile';
   import { t, tr } from '../lib/settings.svelte';
   import { lockScroll } from '../lib/scrollLock';
   import FolderIcon from './FolderIcon.svelte';
+  import AppIcon from './AppIcon.svelte';
 
   // Pencarian ala Spotlight macOS: folder, publikasi, mata kuliah, dan riset.
   // Memilih hasil membuka jendela folder yang berisi item tersebut.
@@ -46,15 +47,14 @@
     return [...m];
   });
 
-  // HP: layar pencarian penuh ala iOS; tablet dan desktop: panel Spotlight macOS
+  // HP dan iPad: layar pencarian penuh ala iOS/iPadOS; desktop: panel Spotlight macOS
   let phone = $state(false);
 
   $effect(() => {
     if (open) {
-      phone = window.matchMedia('(max-width: 767.98px)').matches;
+      phone = window.matchMedia('(max-width: 1279.98px)').matches;
       q = '';
       sel = 0;
-      expanded = null;
       tick().then(() => input?.focus());
     }
   });
@@ -69,19 +69,7 @@
     if (open && phone) return lockScroll();
   });
 
-  // Saran saat kolom masih kosong (HP): daftar folder; panah membuka daftar judul di dalamnya
-  let expanded = $state<string | null>(null);
-  const tree = $derived(
-    folders.map((f) => {
-      let items: { title: string; sub?: string }[] = [];
-      if (f.kind === 'publications') items = [...f.items].sort((a, b) => b.year - a.year).map((p) => ({ title: p.title, sub: `${p.venue} · ${p.year}` }));
-      else if (f.kind === 'teaching') items = f.items.map((c) => ({ title: tr(c.name), sub: c.note }));
-      else if (f.kind === 'research') items = f.items.map((r) => ({ title: tr(r.title), sub: tr(r.text) }));
-      else if (f.kind === 'software') items = f.items.map((x) => ({ title: x.name, sub: tr(x.type) }));
-      else if (f.kind === 'timeline') items = f.groups.flatMap((g) => g.items.map((x) => ({ title: tr(x.title), sub: `${tr(x.place)} · ${tr(x.period)}` })));
-      return { fid: f.id, title: tr(f.title), items };
-    }),
-  );
+  // Saran saat kolom masih kosong (HP): ikon semua aplikasi, seperti Saran Siri di iOS
   const openFolder = (fid: string) => {
     open = false;
     onpick(fid);
@@ -146,8 +134,8 @@
 {/snippet}
 
 {#snippet iosRow(hit: Hit, last: boolean)}
-  <button onclick={() => pick(hit)} class="flex w-full items-center gap-3 pl-4 text-left transition active:bg-black/5 dark:active:bg-white/10">
-    <FolderIcon class="h-6 w-7 shrink-0" />
+  <button onclick={() => pick(hit)} class="flex w-full items-center gap-3 pl-3 text-left transition active:bg-white/30 dark:active:bg-white/10">
+    <AppIcon id={hit.fid} class="size-9 shrink-0" />
     <span class="flex min-w-0 flex-1 items-center gap-2 py-2.5 pr-4 {last ? '' : 'border-b border-black/[0.08] dark:border-white/10'}">
       <span class="min-w-0 flex-1">
         <span class="block truncate text-[16px]">{@render hl(hit.title)}</span>
@@ -159,16 +147,45 @@
 {/snippet}
 
 {#if open && phone}
-  <!-- HP: layar pencarian penuh ala iOS -->
+  <!-- HP: Spotlight ala iOS 26. Home Screen di belakang diburamkan; saran aplikasi berupa ikon di
+       atas, hasil dalam kartu kaca; kolom cari kapsul kaca di bawah layar (dekat jempol) dengan
+       tombol kaca bulat × untuk menutup.
+       iPad: kolom cari di atas tengah, saran dan hasil dalam satu kolom selebar ~640pt di tengah
+       (pola Spotlight iPad; panduan Apple tidak memuat gambar tata letaknya) -->
   <div
     role="dialog"
     aria-modal="true"
     aria-label={t('search')}
-    transition:fly={{ y: 24, duration: 180 }}
-    class="fixed inset-0 z-[1501] flex flex-col bg-[#f9f1f4] text-[#1c1c1e] dark:bg-[#150f13] dark:text-[#f5f5f7]"
+    transition:fade={{ duration: 180 }}
+    class="fixed inset-0 z-[1501] flex flex-col bg-[#f3d3de]/45 text-[#1c1c1e] backdrop-blur-[40px] backdrop-saturate-150 dark:bg-black/50 dark:text-[#f5f5f7]"
   >
-    <div class="flex items-center gap-3 px-4 pt-3 pb-2">
-      <label class="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-black/[0.07] px-3 text-black/45 dark:bg-white/[0.13] dark:text-white/50">
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-[max(56px,calc(env(safe-area-inset-top)+16px),calc(var(--sb,0px)+16px))] pb-6 md:mx-auto md:w-full md:max-w-[672px] md:pt-6">
+      {#if !q.trim()}
+        <p class="px-2 pb-3 text-[15px] font-semibold text-black/60 dark:text-white/65">{t('suggestions')}</p>
+        <ul class="grid grid-cols-4 gap-y-4 px-1 md:grid-cols-7 md:gap-y-6">
+          {#each folders as f}
+            <li>
+              <button onclick={() => openFolder(f.id)} class="flex w-full flex-col items-center gap-[5px] active:scale-95 transition">
+                <AppIcon id={f.id} class="size-[min(63px,16vw)] md:size-[64px]" />
+                <span class="max-w-full truncate text-[12px] leading-4 font-medium">{tr(f.title)}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {:else if !results.length}
+        <p class="pt-16 text-center text-[15px] text-black/50 dark:text-white/50">{t('noResults')}</p>
+      {:else}
+        {#each groups as [g, items]}
+          <p class="px-2 pt-5 pb-2 text-[15px] font-semibold text-black/60 first:pt-0 dark:text-white/65">{g}</p>
+          <div class="overflow-hidden rounded-[26px] bg-white/60 dark:bg-white/10">
+            {#each items as { hit }, j}{@render iosRow(hit, j === items.length - 1)}{/each}
+          </div>
+        {/each}
+      {/if}
+    </div>
+
+    <div class="flex items-center gap-2.5 px-4 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] md:order-first md:mx-auto md:w-full md:max-w-[672px] md:pt-[max(56px,env(safe-area-inset-top))] md:pb-0">
+      <label class="glass flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full px-4 text-black/50 dark:text-white/55">
         <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
         <input
           bind:this={input}
@@ -179,66 +196,17 @@
           autocomplete="off"
           spellcheck="false"
           placeholder={t('search')}
-          class="min-w-0 flex-1 bg-transparent text-[17px] text-[#1c1c1e] outline-none placeholder:text-black/40 dark:text-[#f5f5f7] dark:placeholder:text-white/45 [&::-webkit-search-cancel-button]:hidden"
+          class="min-w-0 flex-1 bg-transparent text-[17px] text-[#1c1c1e] outline-none placeholder:text-black/45 dark:text-[#f5f5f7] dark:placeholder:text-white/50 [&::-webkit-search-cancel-button]:hidden"
         />
         {#if q}
-          <button onclick={() => { q = ''; input?.focus(); }} aria-label={t('close')} class="grid size-5 place-items-center rounded-full bg-black/25 text-white dark:bg-white/35">
+          <button onclick={() => { q = ''; input?.focus(); }} aria-label={t('clear')} class="grid size-5 place-items-center rounded-full bg-black/25 text-white dark:bg-white/35">
             <svg viewBox="0 0 10 10" class="size-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m2 2 6 6M8 2 2 8" /></svg>
           </button>
         {/if}
       </label>
-      <button onclick={() => (open = false)} class="shrink-0 text-[17px] text-[#d6336c] dark:text-[#f06595]">{t('cancel')}</button>
-    </div>
-
-    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-10">
-      {#if !q.trim()}
-        <p class="px-4 pb-1.5 text-[13px] text-black/45 uppercase dark:text-white/45">{t('folders')}</p>
-        <div class="overflow-hidden rounded-xl bg-white dark:bg-[#2a2026]">
-          {#each tree as f, i}
-            {@const last = i === tree.length - 1}
-            {@const isOpen = expanded === f.fid}
-            <div class="flex items-center pl-4">
-              <button onclick={() => openFolder(f.fid)} class="flex min-w-0 flex-1 items-center gap-3 text-left">
-                <FolderIcon class="h-6 w-7 shrink-0" />
-                <span class="min-w-0 flex-1 truncate py-3 text-[16px]">{f.title}</span>
-              </button>
-              {#if f.items.length}
-                <button
-                  onclick={() => (expanded = isOpen ? null : f.fid)}
-                  aria-expanded={isOpen}
-                  aria-label="{f.title}: {f.items.length}"
-                  class="flex h-11 shrink-0 items-center gap-1.5 pr-4 pl-3 text-black/30 dark:text-white/35"
-                >
-                  <span class="text-[15px] tabular-nums">{f.items.length}</span>
-                  <svg viewBox="0 0 8 14" class="h-3 w-2 transition-transform duration-200 {isOpen ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 6 6-6 6" /></svg>
-                </button>
-              {/if}
-            </div>
-            {#if isOpen}
-              <ul transition:slide={{ duration: 180 }} class="border-t border-black/[0.08] bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.03]">
-                {#each f.items as it}
-                  <li>
-                    <button onclick={() => openFolder(f.fid)} class="block w-full py-2.5 pr-4 pl-14 text-left active:bg-black/5 dark:active:bg-white/10">
-                      <span class="line-clamp-2 text-[15px] leading-snug">{it.title}</span>
-                      {#if it.sub}<span class="block truncate text-[12.5px] text-black/45 dark:text-white/45">{it.sub}</span>{/if}
-                    </button>
-                  </li>
-                {/each}
-              </ul>
-            {/if}
-            {#if !last}<div class="ml-14 border-b border-black/[0.08] dark:border-white/10"></div>{/if}
-          {/each}
-        </div>
-      {:else if !results.length}
-        <p class="pt-16 text-center text-[15px] text-black/45 dark:text-white/45">{t('noResults')}</p>
-      {:else}
-        {#each groups as [g, items]}
-          <p class="px-4 pt-4 pb-1.5 text-[13px] text-black/45 uppercase first:pt-0 dark:text-white/45">{g}</p>
-          <div class="overflow-hidden rounded-xl bg-white dark:bg-[#2a2026]">
-            {#each items as { hit }, j}{@render iosRow(hit, j === items.length - 1)}{/each}
-          </div>
-        {/each}
-      {/if}
+      <button onclick={() => (open = false)} aria-label={t('close')} class="glass grid size-12 shrink-0 place-items-center rounded-full text-black/70 dark:text-white/80">
+        <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11m0-11-11 11" /></svg>
+      </button>
     </div>
   </div>
 {:else if open}

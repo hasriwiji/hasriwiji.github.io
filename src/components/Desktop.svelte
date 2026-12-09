@@ -1,26 +1,36 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { folders, profile } from '../data/profile';
+  import { folders, links, profile } from '../data/profile';
   import { initSettings, t, tr } from '../lib/settings.svelte';
   import { lockScroll } from '../lib/scrollLock';
   import { draggable } from '../lib/drag';
   import Spotlight from './Spotlight.svelte';
   import Dock from './Dock.svelte';
   import FolderIcon from './FolderIcon.svelte';
-  import Launcher from './Launcher.svelte';
+  import SocialTile from './SocialTile.svelte';
+  import PhoneStatusBar from './PhoneStatusBar.svelte';
+  import PhoneHome from './PhoneHome.svelte';
   import MenuBar from './MenuBar.svelte';
   import Widgets from './Widgets.svelte';
   import Window from './Window.svelte';
 
-  type Win = { wid: number; fid: string; offset: number };
+  // min: jendela dikecilkan ke dock (tombol kuning); tetap ada di daftar agar isinya tidak hilang
+  // from: posisi ikon folder yang diklik; jendela baru mengembang dari situ
+  type Win = { wid: number; fid: string; offset: number; min?: boolean; from?: DOMRect };
 
   // Urutan = tumpukan jendela; elemen terakhir paling atas dan aktif
   let wins = $state<Win[]>([]);
   let nextId = 0;
+  // Jendela yang tampil (tidak dikecilkan); yang terakhir aktif
+  const shown = $derived(wins.filter((w) => !w.min));
+  const top = $derived(shown[shown.length - 1]);
   let selected = $state<string | null>(null);
   let searching = $state(false);
 
   onMount(initSettings);
+  // Dock iPhone: maksimal 4 ikon, tautan terpenting
+  const dockIds = ['email', 'scholar', 'linkedin', 'whatsapp'];
+  const phoneDock = links.filter((l) => dockIds.includes(l.icon));
 
   // Judul tab ikut bahasa
   $effect(() => {
@@ -29,20 +39,27 @@
 
   function raise(wid: number) {
     const w = wins.find((x) => x.wid === wid);
-    if (w && wins[wins.length - 1] !== w) wins = [...wins.filter((x) => x.wid !== wid), w];
+    if (!w) return;
+    w.min = false;
+    if (wins[wins.length - 1] !== w) wins = [...wins.filter((x) => x.wid !== wid), w];
   }
 
-  function open(fid: string) {
+  function minimize(wid: number) {
+    const w = wins.find((x) => x.wid === wid);
+    if (w) w.min = true;
+  }
+
+  function open(fid: string, icon?: HTMLElement) {
     selected = fid;
     marked = [];
     // HP dan tablet: satu jendela saja, seperti aplikasi iOS/iPadOS
     if (window.innerWidth < 1280 && wins.length) {
-      wins = [{ ...wins[wins.length - 1], fid }];
+      wins = [{ ...wins[wins.length - 1], fid, min: false }];
       return;
     }
     const w = wins.find((x) => x.fid === fid);
     if (w) return raise(w.wid);
-    wins = [...wins, { wid: nextId, fid, offset: nextId }];
+    wins = [...wins, { wid: nextId, fid, offset: nextId, from: icon?.getBoundingClientRect() }];
     nextId++;
   }
 
@@ -67,7 +84,7 @@
     return () => mq.removeEventListener('change', onchange);
   });
   $effect(() => {
-    if (wins.length > 0 && narrow) return lockScroll();
+    if (shown.length > 0 && narrow) return lockScroll();
   });
 
   // Desktop: kotak seleksi ala macOS saat drag di area kosong. Folder yang
@@ -107,9 +124,9 @@
   const isSel = (fid: string) => selected === fid || marked.includes(fid);
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && !searching && wins.length) close(wins[wins.length - 1].wid);
+    if (e.key === 'Escape' && !searching && top) close(top.wid);
     // Enter = tombol utama (Kenali saya), hanya bila tidak ada jendela, pencarian, atau elemen lain yang sedang fokus
-    if (e.key === 'Enter' && !searching && !wins.length && document.activeElement === document.body) {
+    if (e.key === 'Enter' && !searching && !shown.length && document.activeElement === document.body) {
       e.preventDefault();
       open('tentang');
     }
@@ -122,11 +139,11 @@
 <MenuBar onopen={open} onsearch={() => (searching = true)} />
 <Spotlight bind:open={searching} onpick={open} />
 
-<main data-desk onpointerdown={deskDown} class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 pb-12 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
+<main data-desk onpointerdown={deskDown} class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 max-md:pt-[max(72px,calc(env(safe-area-inset-top)+28px))] pb-52 md:pb-48 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
   <!-- Sapaan -->
   <!-- Desktop: satu layar tanpa gulir. Sapaan ditengahkan di ruang antara menu bar dan dock,
        jadi dock tidak pernah menutupi teks walau jendela browser pendek -->
-  <section data-desk class="order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-8 xl:bottom-[calc(clamp(16px,7vh,70px)+84px)] xl:flex xl:flex-col xl:items-center xl:justify-center xl:pt-0 xl:px-[22rem]">
+  <section data-desk class="max-xl:hidden order-first pt-4 text-center sm:pt-8 xl:absolute xl:inset-x-0 xl:top-8 xl:bottom-[calc(clamp(16px,7vh,70px)+84px)] xl:flex xl:flex-col xl:items-center xl:justify-center xl:pt-0 xl:px-[22rem]">
     <!-- HP: widget disembunyikan, jadi foto tampil di atas sapaan -->
     {#if profile.photo}
       <span class="mx-auto mb-5 block size-24 rounded-full bg-[linear-gradient(135deg,#f783ac,#ffc078)] p-[3px] shadow-[0_6px_20px_-6px_rgb(214_51_108/0.4)] md:hidden">
@@ -139,7 +156,7 @@
         />
       </span>
     {/if}
-    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] xl:text-[clamp(2.4rem,min(3.9vw,8.5vh),3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-black text-balance dark:text-white">
+    <h1 class="font-display text-[clamp(2.1rem,6.5vw,3.75rem)] xl:text-[clamp(2.4rem,min(3.9vw,8.5vh),3.75rem)] leading-[1.05] font-bold tracking-[-0.025em] text-black text-balance dark:text-white">
       {t('heroHi')} {profile.greetingName}.<br />
       {t('heroRole')} <a
         href={profile.affiliationUrl}
@@ -163,7 +180,7 @@
   </section>
 
   <!-- HP: widget disembunyikan karena terlalu besar dan mengganggu; tablet dan desktop tetap tampil -->
-  <aside class="mx-auto max-md:hidden xl:absolute xl:top-12 xl:left-6 xl:mx-0" aria-label={t('widgets')}>
+  <aside class="mx-auto max-xl:hidden xl:absolute xl:top-12 xl:left-6 xl:mx-0" aria-label={t('widgets')}>
     <Widgets onopen={open} />
   </aside>
 
@@ -175,7 +192,7 @@
       {#each folders as f}
         <li use:draggable={{ button: true }} data-fid={f.id} class="touch-none">
           <button
-            onclick={() => open(f.id)}
+            onclick={(e) => open(f.id, e.currentTarget)}
             class="group flex w-full flex-col items-center gap-1 p-1 text-center focus-visible:outline-none w-[92px]"
           >
             <span class="rounded-md p-1 {isSel(f.id) ? 'bg-black/[0.08] dark:bg-white/[0.12]' : ''}"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
@@ -189,31 +206,8 @@
     </ul>
   </nav>
 
-  <!-- HP dan tablet: grid aplikasi ala iOS menggantikan folder desktop -->
-  <nav aria-label={t('apps')} class="-order-1 mx-auto w-full max-w-[648px] xl:hidden">
-    <!-- Kolom pencarian ala iOS; membuka Spotlight -->
-    <button
-      onclick={() => (searching = true)}
-      class="mx-auto mb-6 flex h-10 w-full max-w-[420px] items-center gap-2 rounded-xl bg-black/[0.06] px-3 text-left text-[15px] text-black/40 transition active:bg-black/10 focus-visible:outline-2 focus-visible:outline-[#d6336c] dark:bg-white/10 dark:text-white/45"
-    >
-      <svg viewBox="0 0 24 24" class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
-      <span class="truncate">{t('searchPh')}</span>
-    </button>
-    <ul class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-7">
-      {#each folders as f}
-        <li>
-          <button onclick={() => open(f.id)} class="group flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
-            <span class="grid h-16 place-items-center rounded-xl transition group-active:scale-95 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#d6336c]"><FolderIcon class="h-12 w-[60px] drop-shadow-[0_3px_6px_rgb(0_0_0/0.3)]" /></span>
-            <span class="text-[12px] font-medium text-[#1c1c1e] dark:text-[#f5f5f7]">{tr(f.title)}</span>
-          </button>
-        </li>
-      {/each}
-    </ul>
-  </nav>
-
-  <div class="w-full xl:hidden">
-    <Launcher />
-  </div>
+  <PhoneStatusBar />
+  <PhoneHome onopen={open} exclude={dockIds} />
 </main>
 
 {#if rect && (rect.width > 2 || rect.height > 2)}
@@ -223,16 +217,41 @@
   ></div>
 {/if}
 
+
+<!-- HP dan tablet: bilah cari kaca mengambang di bawah layar, seperti pencarian iOS 26
+     (mudah dijangkau jempol). Membuka Spotlight; disembunyikan saat jendela terbuka -->
+{#if !top}
+  <!-- iOS 26: kapsul kecil "Cari" di atas dock, menggantikan titik halaman -->
+  <button onclick={() => (searching = true)} class="fixed bottom-[calc(max(14px,env(safe-area-inset-bottom))+108px)] left-1/2 z-[800] flex h-[26px] -translate-x-1/2 items-center gap-1 home-glass rounded-full px-3 text-[12px] font-medium md:bottom-[calc(max(20px,env(safe-area-inset-bottom))+112px)] xl:hidden">
+    <svg viewBox="0 0 24 24" class="size-[14px]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+    {t('search')}
+  </button>
+{/if}
+
+<!-- HP dan tablet: dock kaca di bawah layar berisi 4 tautan utama, seperti dock iPhone/iPad -->
+{#if !top}
+  <!-- iPad: dock kaca mengambang di tengah, selebar isinya, ikon tanpa label -->
+  <nav aria-label="Dock" class="fixed inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] z-[800] grid grid-cols-4 justify-items-center home-glass rounded-[38px] px-3 py-3 md:inset-x-auto md:bottom-[max(20px,env(safe-area-inset-bottom))] md:left-1/2 md:flex md:-translate-x-1/2 md:gap-4 md:rounded-[30px] xl:hidden">
+    {#each phoneDock as l}
+      {#if l.href}
+        <a href={l.href} target={l.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" aria-label={l.label} class="block w-[min(63px,16vw)] rounded-[23%] active:scale-95 transition md:w-[68px]"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></a>
+      {:else}
+        <span aria-label={l.label} class="block w-[min(63px,16vw)] rounded-[23%] md:w-[68px]"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></span>
+      {/if}
+    {/each}
+  </nav>
+{/if}
+
 <!-- Desktop: dock berisi tautan sosial media. HP dan tablet: dock disembunyikan, tautan tampil sebagai panel -->
 <div class="hidden xl:block"><Dock /></div>
 
 <!-- HP dan tablet: latar redup di belakang jendela, ketuk untuk menutup -->
-{#if wins.length}
+{#if top}
   <button
     aria-label={t('closeWindow')}
     tabindex="-1"
-    onclick={() => close(wins[wins.length - 1].wid)}
-    class="fixed inset-0 z-[5] bg-black/25 backdrop-blur-[2px] xl:hidden"
+    onclick={() => close(top.wid)}
+    class="fixed inset-0 z-[5] bg-black/25 backdrop-blur-[2px] md:bg-transparent md:backdrop-blur-none xl:hidden"
   ></button>
 {/if}
 
@@ -241,8 +260,11 @@
     fid={w.fid}
     z={10 + i}
     offset={w.offset}
-    active={i === wins.length - 1}
+    from={w.from}
+    active={w === top}
+    minimized={!!w.min}
     onclose={() => close(w.wid)}
+    onminimize={() => minimize(w.wid)}
     onfocus={() => raise(w.wid)}
     onnavigate={(id) => navigate(w.wid, id)}
   />

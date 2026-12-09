@@ -44,8 +44,9 @@ export const profile = {
 // Kosongkan href ('') bila belum ada: ikon tetap tampil tapi tidak bisa diklik.
 export const links: Link[] = [
   { label: 'Email', href: `mailto:${profile.email}`, icon: 'email' },
-  { label: 'Google Scholar', href: '', icon: 'scholar' },
+  // Scopus (oranye) di antara Email dan Google Scholar supaya dua ikon biru tidak berdampingan
   { label: 'Scopus', href: '', icon: 'scopus' },
+  { label: 'Google Scholar', href: '', icon: 'scholar' },
   { label: 'SINTA', href: '', icon: 'sinta' },
   { label: 'ORCID', href: '', icon: 'orcid' },
   { label: 'ResearchGate', href: '', icon: 'researchgate' },
