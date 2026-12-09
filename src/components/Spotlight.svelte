@@ -32,6 +32,27 @@
   let sel = $state(0);
   let input = $state<HTMLInputElement>();
 
+  // Saat keyboard HP muncul, browser bisa hanya mengecilkan visual viewport
+  // lalu menggeser halaman; panel fixed inset-0 jadi terpotong di atas layar. Ikuti ukuran dan
+  // posisi visual viewport agar hasil tetap tampil di atas kolom cari.
+  let vv = $state<{ h: number; top: number } | null>(null);
+  $effect(() => {
+    const v = window.visualViewport;
+    if (!open || !v) return;
+    // Chrome Android memakai interactive-widget=resizes-content (lihat Layout.astro), jadi
+    // layout viewport sudah mengecil sendiri; gaya inline hanya dipakai bila visual viewport
+    // lebih kecil dari layout viewport (Safari iOS).
+    const update = () => (vv = v.height < window.innerHeight - 1 || v.offsetTop > 0 ? { h: v.height, top: v.offsetTop } : null);
+    update();
+    v.addEventListener('resize', update);
+    v.addEventListener('scroll', update);
+    return () => {
+      v.removeEventListener('resize', update);
+      v.removeEventListener('scroll', update);
+      vv = null;
+    };
+  });
+
   // Pencocokan longgar: setiap kata kunci harus muncul, tanpa membedakan huruf besar/aksen
   const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const results = $derived.by(() => {
@@ -157,9 +178,10 @@
     aria-modal="true"
     aria-label={t('search')}
     transition:fade={{ duration: 180 }}
+    style={vv ? `top:${vv.top}px;height:${vv.h}px;bottom:auto` : undefined}
     class="fixed inset-0 z-[1501] flex flex-col bg-[#f3d3de]/45 text-[#1c1c1e] backdrop-blur-[40px] backdrop-saturate-150 dark:bg-black/50 dark:text-[#f5f5f7]"
   >
-    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-[max(56px,calc(env(safe-area-inset-top)+16px),calc(var(--sb,0px)+16px))] pb-6 md:mx-auto md:w-full md:max-w-[672px] md:pt-6">
+    <div class="spotlight-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-[max(56px,calc(env(safe-area-inset-top)+16px),calc(var(--sb,0px)+16px))] pb-6 md:mx-auto md:w-full md:max-w-[672px] md:pt-6">
       {#if !q.trim()}
         <p class="px-2 pb-3 text-[15px] font-semibold text-black/60 dark:text-white/65">{t('suggestions')}</p>
         <ul class="grid grid-cols-4 gap-y-4 px-1 md:grid-cols-7 md:gap-y-6">

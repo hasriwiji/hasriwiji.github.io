@@ -39,7 +39,13 @@
   .home-label { color: #fff; text-shadow: 0 1px 2px rgb(110 40 65 / 0.45); }
   /* Status bar tiruan hanya untuk layar non-sentuh; HP asli sudah punya status bar sistem */
   @media (pointer: fine) and (max-width: 767px) { :root { --sb: 54px; } }
-  @media (pointer: coarse) { .phone-status { display: none; } }
+  @media (pointer: coarse) {
+    .phone-status { display: none; }
+    /* HP/tablet asli: status bar milik browser sudah ada, jadi ruang untuk status bar palsu
+       di atas Home Screen dan Search tidak diperlukan */
+    main[data-desk] { padding-top: max(24px, calc(env(safe-area-inset-top) + 12px)); }
+    .spotlight-scroll { padding-top: max(24px, calc(env(safe-area-inset-top) + 12px)); }
+  }
   /* HP: di halaman aplikasi (latar terang) teks status bar jadi hitam.
      iPad: jendela mengambang di atas wallpaper, jadi teks tetap putih */
   /* Bayangan tipis seperti label ikon supaya jam dan ikon putih terbaca di wallpaper pink terang */
@@ -227,3 +233,4 @@ section[role='dialog'] {
     .dark * { scrollbar-color: rgb(255 255 255 / 0.3) transparent; }
   }
 }
+

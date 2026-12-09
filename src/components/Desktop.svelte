@@ -139,7 +139,7 @@
 <MenuBar onopen={open} onsearch={() => (searching = true)} />
 <Spotlight bind:open={searching} onpick={open} />
 
-<main data-desk onpointerdown={deskDown} class="relative mx-auto flex min-h-dvh max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 max-md:pt-[max(72px,calc(env(safe-area-inset-top)+28px))] pb-52 md:pb-48 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
+<main data-desk onpointerdown={deskDown} class="relative mx-auto flex min-h-dvh max-xl:h-dvh max-xl:overflow-hidden max-w-[100rem] flex-col xl:max-w-none gap-8 px-4 pt-16 max-md:pt-[max(72px,calc(env(safe-area-inset-top)+28px))] pb-52 md:pb-48 sm:gap-10 sm:px-6 xl:block xl:h-dvh xl:overflow-hidden xl:p-0">
   <!-- Sapaan -->
   <!-- Desktop: satu layar tanpa gulir. Sapaan ditengahkan di ruang antara menu bar dan dock,
        jadi dock tidak pernah menutupi teks walau jendela browser pendek -->
@@ -222,7 +222,7 @@
      (mudah dijangkau jempol). Membuka Spotlight; disembunyikan saat jendela terbuka -->
 {#if !top}
   <!-- iOS 26: kapsul kecil "Cari" di atas dock, menggantikan titik halaman -->
-  <button onclick={() => (searching = true)} class="fixed bottom-[calc(max(14px,env(safe-area-inset-bottom))+108px)] left-1/2 z-[800] flex h-[26px] -translate-x-1/2 items-center gap-1 home-glass rounded-full px-3 text-[12px] font-medium md:bottom-[calc(max(20px,env(safe-area-inset-bottom))+112px)] xl:hidden">
+  <button onclick={() => (searching = true)} class="fixed bottom-[calc(max(14px,env(safe-area-inset-bottom))+98px)] left-1/2 z-[800] flex h-[26px] -translate-x-1/2 items-center gap-1 home-glass rounded-full px-3 text-[12px] font-medium md:bottom-[calc(max(20px,env(safe-area-inset-bottom))+97px)] xl:hidden">
     <svg viewBox="0 0 24 24" class="size-[14px]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
     {t('search')}
   </button>
@@ -231,12 +231,12 @@
 <!-- HP dan tablet: dock kaca di bawah layar berisi 4 tautan utama, seperti dock iPhone/iPad -->
 {#if !top}
   <!-- iPad: dock kaca mengambang di tengah, selebar isinya, ikon tanpa label -->
-  <nav aria-label="Dock" class="fixed inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] z-[800] grid grid-cols-4 justify-items-center home-glass rounded-[38px] px-3 py-3 md:inset-x-auto md:bottom-[max(20px,env(safe-area-inset-bottom))] md:left-1/2 md:flex md:-translate-x-1/2 md:gap-4 md:rounded-[30px] xl:hidden">
+  <nav aria-label="Dock" class="fixed inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] z-[800] grid grid-cols-4 justify-items-center home-glass rounded-[34px] px-2.5 py-2.5 md:px-3 md:inset-x-auto md:bottom-[max(20px,env(safe-area-inset-bottom))] md:left-1/2 md:flex md:-translate-x-1/2 md:gap-4 md:rounded-[30px] xl:hidden">
     {#each phoneDock as l}
       {#if l.href}
-        <a href={l.href} target={l.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" aria-label={l.label} class="block w-[min(63px,16vw)] rounded-[23%] active:scale-95 transition md:w-[68px]"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></a>
+        <a href={l.href} target={l.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" aria-label={l.label} class="block w-[min(57px,14.5vw)] rounded-[26%] active:scale-95 transition"><SocialTile icon={l.icon} class="w-full rounded-[26%]" /></a>
       {:else}
-        <span aria-label={l.label} class="block w-[min(63px,16vw)] rounded-[23%] md:w-[68px]"><SocialTile icon={l.icon} class="w-full rounded-[23%]" /></span>
+        <span aria-label={l.label} class="block w-[min(57px,14.5vw)] rounded-[26%]"><SocialTile icon={l.icon} class="w-full rounded-[26%]" /></span>
       {/if}
     {/each}
   </nav>
