@@ -30,13 +30,15 @@ const person = {
   sameAs: links.filter((l) => l.href && l.icon !== 'email').map((l) => l.href),
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: profile.name, url: site.href };
+// '<' di-escape agar teks profil berisi '</script>' tidak bisa keluar dari tag script
+const jsonLd = JSON.stringify([person, website]).replace(/</g, '\\u003c');
 ---
 
 <Layout
   title={`${profile.name} · Departemen Statistika ITS`}
   description={`${profile.name}, dosen Statistika ITS. Meneliti analisis deret waktu, peramalan, dan ekonometrika. Lihat profil, publikasi, dan mata kuliah.`}
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify([person, website])} />
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <SeoProfile />
   <Desktop client:load />
 </Layout>

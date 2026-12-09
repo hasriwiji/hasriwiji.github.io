@@ -47,6 +47,8 @@ const p = (v: L, l: Lang) => pick(v, l);
         document.documentElement.lang = l === 'id' ? 'id' : 'en';
         document.title = 'CV · ' + document.title.split(' · ')[1];
         if (q.get('print') === '1') addEventListener('load', function () { setTimeout(print, 300); });
+        // Tombol cetak tanpa onclick="" agar lolos CSP
+        addEventListener('click', function (e) { if (e.target.closest('[data-print]')) print(); });
       })();
     </script>
     <style is:global>
@@ -110,7 +112,7 @@ const p = (v: L, l: Lang) => pick(v, l);
       <div data-lang={l}>
         <nav class="bar">
           <a href={base}>{heads.back[l]}</a>
-          <button onclick="print()">{heads.print[l]}</button>
+          <button data-print>{heads.print[l]}</button>
         </nav>
         <article class="page">
           <header>
