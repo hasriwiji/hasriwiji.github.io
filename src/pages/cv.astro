@@ -2,7 +2,7 @@
 // CV satu halaman yang dibangun dari src/data/profile.ts.
 // Tombol "Unduh CV (PDF)" membuka halaman ini dengan ?print=1 sehingga dialog
 // cetak langsung muncul; pilih "Simpan sebagai PDF" untuk mendapatkan berkasnya.
-import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/inter/opsz.css';
 import { about, folders, profile, type TimelineItem } from '../data/profile';
 import { pick, type L, type Lang } from '../lib/lang';
 
@@ -48,7 +48,7 @@ const p = (v: L, l: Lang) => pick(v, l);
       })();
     </script>
     <style is:global>
-      :root { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; color: #1c1c1e; }
+      :root { font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; color: #1c1c1e; }
       * { box-sizing: border-box; }
       body { margin: 0; background: #ecedf0; }
       html[lang='id'] [data-lang='en'], html[lang='en'] [data-lang='id'] { display: none; }
@@ -83,6 +83,12 @@ const p = (v: L, l: Lang) => pick(v, l);
         .page { width: auto; min-height: 0; margin: 8px; padding: 22px; }
         .cols { grid-template-columns: 1fr; }
         .row { grid-template-columns: 1fr; gap: 0; }
+      }
+      /* HP: foto di atas nama, nama lebih kecil agar tidak terpecah jadi tiga baris */
+      @media (max-width: 600px) {
+        header { flex-direction: column; align-items: flex-start; gap: 12px; }
+        header img { width: 72px; height: 72px; }
+        h1 { font-size: 20pt; }
       }
     </style>
   </head>
