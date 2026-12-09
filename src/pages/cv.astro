@@ -32,6 +32,8 @@ const p = (v: L, l: Lang) => pick(v, l);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CV selalu kertas terang; "only light" mencegah browser HP membalik warnanya (paksa mode gelap) -->
+    <meta name="color-scheme" content="only light" />
     <meta name="robots" content="noindex" />
     <title>CV · {profile.name}</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -48,7 +50,7 @@ const p = (v: L, l: Lang) => pick(v, l);
       })();
     </script>
     <style is:global>
-      :root { font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; color: #1c1c1e; }
+      :root { color-scheme: only light; font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; color: #1c1c1e; }
       * { box-sizing: border-box; }
       body { margin: 0; background: #ecedf0; }
       html[lang='id'] [data-lang='en'], html[lang='en'] [data-lang='id'] { display: none; }
