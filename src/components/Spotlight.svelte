@@ -19,7 +19,7 @@
       hits.push({ group: t('folders'), fid: f.id, title: tr(f.title), text: tr(f.title) });
       if (f.kind === 'publications')
         for (const p of f.items)
-          hits.push({ group: t('publications'), fid: f.id, title: p.title, sub: `${p.venue} · ${p.year}`, text: `${p.title} ${p.authors} ${p.venue} ${p.year}` });
+          hits.push({ group: t('publications'), fid: f.id, title: p.title, sub: p.venue.includes(String(p.year)) ? p.venue : `${p.venue} · ${p.year}`, text: `${p.title} ${p.authors} ${p.venue} ${p.year}` });
       if (f.kind === 'teaching')
         for (const c of f.items) hits.push({ group: t('courses'), fid: f.id, title: tr(c.name), sub: c.note, text: `${tr(c.name)} ${c.note ?? ''}` });
       if (f.kind === 'research')

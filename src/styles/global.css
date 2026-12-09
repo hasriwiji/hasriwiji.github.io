@@ -50,7 +50,12 @@
      iPad: jendela mengambang di atas wallpaper, jadi teks tetap putih */
   /* Bayangan tipis seperti label ikon supaya jam dan ikon putih terbaca di wallpaper pink terang */
   .phone-status { filter: drop-shadow(0 1px 1.5px rgb(110 40 65 / 0.5)); }
-  @media (max-width: 767px) { html:not(.dark):has(.phone-app) .phone-status { color: #000; filter: none; } }
+  /* Aplikasi terbuka di HP: latar polos, bayangan tak perlu (di latar hitam mode gelap bayangan pink
+     membuat pinggiran Dynamic Island terlihat) */
+  @media (max-width: 767px) {
+    html:has(.phone-app) .phone-status { filter: none; }
+    html:not(.dark):has(.phone-app) .phone-status { color: #000; }
+  }
   .home-glass {
     background: rgb(238 186 204 / 0.5);
     border: 1px solid rgb(255 255 255 / 0.35);
